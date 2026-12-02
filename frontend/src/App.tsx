@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { MergePDFPage } from './pages/MergePDF'
+import { SplitPDFPage } from './pages/SplitPDF'
 import './App.css'
 
 function HomePage() {
@@ -31,7 +32,7 @@ function HomePage() {
       name: 'Split PDF',
       category: 'organize',
       description: 'Split a PDF into separate files.',
-      status: 'coming-soon',
+      status: 'available',
     },
     {
       id: 'compress',
@@ -206,6 +207,8 @@ function HomePage() {
                 alert(`${tool.name} is coming soon. This feature will be available in a future release.`)
               } else if (tool.id === 'merge') {
                 navigate('/merge')
+              } else if (tool.id === 'split') {
+                navigate('/split')
               }
             }
             const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -280,6 +283,7 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/merge" element={<MergePDFPage />} />
+      <Route path="/split" element={<SplitPDFPage />} />
     </Routes>
   )
 }
