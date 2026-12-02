@@ -1,0 +1,25 @@
+# Python
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Claude local settings
+.claude/settings.local.json
+
+# Temporary PDF tests
+backend/test1.pdf
+backend/test2.pdf
+backend/merged.pdf
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
