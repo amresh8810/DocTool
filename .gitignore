@@ -23,3 +23,5 @@ frontend/dist/
 
 # Logs
 *.log
+/frontend/test-results/
+/frontend/playwright-report/
