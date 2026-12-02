@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { MergePDFPage } from './pages/MergePDF'
 import { SplitPDFPage } from './pages/SplitPDF'
+import { CompressPDFPage } from './pages/CompressPDF'
 import './App.css'
 
 function HomePage() {
@@ -39,7 +40,7 @@ function HomePage() {
       name: 'Compress PDF',
       category: 'optimize',
       description: 'Reduce PDF file size while maintaining quality.',
-      status: 'coming-soon',
+      status: 'available',
     },
     {
       id: 'to-word',
@@ -209,6 +210,8 @@ function HomePage() {
                 navigate('/merge')
               } else if (tool.id === 'split') {
                 navigate('/split')
+              } else if (tool.id === 'compress') {
+                navigate('/compress')
               }
             }
             const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -231,7 +234,7 @@ function HomePage() {
                 </div>
                 <h3>{tool.name}</h3>
                 <p>{tool.description}</p>
-                <span className={badgeClass}>{isAvailable ? 'Merge PDF' : 'Coming Soon'}</span>
+                <span className={badgeClass}>{isAvailable ? (tool.id === 'merge' ? 'Merge PDF' : tool.id === 'split' ? 'Split PDF' : 'Compress PDF') : 'Coming Soon'}</span>
               </button>
             )
           })}
@@ -284,6 +287,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/merge" element={<MergePDFPage />} />
       <Route path="/split" element={<SplitPDFPage />} />
+      <Route path="/compress" element={<CompressPDFPage />} />
     </Routes>
   )
 }
