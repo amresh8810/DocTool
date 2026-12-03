@@ -25,3 +25,13 @@ frontend/dist/
 *.log
 /frontend/test-results/
 /frontend/playwright-report/
+# Generated QA artifacts
+/frontend/screenshots/
+/frontend/test-results.txt
+/test_results.txt
+
+# Local scripts
+/frontend/run-tests.ps1
+
+# Local Claude configuration
+.claude/settings.json
