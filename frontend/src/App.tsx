@@ -3,6 +3,7 @@ import { Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { MergePDFPage } from './pages/MergePDF'
 import { SplitPDFPage } from './pages/SplitPDF'
 import { CompressPDFPage } from './pages/CompressPDF'
+import { PDFToWordPage } from './pages/PDFToWord'
 import './App.css'
 
 function HomePage() {
@@ -47,7 +48,7 @@ function HomePage() {
       name: 'PDF to Word',
       category: 'convert',
       description: 'Convert PDF to editable Word document.',
-      status: 'coming-soon',
+      status: 'available',
     },
     {
       id: 'to-excel',
@@ -212,6 +213,8 @@ function HomePage() {
                 navigate('/split')
               } else if (tool.id === 'compress') {
                 navigate('/compress')
+              } else if (tool.id === 'to-word') {
+                navigate('/to-word')
               }
             }
             const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -288,6 +291,7 @@ function App() {
       <Route path="/merge" element={<MergePDFPage />} />
       <Route path="/split" element={<SplitPDFPage />} />
       <Route path="/compress" element={<CompressPDFPage />} />
+      <Route path="/to-word" element={<PDFToWordPage />} />
     </Routes>
   )
 }
