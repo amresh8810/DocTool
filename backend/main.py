@@ -844,3 +844,107 @@ async def to_word(file: UploadFile = File(...)):
             "X-Converted-Pages": str(total_pages),
         }
     )
+
+
+@app.post("/api/pdf/excel")
+async def to_excel(file: UploadFile = File(...)):
+    data = await file.read()
+    await file.close()
+
+    if len(data) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=413,
+            detail="Individual file exceeds 25 MB."
+        )
+
+    if not data.startswith(b"%PDF-"):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid PDF file."
+        )
+
+    # pypdf for page count, encryption check
+    reader = PdfReader(BytesIO(data), strict=False)
+
+    if reader.is_encrypted:
+        raise HTTPException(
+            status_code=400,
+            detail="Password-protected PDFs are unsupported."
+        )
+
+    total_pages = len(reader.pages)
+
+    if total_pages > MAX_PAGES:
+        raise HTTPException(
+            status_code=413,
+            detail="Maximum 300 pages allowed."
+        )
+
+    # pdfplumber for content extraction
+    pages_content = []
+    try:
+        with pdfplumber.open(BytesIO(data)) as pdf:
+            for page in pdf.pages:
+                pages_content.append(_extract_page_content(page))
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Failed to extract content from PDF: {exc}"
+        )
+
+    # Collect all tables from all pages
+    all_tables = []
+    for pc in pages_content:
+        all_tables.extend(pc["tables"])
+
+    # Build Excel workbook using openpyxl
+    try:
+        from openpyxl import Workbook
+        from openpyxl.utils import get_column_letter
+    except ImportError:
+        raise HTTPException(
+            status_code=500,
+            detail="openpyxl is not installed. Please install it via requirements."
+        )
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Extracted Data"
+
+    # Add tables to worksheet
+    for table_idx, table in enumerate(all_tables):
+        # table is list of list of str from pdfplumber.extract()
+        row_offset = table_idx * (len(table) + 2)  # space between tables
+        for r_idx, row in enumerate(table):
+            # Insert row at the correct position accounting for spacing
+            excel_row = r_idx + 1 + row_offset
+            for c_idx, cell_text in enumerate(row):
+                ws.cell(row=excel_row, column=c_idx + 1, value=cell_text or "")
+
+    # Adjust column widths based on content
+    for row in ws.iter_rows():
+        for cell in row:
+            if cell.value is not None:
+                current_width = len(str(cell.value))
+                current_letter = get_column_letter(cell.column)
+                existing_width = ws.column_dimensions[current_letter].width or 0
+                ws.column_dimensions[current_letter].width = max(existing_width, current_width + 2)
+
+    output = BytesIO()
+    wb.save(output)
+    output.seek(0)
+
+    original_size = len(data)
+    output_size = len(output.getvalue())
+    base_name = _sanitize_filename(file.filename)
+
+    return StreamingResponse(
+        BytesIO(output.getvalue()),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={
+            "Content-Disposition": f'attachment; filename="{base_name}_excel.xlsx"',
+            "X-Original-Size": str(original_size),
+            "X-Output-Size": str(output_size),
+            "X-Converted-Pages": str(total_pages),
+        }
+    )
