@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+﻿import { test, expect } from '@playwright/test'
 
 test.describe('PDFToExcel End-to-End Verification', () => {
   const baseURL = 'http://localhost:5173'
@@ -9,7 +9,7 @@ test.describe('PDFToExcel End-to-End Verification', () => {
     await expect(page).toHaveURL(`${baseURL}/to-excel`)
   })
 
-  
+
   test('page loads with correct UI elements', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'PDF to Excel' })).toBeVisible()
     await expect(page.getByText('Convert PDF to editable spreadsheet.')).toBeVisible()
