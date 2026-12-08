@@ -8,6 +8,8 @@ export interface AuthContextValue {
   authError: string | null
   clearAuthError: () => void
   signInWithGoogle: () => Promise<User | null>
+  signInWithEmail: (email: string, pass: string) => Promise<User | null>
+  signUpWithEmail: (email: string, pass: string) => Promise<User | null>
   logout: () => Promise<void>
 }
 

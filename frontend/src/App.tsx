@@ -21,6 +21,7 @@ import { EditPDFPage } from './pages/EditPDF'
 import { SignPDFPage } from './pages/SignPDF'
 import { SummarizePDFPage } from './pages/SummarizePDF'
 import { PrivacyPolicyPage } from './pages/PrivacyPolicy'
+import { KeywordResearchPage } from './pages/KeywordResearch'
 import './App.css'
 
 interface NoticeState {
@@ -122,6 +123,67 @@ function HomePage() {
             })}
           </div>
         </section>
+
+        <section className="seo-keywords-section" style={{ maxWidth: '1100px', margin: '4rem auto 2rem', padding: '0 1.5rem' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e293b', marginBottom: '1rem' }}>
+            Popular Online PDF Tools & Searches
+          </h2>
+          <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.6, marginBottom: '1rem' }}>
+            DocuTools is your all-in-one free browser-based PDF suite. Easily perform tasks like merge pdf online free, compress pdf file size online below 100 kb, convert pdf to word docx, word to pdf converter online 100% free, edit pdf text online, and convert excel to pdf online free without email.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            {[
+              'PDF tools',
+              'Free PDF tools',
+              'Online PDF tools',
+              'PDF converter',
+              'PDF editor online',
+              'Merge PDF',
+              'Split PDF',
+              'Compress PDF',
+              'PDF to Word',
+              'Word to PDF',
+              'PDF to JPG',
+              'JPG to PDF',
+              'PDF to Excel',
+              'PDF to PowerPoint',
+              'Edit PDF online',
+              'Organize PDF',
+              'Remove PDF pages',
+              'Rotate PDF',
+              'Unlock PDF',
+              'Protect PDF',
+              'Sign PDF',
+              'OCR PDF',
+              'AI PDF summarizer',
+              'PDF translator',
+              'Free PDF converter online',
+              'Merge PDF files online free',
+              'Compress PDF without losing quality',
+              'Convert PDF to Word free online',
+              'Edit PDF online without downloading software',
+              'Split PDF pages online free',
+              'Convert JPG images to PDF',
+              'Extract pages from PDF online',
+              'Summarize PDF using AI',
+            ].map((kw) => (
+              <span
+                key={kw}
+                style={{
+                  background: '#f1f5f9',
+                  color: '#475569',
+                  fontSize: '0.8rem',
+                  padding: '0.35rem 0.75rem',
+                  borderRadius: '9999px',
+                  border: '1px solid #e2e8f0',
+                  fontWeight: 500,
+                }}
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        </section>
       </main>
 
       <Footer onNotify={(title, message) => setNotice({ title, message })} />
@@ -154,6 +216,7 @@ function App() {
       <Route path="/sign" element={<SignPDFPage />} />
       <Route path="/summarize" element={<SummarizePDFPage />} />
       <Route path="/privacy" element={<PrivacyPolicyPage />} />
+      <Route path="/keyword-research" element={<KeywordResearchPage />} />
     </Routes>
   )
 }

@@ -22,6 +22,7 @@ export function Footer({ onNotify }: FooterProps) {
           <Link to="/to-word">PDF to Word</Link>
           <Link to="/to-excel">PDF to Excel</Link>
           <Link to="/workflows">Workflows</Link>
+          <Link to="/keyword-research">SEO Keyword Research</Link>
           <Link to="/privacy">Privacy Policy</Link>
           {onNotify && (
             <button

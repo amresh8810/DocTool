@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { TOOLS, type PdfTool } from '../data/tools'
 import { useAuth } from '../context/useAuth'
+import { AuthModal } from './AuthModal'
 
 interface NavbarProps {
   onNotify?: (title: string, message: string) => void
 }
 
 export function Navbar({ onNotify }: NavbarProps) {
-  const { user, authReady, isSigningIn, authError, clearAuthError, signInWithGoogle, logout } = useAuth()
+  const { user, authReady, isSigningIn, authError, clearAuthError, logout } = useAuth()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<'convert' | 'all' | null>(null)
+  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup' | null>(null)
   const [localNotice, setLocalNotice] = useState<{ title: string; message: string } | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
   const navigate = useNavigate()
@@ -180,17 +182,17 @@ export function Navbar({ onNotify }: NavbarProps) {
                 type="button"
                 className="nav-auth-btn"
                 disabled={isSigningIn}
-                onClick={() => void signInWithGoogle()}
+                onClick={() => setAuthModalMode('signin')}
               >
-                {isSigningIn ? 'Signing in...' : 'Login'}
+                Login
               </button>
               <button
                 type="button"
                 className="btn-signup"
                 disabled={isSigningIn}
-                onClick={() => void signInWithGoogle()}
+                onClick={() => setAuthModalMode('signup')}
               >
-                {isSigningIn ? 'Signing in...' : 'Sign up'}
+                Sign up
               </button>
             </>
           )}
@@ -296,10 +298,10 @@ export function Navbar({ onNotify }: NavbarProps) {
                 disabled={isSigningIn}
                 onClick={() => {
                   setIsMobileMenuOpen(false)
-                  void signInWithGoogle()
+                  setAuthModalMode('signin')
                 }}
               >
-                {isSigningIn ? 'Signing in...' : 'Sign in with Google'}
+                Sign in with Email or Google
               </button>
             )}
           </div>
@@ -338,6 +340,11 @@ export function Navbar({ onNotify }: NavbarProps) {
           </button>
         </div>
       )}
+      <AuthModal
+        isOpen={authModalMode !== null}
+        onClose={() => setAuthModalMode(null)}
+        initialMode={authModalMode || 'signin'}
+      />
     </header>
   )
 }

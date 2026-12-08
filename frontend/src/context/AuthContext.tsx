@@ -1,5 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  type User,
+} from 'firebase/auth'
 import { auth, googleProvider } from '../firebase'
 import { ensureUserProfile } from '../utils/userProfile'
 import { AuthContext } from './useAuth'
@@ -41,6 +48,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  const signInWithEmail = async (email: string, pass: string): Promise<User | null> => {
+    setIsSigningIn(true)
+    setAuthError(null)
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass)
+      await ensureUserProfile(cred.user)
+      return cred.user
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Invalid email or password.'
+      setAuthError(msg)
+      throw err
+    } finally {
+      setIsSigningIn(false)
+    }
+  }
+
+  const signUpWithEmail = async (email: string, pass: string): Promise<User | null> => {
+    setIsSigningIn(true)
+    setAuthError(null)
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass)
+      await ensureUserProfile(cred.user)
+      return cred.user
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to create account.'
+      setAuthError(msg)
+      throw err
+    } finally {
+      setIsSigningIn(false)
+    }
+  }
+
   const logout = async () => {
     setAuthError(null)
     await signOut(auth)
@@ -55,6 +94,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         authError,
         clearAuthError: () => setAuthError(null),
         signInWithGoogle,
+        signInWithEmail,
+        signUpWithEmail,
         logout,
       }}
     >
