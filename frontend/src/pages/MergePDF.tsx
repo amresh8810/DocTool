@@ -1,5 +1,7 @@
 import { useState, useCallback } from 'react'
 import type { DragEvent, ChangeEvent } from 'react'
+import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 
 interface FileInfo {
   file: File
@@ -8,7 +10,7 @@ interface FileInfo {
   sizeFormatted: string
 }
 
-const API_URL = 'http://127.0.0.1:8000/api/pdf/merge'
+const API_URL = '/api/pdf/merge'
 const MAX_FILE_SIZE = 25 * 1024 * 1024 // 25 MB
 const MAX_TOTAL_SIZE = 50 * 1024 * 1024 // 50 MB
 
@@ -166,15 +168,7 @@ export function MergePDFPage() {
 
   return (
     <div className="merge-page">
-      <nav className="navbar">
-        <a href="/" className="navbar-logo">DocuTools</a>
-        <ul className="navbar-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/">All PDF Tools</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Login</a></li>
-        </ul>
-      </nav>
+      <Navbar />
 
       <main className="merge-main">
         <div className="merge-container">
@@ -297,20 +291,7 @@ export function MergePDFPage() {
         </div>
       </main>
 
-      <footer className="footer">
-        <div className="footer-links">
-          <a href="#">About DocuTools</a>
-          <span>|</span>
-          <a href="#">Privacy Policy</a>
-          <span>|</span>
-          <a href="#">Terms of Service</a>
-          <span>|</span>
-          <a href="#">Contact</a>
-        </div>
-        <div className="footer-bottom">
-          <p>2026 DocuTools. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

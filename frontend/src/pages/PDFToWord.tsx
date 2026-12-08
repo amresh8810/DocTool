@@ -1,4 +1,6 @@
 import { useState, useCallback } from 'react'
+import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 
 interface FileInfo {
   file: File
@@ -7,7 +9,7 @@ interface FileInfo {
   sizeFormatted: string
 }
 
-const API_URL = 'http://127.0.0.1:8000/api/pdf/to-word'
+const API_URL = '/api/pdf/to-word'
 const MAX_FILE_SIZE = 25 * 1024 * 1024 // 25 MB
 
 function formatBytes(bytes: number): string {
@@ -159,15 +161,7 @@ export function PDFToWordPage() {
 
   return (
     <div className="merge-page">
-      <nav className="navbar">
-        <a href="/" className="navbar-logo">DocuTools</a>
-        <ul className="navbar-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/">All PDF Tools</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Login</a></li>
-        </ul>
-      </nav>
+      <Navbar />
 
       <main className="merge-main">
         <div className="merge-container">
@@ -244,19 +238,9 @@ export function PDFToWordPage() {
                 </div>
               )}
 
-              <div className="action-section" style={{ marginTop: 24 }}>
-                <label style={{ display: 'block', fontSize: 14, color: 'var(--text)', marginBottom: 6 }}>
-                  Conversion options
-                </label>
-
-                {error && (
-                  <div className="error-message" role="alert" style={{ marginTop: 16 }}>
-                    {error}
-                  </div>
-                )}
-
+              <div className="action-section">
                 {success && originalSize !== null && outputSize !== null && convertedPages !== null && (
-                  <div className="file-summary" style={{ marginTop: 16, textAlign: 'center' }}>
+                  <div className="file-summary">
                     <span>Original: {formatBytes(originalSize)}</span>
                     <span>Output: {formatBytes(outputSize)}</span>
                     <span>Pages: {convertedPages}</span>
@@ -264,12 +248,12 @@ export function PDFToWordPage() {
                 )}
 
                 {success && (
-                  <div className="success-message" role="status" style={{ marginTop: 16 }}>
+                  <div className="success-message" role="status">
                     PDF converted to Word successfully! Your download should start automatically.
                   </div>
                 )}
 
-                <div className="action-buttons" style={{ marginTop: 24 }}>
+                <div className="action-buttons">
                   <button
                     type="button"
                     className="btn btn-secondary"
@@ -297,20 +281,7 @@ export function PDFToWordPage() {
         </div>
       </main>
 
-      <footer className="footer">
-        <div className="footer-links">
-          <a href="#">About DocuTools</a>
-          <span>|</span>
-          <a href="#">Privacy Policy</a>
-          <span>|</span>
-          <a href="#">Terms of Service</a>
-          <span>|</span>
-          <a href="#">Contact</a>
-        </div>
-        <div className="footer-bottom">
-          <p>2026 DocuTools. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

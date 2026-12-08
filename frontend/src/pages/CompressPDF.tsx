@@ -1,5 +1,7 @@
 import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
+import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 
 interface FileInfo {
   file: File
@@ -8,7 +10,7 @@ interface FileInfo {
   sizeFormatted: string
 }
 
-const API_URL = 'http://127.0.0.1:8000/api/pdf/compress'
+const API_URL = '/api/pdf/compress'
 const MAX_FILE_SIZE = 25 * 1024 * 1024 // 25 MB
 
 function formatBytes(bytes: number): string {
@@ -160,15 +162,7 @@ export function CompressPDFPage() {
 
   return (
     <div className="merge-page">
-      <nav className="navbar">
-        <a href="/" className="navbar-logo">DocuTools</a>
-        <ul className="navbar-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/">All PDF Tools</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Login</a></li>
-        </ul>
-      </nav>
+      <Navbar />
 
       <main className="merge-main">
         <div className="merge-container">
@@ -208,26 +202,8 @@ export function CompressPDFPage() {
               </div>
 
               {file && (
-                <p className="upload-hint" style={{ marginTop: 8, textAlign: 'center' }}>
-                  {file.name}
-                </p>
-              )}
-
-              {file && (
-                <p className="upload-hint" style={{ marginTop: 4, textAlign: 'center' }}>
-                  {file.sizeFormatted}
-                </p>
-              )}
-
-              {error && (
-                <div className="validation-errors" role="alert">
-                  <div className="validation-error">{error}</div>
-                </div>
-              )}
-
-              {file && (
                 <div className="file-list" role="list" aria-label="Selected files">
-                  <div key={0} className="file-item" role="listitem">
+                  <div className="file-item" role="listitem">
                     <div className="file-info">
                       <span className="file-name">{file.name}</span>
                       <span className="file-size">{file.sizeFormatted}</span>
@@ -245,97 +221,85 @@ export function CompressPDFPage() {
                 </div>
               )}
 
-              <div className="action-section" style={{ marginTop: 24 }}>
-                  <label style={{ display: 'block', fontSize: 14, color: 'var(--text)', marginBottom: 6 }}>
-                    Compression level
-                  </label>
-                  {COMPRESSION_LEVELS.map((lvl) => (
-                    <label
-                      key={lvl.id}
-                      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text-h)', marginBottom: 4, cursor: 'pointer' }}
-                    >
-                      <input
-                        type="radio"
-                        name="compress-level"
-                        checked={level === lvl.id}
-                        onChange={() => setLevel(lvl.id)}
-                        disabled={isProcessing}
-                      />
-                      <span>{lvl.label}</span>
-                      <span style={{ fontSize: 13, color: 'var(--text)', opacity: 0.7, marginLeft: 6 }}>{lvl.description}</span>
-                    </label>
-                  ))}
-
-                  {error && (
-                    <div className="error-message" role="alert" style={{ marginTop: 16 }}>
-                      {error}
-                    </div>
-                  )}
-
-                  {success && (
-                    <div className="success-message" role="status" style={{ marginTop: 16 }}>
-                      PDF compressed successfully! Your download should start automatically.
-                    </div>
-                  )}
-
-                  {success && originalSize !== null && outputSize !== null && savedPercentage !== null && (
-                    <div className="file-summary" style={{ marginTop: 16, textAlign: 'center' }}>
-                      <span>Original: {formatBytes(originalSize)}</span>
-                      <span>Output: {formatBytes(outputSize)}</span>
-                      <span>Saved: {savedPercentage}%</span>
-                    </div>
-                  )}
-
-                  <div className="action-buttons" style={{ marginTop: 24 }}>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={removeFile}
-                      disabled={!file || isProcessing}
-                    >
-                      Clear File
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={compressFile}
-                      disabled={!canCompress}
-                    >
-                      {isProcessing ? (
-                        <>
-                          <span className="spinner" aria-hidden="true"></span>
-                          Compressing...
-                        </>
-                      ) : (
-                        'Compress PDF'
-                      )}
-                    </button>
+              <div className="action-section">
+                <div className="tool-options-card">
+                  <span className="tool-options-title">Compression level</span>
+                  <div className="tool-option-stack">
+                    {COMPRESSION_LEVELS.map((lvl) => (
+                      <label
+                        key={lvl.id}
+                        className={`tool-level-row ${level === lvl.id ? 'selected' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          name="compress-level"
+                          checked={level === lvl.id}
+                          onChange={() => setLevel(lvl.id)}
+                          disabled={isProcessing}
+                        />
+                        <span className="tool-level-name">{lvl.label}</span>
+                        <span className="tool-level-desc">{lvl.description}</span>
+                      </label>
+                    ))}
                   </div>
-
-                  <p className="action-hint">
-                    Compression is lossless where supported. Metadata, bookmarks, and document structure are preserved.
-                  </p>
                 </div>
 
+                {error && (
+                  <div className="error-message" role="alert">
+                    {error}
+                  </div>
+                )}
+
+                {success && (
+                  <div className="success-message" role="status">
+                    PDF compressed successfully! Your download should start automatically.
+                  </div>
+                )}
+
+                {success && originalSize !== null && outputSize !== null && savedPercentage !== null && (
+                  <div className="file-summary">
+                    <span>Original: {formatBytes(originalSize)}</span>
+                    <span>Output: {formatBytes(outputSize)}</span>
+                    <span>Saved: {savedPercentage}%</span>
+                  </div>
+                )}
+
+                <div className="action-buttons">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={removeFile}
+                    disabled={!file || isProcessing}
+                  >
+                    Clear File
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={compressFile}
+                    disabled={!canCompress}
+                  >
+                    {isProcessing ? (
+                      <>
+                        <span className="spinner" aria-hidden="true"></span>
+                        Compressing...
+                      </>
+                    ) : (
+                      'Compress PDF'
+                    )}
+                  </button>
+                </div>
+
+                <p className="action-hint">
+                  Compression is lossless where supported. Metadata, bookmarks, and document structure are preserved.
+                </p>
+              </div>
             </section>
           </div>
         </div>
       </main>
 
-      <footer className="footer">
-        <div className="footer-links">
-          <a href="#">About DocuTools</a>
-          <span>|</span>
-          <a href="#">Privacy Policy</a>
-          <span>|</span>
-          <a href="#">Terms of Service</a>
-          <span>|</span>
-          <a href="#">Contact</a>
-        </div>
-        <div className="footer-bottom">
-          <p>2026 DocuTools. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

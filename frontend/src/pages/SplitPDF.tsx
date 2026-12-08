@@ -1,5 +1,7 @@
 import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
+import { Navbar } from '../components/Navbar'
+import { Footer } from '../components/Footer'
 
 interface FileInfo {
   file: File
@@ -8,8 +10,8 @@ interface FileInfo {
   sizeFormatted: string
 }
 
-const API_URL = 'http://127.0.0.1:8000/api/pdf/split'
-const INFO_URL = 'http://127.0.0.1:8000/api/pdf/split/info'
+const API_URL = '/api/pdf/split'
+const INFO_URL = '/api/pdf/split/info'
 const MAX_FILE_SIZE = 25 * 1024 * 1024 // 25 MB
 
 function formatBytes(bytes: number): string {
@@ -179,15 +181,7 @@ export function SplitPDFPage() {
 
   return (
     <div className="merge-page">
-      <nav className="navbar">
-        <a href="/" className="navbar-logo">DocuTools</a>
-        <ul className="navbar-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/">All PDF Tools</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Login</a></li>
-        </ul>
-      </nav>
+      <Navbar />
 
       <main className="merge-main">
         <div className="merge-container">
@@ -259,54 +253,56 @@ export function SplitPDFPage() {
               )}
 
               {file && (
-                <div className="action-section" style={{ marginTop: 24 }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text-h)' }}>
-                    <input
-                      type="radio"
-                      name="split-mode"
-                      checked={mode === 'ranges'}
-                      onChange={() => setMode('ranges')}
-                      disabled={isProcessing}
-                    />
-                    Split by page ranges
-                  </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--text-h)', marginLeft: 24 }}>
-                    <input
-                      type="radio"
-                      name="split-mode"
-                      checked={mode === 'extract'}
-                      onChange={() => setMode('extract')}
-                      disabled={isProcessing}
-                    />
-                    Extract pages
-                  </label>
+                <div className="action-section">
+                  <div className="tool-options-card">
+                    <div className="tool-radio-group">
+                      <label className="tool-radio-label">
+                        <input
+                          type="radio"
+                          name="split-mode"
+                          checked={mode === 'ranges'}
+                          onChange={() => setMode('ranges')}
+                          disabled={isProcessing}
+                        />
+                        Split by page ranges
+                      </label>
+                      <label className="tool-radio-label">
+                        <input
+                          type="radio"
+                          name="split-mode"
+                          checked={mode === 'extract'}
+                          onChange={() => setMode('extract')}
+                          disabled={isProcessing}
+                        />
+                        Extract pages
+                      </label>
+                    </div>
 
-                  <div style={{ marginTop: 16 }}>
-                    <label style={{ display: 'block', fontSize: 14, color: 'var(--text)', marginBottom: 6 }}>
-                      Page ranges (e.g. 1-3, 5, 7-9)
-                    </label>
-                    <input
-                      type="text"
-                      value={pages}
-                      onChange={(e) => {
-                        setPages(e.target.value)
-                        setError(null)
-                        setSuccess(false)
-                      }}
-                      placeholder={mode === 'ranges' ? '1-3, 5, 7-9' : '1-3, 5, 7-9'}
-                      disabled={isProcessing}
-                      className="page-range-input"
-                    />
-                    <p className="upload-hint" style={{ marginTop: 4, fontSize: 13 }}>
-                      {mode === 'ranges'
-                        ? 'Each range becomes a separate PDF in the ZIP.'
-                        : 'Extracted pages are combined into one PDF unless "Separate files" is checked.'}
-                    </p>
-                  </div>
+                    <div>
+                      <label className="tool-options-title" style={{ display: 'block', marginBottom: 6 }}>
+                        Page ranges (e.g. 1-3, 5, 7-9)
+                      </label>
+                      <input
+                        type="text"
+                        value={pages}
+                        onChange={(e) => {
+                          setPages(e.target.value)
+                          setError(null)
+                          setSuccess(false)
+                        }}
+                        placeholder="1-3, 5, 7-9"
+                        disabled={isProcessing}
+                        className="page-range-input"
+                      />
+                      <p className="upload-hint" style={{ marginTop: 6 }}>
+                        {mode === 'ranges'
+                          ? 'Each range becomes a separate PDF in the ZIP.'
+                          : 'Extracted pages are combined into one PDF unless "Separate files" is checked.'}
+                      </p>
+                    </div>
 
-                  {mode === 'extract' && (
-                    <div style={{ marginTop: 16 }}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14, color: 'var(--text)', cursor: 'pointer' }}>
+                    {mode === 'extract' && (
+                      <label className="tool-radio-label">
                         <input
                           type="checkbox"
                           checked={separate}
@@ -315,10 +311,10 @@ export function SplitPDFPage() {
                         />
                         Separate files (one PDF per page)
                       </label>
-                    </div>
-                  )}
+                    )}
+                  </div>
 
-                  <div className="action-buttons" style={{ marginTop: 24 }}>
+                  <div className="action-buttons">
                     <button
                       type="button"
                       className="btn btn-secondary"
@@ -356,20 +352,7 @@ export function SplitPDFPage() {
         </div>
       </main>
 
-      <footer className="footer">
-        <div className="footer-links">
-          <a href="#">About DocuTools</a>
-          <span>|</span>
-          <a href="#">Privacy Policy</a>
-          <span>|</span>
-          <a href="#">Terms of Service</a>
-          <span>|</span>
-          <a href="#">Contact</a>
-        </div>
-        <div className="footer-bottom">
-          <p>2026 DocuTools. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }
