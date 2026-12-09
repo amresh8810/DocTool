@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: /api/sitemap.xml
+Sitemap: /sitemap.xml

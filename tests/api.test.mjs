@@ -57,6 +57,13 @@ test('Health and all frontend routes respond 200', async () => {
     '/sign',
     '/summarize',
     '/privacy',
+    '/keyword-research',
+    '/sitemap-generator',
+    '/mobile',
+    '/user',
+    '/user/settings',
+    '/user/profile',
+    '/user/security',
   ]
   for (const route of routes) {
     const res = await fetch(`${BASE_URL}${route}`)
@@ -64,6 +71,22 @@ test('Health and all frontend routes respond 200', async () => {
     const html = await res.text()
     assert.match(html, /<div id="root"><\/div>/)
   }
+
+  const sitemapRes = await fetch(`${BASE_URL}/api/sitemap.xml`)
+  assert.equal(sitemapRes.status, 200)
+  assert.match(await sitemapRes.text(), /<urlset/)
+
+  const llmsRes = await fetch(`${BASE_URL}/llms.txt`)
+  assert.equal(llmsRes.status, 200)
+  assert.match(await llmsRes.text(), /# DocuTools/)
+
+  const robotsRes = await fetch(`${BASE_URL}/robots.txt`)
+  assert.equal(robotsRes.status, 200)
+  assert.match(await robotsRes.text(), /User-agent/)
+
+  const bingRes = await fetch(`${BASE_URL}/BingSiteAuth.xml`)
+  assert.equal(bingRes.status, 200)
+  assert.match(await bingRes.text(), /<users>/)
 })
 
 test('Merge PDF: merges multiple PDFs and validates errors', async () => {

@@ -4,6 +4,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from 'firebase/auth'
@@ -37,11 +38,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const cred = await signInWithPopup(auth, googleProvider)
       await ensureUserProfile(cred.user)
       return cred.user
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Sign-in failed. Please try again.'
-      if (!msg.includes('popup-closed-by-user')) {
-        setAuthError(msg)
+    } catch (err: any) {
+      if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/popup-closed-by-user') {
+        try {
+          await signInWithRedirect(auth, googleProvider)
+          return null
+        } catch (redirectErr) {
+          const msg = redirectErr instanceof Error ? redirectErr.message : 'Google sign-in failed.'
+          setAuthError(msg)
+          return null
+        }
       }
+      const msg = err instanceof Error ? err.message : 'Sign-in failed. Please try again.'
+      setAuthError(msg)
       return null
     } finally {
       setIsSigningIn(false)

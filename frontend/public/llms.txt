@@ -1,0 +1,38 @@
+# DocuTools
+
+> 100% Free Online PDF Suite & Developer Toolkit
+
+DocuTools is a high-performance web platform providing browser-based tools to merge, split, compress, convert, edit, and secure PDF documents.
+
+## Core Tools & Capabilities
+- Merge PDF (/merge): Combine multiple PDF documents into a single ordered file.
+- Split PDF (/split): Extract page ranges or split every page into separate PDF files.
+- Compress PDF (/compress): Reduce file size with Extreme, Recommended, or Low compression profiles.
+- PDF to Word (/to-word): Convert PDF documents into editable Microsoft Word (.docx) documents.
+- PDF to Excel (/to-excel): Extract data tables into Microsoft Excel (.xlsx) spreadsheets.
+- PDF to PowerPoint (/to-ppt): Convert PDF presentations into Microsoft PowerPoint (.pptx) slides.
+- Word to PDF (/word-to-pdf): Convert Microsoft Word (.docx) files into standard PDFs.
+- Excel to PDF (/excel-to-pdf): Convert Microsoft Excel (.xlsx) files into PDF sheets.
+- PowerPoint to PDF (/ppt-to-pdf): Convert presentations to PDF.
+- JPG to PDF (/jpg-to-pdf): Turn images into clean PDF documents.
+- PDF to JPG (/to-jpg): Convert PDF pages into high-resolution JPG images.
+- Edit PDF (/edit): Add custom text, headers, annotations, and visual notes to PDF pages.
+- Sign PDF (/sign): Draw handwritten signatures and place them anywhere on document pages.
+- Protect PDF (/protect): Encrypt PDF files with password protection.
+- Unlock PDF (/unlock): Remove password protection from authorized documents.
+- Rotate PDF (/rotate): Rotate document pages clockwise by 90, 180, or 270 degrees.
+- HTML to PDF (/html-to-pdf): Convert HTML markup or uploaded .html documents into PDF files.
+- Summarize PDF (/summarize): Extract key insights, topics, word counts, and reading statistics.
+- Workflows (/workflows): Build and save multi-step automated pipelines chaining merge, split, compress, and conversion actions.
+- SEO Keyword Research (/keyword-research): Keyword research studio for search volume, intent, and difficulty analysis.
+- XML Sitemap Generator (/sitemap-generator): Generate and download sitemap.xml for search engines.
+
+## Key APIs
+- POST /api/merge: Merge multipart PDF uploads.
+- POST /api/split: Split PDF with ranges or extract parameter.
+- POST /api/compress: Compress PDF with level parameter (fast, balanced, maximum).
+- POST /api/to-word: Convert PDF to DOCX.
+- POST /api/to-excel: Convert PDF to XLSX.
+- POST /api/workflow/run: Execute sequential pipeline steps.
+- GET /api/sitemap.xml: Dynamic XML Sitemap for web crawlers.
+- GET /llms.txt: AI discovery and index file.

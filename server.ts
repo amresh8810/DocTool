@@ -934,6 +934,47 @@ async function createApp() {
     }
   })
 
+  app.get('/api/sitemap.xml', (req: Request, res: Response) => {
+    const protocol = req.protocol || 'https'
+    const host = req.get('host') || 'doctools.app'
+    const baseUrl = `${protocol}://${host}`
+    const currentDate = new Date().toISOString().split('T')[0]
+
+    const routes = [
+      '/', '/merge', '/split', '/compress', '/to-word', '/to-excel',
+      '/workflows', '/keyword-research', '/sitemap-generator', '/rotate',
+      '/watermark', '/jpg-to-pdf', '/to-jpg', '/protect', '/unlock',
+      '/to-ppt', '/word-to-pdf', '/excel-to-pdf', '/ppt-to-pdf',
+      '/html-to-pdf', '/edit', '/sign', '/summarize', '/privacy', '/mobile'
+    ]
+
+    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
+    for (const route of routes) {
+      const priority = route === '/' ? '1.0' : route.includes('merge') || route.includes('compress') || route.includes('to-word') ? '0.9' : '0.8'
+      xml += `  <url>\n    <loc>${baseUrl}${route}</loc>\n    <lastmod>${currentDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`
+    }
+    xml += `</urlset>`
+
+    res.header('Content-Type', 'application/xml')
+    res.send(xml)
+  })
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    res.redirect('/api/sitemap.xml')
+  })
+
+  app.get('/llms.txt', (_req: Request, res: Response) => {
+    res.sendFile(path.resolve('frontend/public/llms.txt'))
+  })
+
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    res.sendFile(path.resolve('frontend/public/robots.txt'))
+  })
+
+  app.get('/BingSiteAuth.xml', (_req: Request, res: Response) => {
+    res.sendFile(path.resolve('frontend/public/BingSiteAuth.xml'))
+  })
+
   registerExtraPdfRoutes(app, {
     upload,
     HttpError,

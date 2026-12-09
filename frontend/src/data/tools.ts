@@ -209,4 +209,13 @@ export const TOOLS: PdfTool[] = [
     route: '/summarize',
     icon: 'intelligence',
   },
+  {
+    id: 'sitemap-generator',
+    name: 'Sitemap Generator',
+    category: 'workflows',
+    description: 'Generate automated XML sitemaps for your website to improve search engine crawling and keyword indexing.',
+    status: 'available',
+    route: '/sitemap-generator',
+    icon: 'sitemap',
+  },
 ]

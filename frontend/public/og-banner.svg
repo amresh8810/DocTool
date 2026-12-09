@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0f172a" />
+  <circle cx="1050" cy="120" r="320" fill="url(#redGlow)" opacity="0.35" />
+  <circle cx="150" cy="550" r="280" fill="url(#coralGlow)" opacity="0.25" />
+  
+  <g transform="translate(100, 140)">
+    <!-- Brand row -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="56" height="56" rx="14" fill="#E5322D" />
+      <path d="M28 42s-14-8.8-16.5-17.7C9.3 17.4 13.8 10.7 20.8 10.7c3.5 0 6.1 1.8 7.2 4 1.1-2.2 3.7-4 7.2-4 7 0 11.5 6.7 9.3 13.6C42 33.2 28 42 28 42z" fill="#ffffff" />
+      <text x="76" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-0.03em">Docu<tspan fill="#E5322D">Tools</tspan></text>
+    </g>
+
+    <!-- Main Headline -->
+    <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">
+      Free Online PDF Tools
+    </text>
+    <text x="0" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#94a3b8">
+      Merge, Split, Compress, Convert, Edit, &amp; Sign PDFs in Seconds.
+    </text>
+
+    <!-- Feature Badges -->
+    <g transform="translate(0, 260)">
+      <rect x="0" y="0" width="160" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="80" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Merge PDF</text>
+
+      <rect x="180" y="0" width="160" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="260" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Split PDF</text>
+
+      <rect x="360" y="0" width="180" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="450" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Compress PDF</text>
+
+      <rect x="560" y="0" width="180" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="650" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">PDF to Word</text>
+
+      <rect x="760" y="0" width="170" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="845" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Workflows</text>
+    </g>
+
+    <!-- Trust banner -->
+    <text x="0" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#10b981">
+      ✓ 100% Free  •  ✓ No Software Required  •  ✓ Private &amp; Secure
+    </text>
+  </g>
+
+  <defs>
+    <radialGradient id="redGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1050 120) rotate(90) scale(320)">
+      <stop stop-color="#E5322D" />
+      <stop offset="1" stop-color="#E5322D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="coralGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 550) rotate(90) scale(280)">
+      <stop stop-color="#f87171" />
+      <stop offset="1" stop-color="#f87171" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>
