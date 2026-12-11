@@ -2,6 +2,7 @@ import { useState, type ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 const SAMPLE_HTML = `<h1>Project Proposal</h1>
 <p>DocuTools converts structured HTML into clean, readable PDF documents.</p>
@@ -51,7 +52,7 @@ export function HtmlToPdfPage() {
         fd.append('html', html)
       }
 
-      const res = await fetch('/api/pdf/html-to-pdf', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/html-to-pdf', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

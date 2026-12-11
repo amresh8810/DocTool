@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@pdfsmaller/pdf-encrypt-lite": "^1.2.0",
     "docx": "^9.0.0",
     "eslint": "^10.16.0",
     "exceljs": "^4.4.0",

@@ -105,14 +105,20 @@ export function PrivacyPolicyPage() {
               </p>
               <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
                 <li>
-                  <strong>In-Memory Processing (Zero Disk Storage):</strong> Merge, Split, Compress, Rotate, Watermark,
-                  Edit, Sign, Summarize, JPG-to-PDF, PDF-to-Word, PDF-to-Excel, PDF-to-PPT, Word/Excel/PPT-to-PDF, and
-                  HTML-to-PDF process uploaded files directly in memory buffers and stream the result straight to your
-                  browser response without writing uploaded PDFs to persistent disk or object buckets.
+                  <strong>Client-Side Browser Processing (Zero Upload on Edge):</strong> When running on our standalone
+                  Cloudflare edge deployment without an external compute backend, documents stay entirely inside your own
+                  browser memory and are never uploaded across the network.
                 </li>
                 <li>
-                  <strong>Isolated Temporary Storage (PDF-to-JPG, Protect, Unlock):</strong> Operations that invoke
-                  Ghostscript write temporary working files into a freshly generated, permission-restricted (
+                  <strong>In-Memory Server Processing (Zero Disk Storage):</strong> When connected to our Node.js API,
+                  Merge, Split, Compress, Rotate, Watermark, Edit, Sign, Summarize, JPG-to-PDF, PDF-to-Word, PDF-to-Excel,
+                  PDF-to-PPT, Word/Excel/PPT-to-PDF, and HTML-to-PDF process uploaded files directly in memory buffers
+                  and stream the result straight to your browser response without writing uploaded PDFs to persistent disk
+                  or object buckets.
+                </li>
+                <li>
+                  <strong>Isolated Temporary Storage (PDF-to-JPG, Protect, Unlock on Server):</strong> Server operations
+                  that invoke Ghostscript write temporary working files into a freshly generated, permission-restricted (
                   <code>0700</code>) random directory per request. A deterministic <code>finally</code> cleanup handler
                   deletes the temporary directory immediately when processing finishes or errors out.
                 </li>

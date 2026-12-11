@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 interface ProtectUnlockProps {
   mode: 'protect' | 'unlock'
@@ -62,7 +63,7 @@ export function ProtectUnlockPDFPage({ mode }: ProtectUnlockProps) {
       fd.append('password', password)
 
       const endpoint = isProtect ? '/api/pdf/protect' : '/api/pdf/unlock'
-      const res = await fetch(endpoint, { method: 'POST', body: fd })
+      const res = await postPdfApi(endpoint, fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

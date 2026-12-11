@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 export function EditPDFPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -60,7 +61,7 @@ export function EditPDFPage() {
       fd.append('pages', pages.trim() || 'all')
       fd.append('addPageNumbers', String(addPageNumbers))
 
-      const res = await fetch('/api/pdf/edit', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/edit', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

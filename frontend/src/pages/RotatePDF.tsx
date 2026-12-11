@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 export function RotatePDFPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -51,7 +52,7 @@ export function RotatePDFPage() {
       fd.append('angle', angle)
       fd.append('pages', pages.trim() || 'all')
 
-      const res = await fetch('/api/pdf/rotate', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/rotate', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 type OfficeMode = 'to-ppt' | 'word-to-pdf' | 'excel-to-pdf' | 'ppt-to-pdf'
 
@@ -100,7 +101,7 @@ export function OfficeConvertPDFPage({ mode }: { mode: OfficeMode }) {
       const fd = new FormData()
       fd.append('file', file)
 
-      const res = await fetch(cfg.endpoint, { method: 'POST', body: fd })
+      const res = await postPdfApi(cfg.endpoint, fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

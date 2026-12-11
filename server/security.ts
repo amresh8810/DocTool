@@ -133,10 +133,11 @@ export function securityHeadersMiddleware(isProd: boolean): RequestHandler {
     const csp = [
       "default-src 'self'",
       scriptSrc,
+      "worker-src 'self' blob:",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https://*.googleusercontent.com https://lh3.googleusercontent.com",
-      "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
+      "connect-src 'self' blob: https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com",
       "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -681,7 +682,11 @@ export function sanitizeSitemapBaseUrl(req: Request): string {
       // Fallback to host header validation
     }
   }
-  const rawHost = String(req.get('host') || 'simplpdf.com').trim()
+  const forwardedHost =
+    SECURITY_CONFIG.trustProxyHops > 0
+      ? String(req.headers['x-forwarded-host'] || '').split(',')[0].trim()
+      : ''
+  const rawHost = String(forwardedHost || req.get('host') || 'simplpdf.com').trim()
   const safeHost = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost) ? rawHost : 'simplpdf.com'
   const proto = req.protocol === 'https' || req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'
   return `${proto}://${safeHost}`

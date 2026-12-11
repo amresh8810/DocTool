@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 export function JpgToPdfPage() {
   const [files, setFiles] = useState<File[]>([])
@@ -56,7 +57,7 @@ export function JpgToPdfPage() {
       fd.append('orientation', orientation)
       fd.append('margin', margin)
 
-      const res = await fetch('/api/pdf/jpg-to-pdf', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/jpg-to-pdf', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

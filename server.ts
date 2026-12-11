@@ -820,7 +820,7 @@ async function createApp() {
 
   app.get('/health', (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store')
-    res.json({ status: 'healthy', service: 'DocuTools' })
+    res.json({ status: 'healthy', service: 'DocuTools', mode: 'server' })
   })
 
   app.post(

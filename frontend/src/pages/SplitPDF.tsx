@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
   file: File
@@ -60,14 +61,14 @@ export function SplitPDFPage() {
     setError(null)
     setSuccess(false)
 
-    fetch(INFO_URL, {
-      method: 'POST',
-      body: (() => {
+    postPdfApi(
+      INFO_URL,
+      (() => {
         const fd = new FormData()
         fd.append('file', newFile)
         return fd
       })(),
-    })
+    )
       .then((res) => {
         if (!res.ok) {
           setError('Unable to read PDF file.')
@@ -146,10 +147,7 @@ export function SplitPDFPage() {
       formData.append('pages', pages)
       formData.append('separate', separate ? 'true' : 'false')
 
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        body: formData,
-      })
+      const response = await postPdfApi(API_URL, formData)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))

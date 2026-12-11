@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 interface SummaryResult {
   filename: string
@@ -52,7 +53,7 @@ export function SummarizePDFPage() {
     try {
       const fd = new FormData()
       fd.append('file', file)
-      const res = await fetch('/api/pdf/summarize', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/summarize', fd)
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
         throw new Error(body.detail || `Server error: ${res.status}`)

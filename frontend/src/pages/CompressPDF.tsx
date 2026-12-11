@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
   file: File
@@ -126,10 +127,7 @@ export function CompressPDFPage() {
       formData.append('file', file.file)
       formData.append('level', level)
 
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        body: formData,
-      })
+      const response = await postPdfApi(API_URL, formData)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))

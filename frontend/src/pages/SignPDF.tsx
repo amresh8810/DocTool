@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, type ChangeEvent, type DragEvent, type P
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 export function SignPDFPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -129,7 +130,7 @@ export function SignPDFPage() {
       fd.append('position', position)
       fd.append('pages', pages.trim() || 'all')
 
-      const res = await fetch('/api/pdf/sign', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/sign', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

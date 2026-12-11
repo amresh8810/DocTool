@@ -13,6 +13,7 @@ import {
   type Timestamp,
 } from 'firebase/firestore'
 import { Navbar } from '../components/Navbar'
+import { postPdfApi } from '../utils/pdfApiClient'
 import { Footer } from '../components/Footer'
 import { useAuth } from '../context/useAuth'
 import { db, handleFirestoreError, OperationType } from '../firebase'
@@ -471,10 +472,7 @@ export function WorkflowsPage() {
         ),
       )
 
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        body: formData,
-      })
+      const response = await postPdfApi(API_URL, formData)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))

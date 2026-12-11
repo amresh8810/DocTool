@@ -2,6 +2,7 @@ import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 export function PdfToJpgPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -46,7 +47,7 @@ export function PdfToJpgPage() {
       fd.append('file', file)
       fd.append('dpi', dpi)
 
-      const res = await fetch('/api/pdf/to-jpg', { method: 'POST', body: fd })
+      const res = await postPdfApi('/api/pdf/to-jpg', fd)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || `Server error: ${res.status}`)

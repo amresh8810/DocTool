@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { DragEvent, ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
   file: File
@@ -134,10 +135,7 @@ export function MergePDFPage() {
       const formData = new FormData()
       files.forEach(f => formData.append('files', f.file))
 
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        body: formData,
-      })
+      const response = await postPdfApi(API_URL, formData)
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
