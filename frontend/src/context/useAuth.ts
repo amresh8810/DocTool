@@ -6,10 +6,13 @@ export interface AuthContextValue {
   authReady: boolean
   isSigningIn: boolean
   authError: string | null
+  authNotice: string | null
   clearAuthError: () => void
+  clearAuthNotice: () => void
   signInWithGoogle: () => Promise<User | null>
   signInWithEmail: (email: string, pass: string) => Promise<User | null>
   signUpWithEmail: (email: string, pass: string) => Promise<User | null>
+  sendPasswordReset: (email: string) => Promise<void>
   logout: () => Promise<void>
 }
 

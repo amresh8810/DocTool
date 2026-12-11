@@ -3,26 +3,47 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
-import type { Express, Request, Response, NextFunction } from 'express'
+import type { Express, Request, Response, NextFunction, RequestHandler } from 'express'
 import type multer from 'multer'
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib'
 import JSZip from 'jszip'
 import ExcelJS from 'exceljs'
 import PptxGenJS from 'pptxgenjs'
+import {
+  SECURITY_CONFIG,
+  buildContentDisposition,
+  extractHtmlBlocksLinear,
+  generateRandomCryptoPassword,
+  getClientIp,
+  inspectPdfSecurity,
+  inspectZipArchiveSafety,
+  isJpegSignature,
+  isPngSignature,
+  logSecurityEvent,
+  scanUploadedBuffer,
+} from './server/security.ts'
 
 const execFileAsync = promisify(execFile)
 
 const PDF_MIME = 'application/pdf'
 const PPTX_MIME = 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-const MAX_FILE_SIZE = 25 * 1024 * 1024
-const MAX_TOTAL_SIZE = 50 * 1024 * 1024
+const MAX_FILE_SIZE = SECURITY_CONFIG.maxFileSize
+const MAX_TOTAL_SIZE = SECURITY_CONFIG.maxTotalUploadSize
 
 export interface ExtractedPdfPageLines {
   lines: Array<{ text: string }>
 }
 
 export interface ExtraPdfDeps {
-  upload: multer.Multer
+  uploadPdfSingle: multer.Multer
+  uploadImagesMany: multer.Multer
+  uploadDocxSingle: multer.Multer
+  uploadXlsxSingle: multer.Multer
+  uploadPptxSingle: multer.Multer
+  uploadHtmlSingle: multer.Multer
+  heavyPdfLimiter: RequestHandler
+  unlockLimiter: RequestHandler
+  heavyConcurrencyGuard: RequestHandler
   HttpError: new (status: number, message: string) => Error
   sanitizeFilename: (name: string | undefined) => string
   isPdfBuffer: (buf: Buffer) => boolean
@@ -140,11 +161,23 @@ function expandPageTargets(pageSpec: string, totalPages: number, parsePageRanges
 
 async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'docutools-'))
+  await fs.chmod(tmpDir, 0o700)
   try {
     return await fn(tmpDir)
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true })
   }
+}
+
+async function runGhostscriptSafe(args: string[], tmpDir: string) {
+  return execFileAsync('gs', args, {
+    timeout: SECURITY_CONFIG.gsTimeoutMs,
+    maxBuffer: 4 * 1024 * 1024,
+    env: {
+      PATH: process.env.PATH || '/usr/bin:/bin',
+      TMPDIR: tmpDir,
+    },
+  })
 }
 
 function validatePassword(pwd: string, HttpError: ExtraPdfDeps['HttpError'], label = 'Password'): string {
@@ -163,10 +196,17 @@ function validatePassword(pwd: string, HttpError: ExtraPdfDeps['HttpError'], lab
 
 export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   const {
-    upload,
+    uploadPdfSingle,
+    uploadImagesMany,
+    uploadDocxSingle,
+    uploadXlsxSingle,
+    uploadPptxSingle,
+    uploadHtmlSingle,
+    heavyPdfLimiter,
+    unlockLimiter,
+    heavyConcurrencyGuard,
     HttpError,
     sanitizeFilename,
-    isPdfBuffer,
     loadPdfOrThrow,
     parsePageRanges,
     extractPdfTextPages,
@@ -174,7 +214,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   } = deps
 
   // 1. Rotate PDF
-  app.post('/api/pdf/rotate', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/pdf/rotate', uploadPdfSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')
@@ -197,7 +237,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       const outBytes = Buffer.from(await doc.save())
       const baseName = sanitizeFilename(file.originalname)
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_rotated.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_rotated.pdf`))
       res.setHeader('X-Rotated-Pages', String(targets.length))
       res.send(outBytes)
     } catch (err) {
@@ -206,7 +246,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 2. Watermark PDF
-  app.post('/api/pdf/watermark', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/pdf/watermark', uploadPdfSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')
@@ -265,7 +305,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       const outBytes = Buffer.from(await doc.save())
       const baseName = sanitizeFilename(file.originalname)
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_watermarked.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_watermarked.pdf`))
       res.send(outBytes)
     } catch (err) {
       next(err)
@@ -273,35 +313,38 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 3. JPG / PNG to PDF
-  app.post('/api/pdf/jpg-to-pdf', upload.array('files'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const files = (req.files as Express.Multer.File[] | undefined) || []
-      if (files.length === 0) throw new HttpError(400, 'Select at least one JPG or PNG image.')
+  app.post(
+    '/api/pdf/jpg-to-pdf',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadImagesMany.array('files'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const files = (req.files as Express.Multer.File[] | undefined) || []
+        if (files.length === 0) throw new HttpError(400, 'Select at least one JPG or PNG image.')
 
-      let totalSize = 0
-      const pageSizeOpt = String(req.body?.pageSize || 'a4')
-      const orientation = String(req.body?.orientation || 'portrait')
-      const marginOpt = String(req.body?.margin || 'small')
-      const margin = marginOpt === 'none' ? 0 : marginOpt === 'normal' ? 48 : 20
+        let totalSize = 0
+        const pageSizeOpt = String(req.body?.pageSize || 'a4')
+        const orientation = String(req.body?.orientation || 'portrait')
+        const marginOpt = String(req.body?.margin || 'small')
+        const margin = marginOpt === 'none' ? 0 : marginOpt === 'normal' ? 48 : 20
 
-      const doc = await PDFDocument.create()
+        const doc = await PDFDocument.create()
 
-      for (const f of files) {
-        totalSize += f.buffer.length
-        if (f.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
-        if (totalSize > MAX_TOTAL_SIZE) throw new HttpError(413, 'Total upload exceeds 50 MB.')
+        for (const f of files) {
+          totalSize += f.buffer.length
+          if (f.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
+          if (totalSize > MAX_TOTAL_SIZE) throw new HttpError(413, 'Total upload exceeds 50 MB.')
 
-        const isJpg = f.buffer.length >= 3 && f.buffer[0] === 0xff && f.buffer[1] === 0xd8 && f.buffer[2] === 0xff
-        const isPng =
-          f.buffer.length >= 8 &&
-          f.buffer[0] === 0x89 &&
-          f.buffer[1] === 0x50 &&
-          f.buffer[2] === 0x4e &&
-          f.buffer[3] === 0x47
+          const scan = await scanUploadedBuffer(f.buffer)
+          if (!scan.clean) throw new HttpError(400, scan.reason)
 
-        if (!isJpg && !isPng) {
-          throw new HttpError(400, `Unsupported image file "${f.originalname}". Upload JPG or PNG images.`)
-        }
+          const isJpg = isJpegSignature(f.buffer)
+          const isPng = isPngSignature(f.buffer)
+
+          if (!isJpg && !isPng) {
+            throw new HttpError(400, `Unsupported image signature in "${sanitizeFilename(f.originalname)}". Upload valid JPG or PNG images.`)
+          }
 
         const embedded = isJpg ? await doc.embedJpg(f.buffer) : await doc.embedPng(f.buffer)
         const imgW = embedded.width
@@ -337,7 +380,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
 
       const outBytes = Buffer.from(await doc.save())
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', 'attachment; filename="images_to_pdf.pdf"')
+      res.setHeader('Content-Disposition', buildContentDisposition('images_to_pdf.pdf'))
       res.setHeader('X-Converted-Pages', String(files.length))
       res.send(outBytes)
     } catch (err) {
@@ -346,157 +389,211 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 4. PDF to JPG (Ghostscript)
-  app.post('/api/pdf/to-jpg', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select a PDF file.')
-      await loadPdfOrThrow(file.buffer)
-
-      const dpi = Math.min(200, Math.max(72, Number(req.body?.dpi ?? 150)))
-      const baseName = sanitizeFilename(file.originalname)
-
-      const result = await withTempDir(async (dir) => {
-        const inputPath = path.join(dir, 'input.pdf')
-        const outputPattern = path.join(dir, 'page-%03d.jpg')
-        await fs.writeFile(inputPath, file.buffer)
-
-        await execFileAsync('gs', [
-          '-dNOPAUSE',
-          '-dBATCH',
-          '-dSAFER',
-          '-sDEVICE=jpeg',
-          `-r${dpi}`,
-          '-dJPEGQ=88',
-          `-sOutputFile=${outputPattern}`,
-          inputPath,
-        ])
-
-        const entries = (await fs.readdir(dir))
-          .filter((name) => /^page-\d+\.jpg$/i.test(name))
-          .sort()
-
-        if (entries.length === 0) {
-          throw new HttpError(400, 'Unable to render pages from this PDF.')
+  app.post(
+    '/api/pdf/to-jpg',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadPdfSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a PDF file.')
+        const parsedDoc = await loadPdfOrThrow(file.buffer)
+        if (parsedDoc.getPageCount() > SECURITY_CONFIG.maxRenderPages) {
+          throw new HttpError(413, `PDF to JPG supports up to ${SECURITY_CONFIG.maxRenderPages} pages per request.`)
         }
 
-        const images = await Promise.all(
-          entries.map(async (entry, idx) => ({
-            name: `${baseName}_page_${idx + 1}.jpg`,
-            buffer: await fs.readFile(path.join(dir, entry)),
-            mimeType: 'image/jpeg',
-          })),
-        )
+        const dpi = Math.min(200, Math.max(72, Number(req.body?.dpi ?? 150)))
+        const baseName = sanitizeFilename(file.originalname)
 
-        if (images.length === 1) {
-          return {
-            buffer: images[0].buffer,
-            mimeType: 'image/jpeg',
-            filename: images[0].name,
-            pages: 1,
+        const result = await withTempDir(async (dir) => {
+          const inputPath = path.join(dir, 'input.pdf')
+          const outputPattern = path.join(dir, 'page-%03d.jpg')
+          await fs.writeFile(inputPath, file.buffer)
+
+          await runGhostscriptSafe(
+            [
+              '-dNOPAUSE',
+              '-dBATCH',
+              '-dSAFER',
+              '-sDEVICE=jpeg',
+              `-r${dpi}`,
+              '-dJPEGQ=88',
+              `-sOutputFile=${outputPattern}`,
+              inputPath,
+            ],
+            dir,
+          )
+
+          const entries = (await fs.readdir(dir))
+            .filter((name) => /^page-\d+\.jpg$/i.test(name))
+            .sort()
+
+          if (entries.length === 0) {
+            throw new HttpError(400, 'Unable to render pages from this PDF.')
           }
-        }
 
-        const zipBuf = await bundleItemsToZip(images)
-        return {
-          buffer: zipBuf,
-          mimeType: 'application/zip',
-          filename: `${baseName}_jpg.zip`,
-          pages: images.length,
-        }
-      })
+          const images = await Promise.all(
+            entries.map(async (entry, idx) => ({
+              name: `${baseName}_page_${idx + 1}.jpg`,
+              buffer: await fs.readFile(path.join(dir, entry)),
+              mimeType: 'image/jpeg',
+            })),
+          )
 
-      res.setHeader('Content-Type', result.mimeType)
-      res.setHeader('Content-Disposition', `attachment; filename="${result.filename}"`)
-      res.setHeader('X-Converted-Pages', String(result.pages))
-      res.send(result.buffer)
-    } catch (err) {
-      next(err)
-    }
-  })
+          if (images.length === 1) {
+            return {
+              buffer: images[0].buffer,
+              mimeType: 'image/jpeg',
+              filename: images[0].name,
+              pages: 1,
+            }
+          }
+
+          const zipBuf = await bundleItemsToZip(images)
+          return {
+            buffer: zipBuf,
+            mimeType: 'application/zip',
+            filename: `${baseName}_jpg.zip`,
+            pages: images.length,
+          }
+        })
+
+        res.setHeader('Content-Type', result.mimeType)
+        res.setHeader('Content-Disposition', buildContentDisposition(result.filename))
+        res.setHeader('X-Converted-Pages', String(result.pages))
+        res.send(result.buffer)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
 
   // 5. Protect PDF (Ghostscript encryption)
-  app.post('/api/pdf/protect', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select a PDF file.')
-      await loadPdfOrThrow(file.buffer)
+  app.post(
+    '/api/pdf/protect',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadPdfSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a PDF file.')
+        await loadPdfOrThrow(file.buffer)
 
-      const password = validatePassword(String(req.body?.password || ''), HttpError)
-      const ownerPassword = `${password}_owner`
-      const baseName = sanitizeFilename(file.originalname)
+        const password = validatePassword(String(req.body?.password || ''), HttpError)
+        const ownerPassword = generateRandomCryptoPassword()
+        const baseName = sanitizeFilename(file.originalname)
 
-      const outBuffer = await withTempDir(async (dir) => {
-        const inputPath = path.join(dir, 'input.pdf')
-        const outputPath = path.join(dir, 'protected.pdf')
-        await fs.writeFile(inputPath, file.buffer)
+        const outBuffer = await withTempDir(async (dir) => {
+          const inputPath = path.join(dir, 'input.pdf')
+          const outputPath = path.join(dir, 'protected.pdf')
+          await fs.writeFile(inputPath, file.buffer)
 
-        await execFileAsync('gs', [
-          '-dNOPAUSE',
-          '-dBATCH',
-          '-dSAFER',
-          '-sDEVICE=pdfwrite',
-          `-sUserPassword=${password}`,
-          `-sOwnerPassword=${ownerPassword}`,
-          '-dEncryptionR=3',
-          '-dKeyLength=128',
-          `-sOutputFile=${outputPath}`,
-          inputPath,
-        ])
+          await runGhostscriptSafe(
+            [
+              '-dNOPAUSE',
+              '-dBATCH',
+              '-dSAFER',
+              '-sDEVICE=pdfwrite',
+              `-sUserPassword=${password}`,
+              `-sOwnerPassword=${ownerPassword}`,
+              '-dEncryptionR=3',
+              '-dKeyLength=128',
+              `-sOutputFile=${outputPath}`,
+              inputPath,
+            ],
+            dir,
+          )
 
-        return fs.readFile(outputPath)
-      })
+          return fs.readFile(outputPath)
+        })
 
-      res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_protected.pdf"`)
-      res.send(outBuffer)
-    } catch (err) {
-      next(err)
-    }
-  })
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_protected.pdf`))
+        res.send(outBuffer)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
 
   // 6. Unlock PDF (Ghostscript decryption)
-  app.post('/api/pdf/unlock', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select a PDF file.')
-      if (!isPdfBuffer(file.buffer)) throw new HttpError(400, 'Invalid PDF file.')
-      if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
+  app.post(
+    '/api/pdf/unlock',
+    unlockLimiter,
+    heavyConcurrencyGuard,
+    uploadPdfSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a PDF file.')
+        if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
 
-      const password = validatePassword(String(req.body?.password || ''), HttpError)
-      const baseName = sanitizeFilename(file.originalname)
+        const scan = await scanUploadedBuffer(file.buffer)
+        if (!scan.clean) throw new HttpError(400, scan.reason)
 
-      const outBuffer = await withTempDir(async (dir) => {
-        const inputPath = path.join(dir, 'locked.pdf')
-        const outputPath = path.join(dir, 'unlocked.pdf')
-        await fs.writeFile(inputPath, file.buffer)
+        const sec = inspectPdfSecurity(file.buffer)
+        if (!sec.ok) throw new HttpError(400, sec.reason)
 
-        try {
-          await execFileAsync('gs', [
-            '-dNOPAUSE',
-            '-dBATCH',
-            '-dSAFER',
-            '-sDEVICE=pdfwrite',
-            `-sPDFPassword=${password}`,
-            `-sOutputFile=${outputPath}`,
-            inputPath,
-          ])
-        } catch {
-          throw new HttpError(400, 'Incorrect PDF password or unable to decrypt this file.')
+        const password = validatePassword(String(req.body?.password || ''), HttpError)
+        const baseName = sanitizeFilename(file.originalname)
+
+        const outBuffer = await withTempDir(async (dir) => {
+          const inputPath = path.join(dir, 'locked.pdf')
+          const outputPath = path.join(dir, 'unlocked.pdf')
+          await fs.writeFile(inputPath, file.buffer)
+
+          try {
+            await runGhostscriptSafe(
+              [
+                '-dNOPAUSE',
+                '-dBATCH',
+                '-dSAFER',
+                '-sDEVICE=pdfwrite',
+                `-sPDFPassword=${password}`,
+                `-sOutputFile=${outputPath}`,
+                inputPath,
+              ],
+              dir,
+            )
+          } catch {
+            logSecurityEvent({
+              event: 'unlock_failed',
+              severity: 'warn',
+              ip: getClientIp(req),
+              method: req.method,
+              path: req.path,
+              status: 400,
+              detail: 'PDF decryption failed (invalid password or corrupted file)',
+            })
+            throw new HttpError(400, 'Incorrect PDF password or unable to decrypt this file.')
+          }
+
+          return fs.readFile(outputPath)
+        })
+
+        const unlockedDoc = await PDFDocument.load(outBuffer, { ignoreEncryption: true })
+        if (unlockedDoc.getPageCount() > SECURITY_CONFIG.maxPdfPages) {
+          throw new HttpError(413, `Maximum ${SECURITY_CONFIG.maxPdfPages} pages allowed.`)
         }
 
-        return fs.readFile(outputPath)
-      })
-
-      res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_unlocked.pdf"`)
-      res.send(outBuffer)
-    } catch (err) {
-      next(err)
-    }
-  })
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_unlocked.pdf`))
+        res.send(outBuffer)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
 
   // 7. PDF to PowerPoint (.pptx)
-  app.post('/api/pdf/to-ppt', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post(
+    '/api/pdf/to-ppt',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadPdfSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')
@@ -546,7 +643,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
 
       const pptxData = (await pptx.write({ outputType: 'nodebuffer' })) as Buffer
       res.setHeader('Content-Type', PPTX_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}.pptx"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}.pptx`))
       res.setHeader('X-Converted-Pages', String(totalPages))
       res.send(pptxData)
     } catch (err) {
@@ -603,108 +700,178 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   }
 
   // 8. Word (.docx) to PDF
-  app.post('/api/pdf/word-to-pdf', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select a Word (.docx) file.')
-      if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
-
-      let zip: JSZip
+  app.post(
+    '/api/pdf/word-to-pdf',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadDocxSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
       try {
-        zip = await JSZip.loadAsync(file.buffer)
-      } catch {
-        throw new HttpError(400, 'Invalid DOCX file.')
-      }
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a Word (.docx) file.')
+        if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
 
-      const docEntry = zip.file('word/document.xml')
-      if (!docEntry) {
-        throw new HttpError(400, 'Invalid Word document (only .docx files are supported).')
-      }
+        const scan = await scanUploadedBuffer(file.buffer)
+        if (!scan.clean) throw new HttpError(400, scan.reason)
 
-      const xml = await docEntry.async('string')
-      const paragraphs = xml.match(/<w:p[\s>][\s\S]*?<\/w:p>/g) || []
-      const blocks: Array<{ text: string; heading?: boolean }> = []
-
-      for (const pXml of paragraphs) {
-        const isHeading = /w:pStyle w:val="Heading/i.test(pXml)
-        const textRuns = [...pXml.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)]
-          .map((m) => decodeXmlEntities(m[1]))
-          .join('')
-          .trim()
-        if (textRuns) {
-          blocks.push({ text: textRuns, heading: isHeading })
+        const zipCheck = inspectZipArchiveSafety(file.buffer)
+        if (!zipCheck.ok) {
+          logSecurityEvent({
+            event: 'archive_bomb_blocked',
+            severity: 'warn',
+            ip: getClientIp(req),
+            method: req.method,
+            path: req.path,
+            status: 400,
+            detail: zipCheck.reason,
+          })
+          throw new HttpError(400, zipCheck.reason)
         }
-      }
 
-      if (blocks.length === 0) {
-        throw new HttpError(400, 'No readable text found inside this Word document.')
-      }
+        let zip: JSZip
+        try {
+          zip = await JSZip.loadAsync(file.buffer)
+        } catch {
+          throw new HttpError(400, 'Invalid DOCX file.')
+        }
 
-      const pdfBuffer = await renderBlocksToPdf(blocks)
-      const baseName = sanitizeFilename(file.originalname.replace(/\.docx?$/i, ''))
-      res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}.pdf"`)
-      res.send(pdfBuffer)
-    } catch (err) {
-      next(err)
-    }
-  })
+        const docEntry = zip.file('word/document.xml')
+        if (!docEntry) {
+          throw new HttpError(400, 'Invalid Word document (only .docx files are supported).')
+        }
+
+        const xml = await docEntry.async('string')
+        const paragraphs = xml.match(/<w:p[\s>][\s\S]*?<\/w:p>/g) || []
+        const blocks: Array<{ text: string; heading?: boolean }> = []
+
+        for (const pXml of paragraphs) {
+          const isHeading = /w:pStyle w:val="Heading/i.test(pXml)
+          const textRuns = [...pXml.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)]
+            .map((m) => decodeXmlEntities(m[1]))
+            .join('')
+            .trim()
+          if (textRuns) {
+            blocks.push({ text: textRuns, heading: isHeading })
+          }
+        }
+
+        if (blocks.length === 0) {
+          throw new HttpError(400, 'No readable text found inside this Word document.')
+        }
+
+        const pdfBuffer = await renderBlocksToPdf(blocks)
+        const baseName = sanitizeFilename(file.originalname.replace(/\.docx?$/i, ''))
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}.pdf`))
+        res.send(pdfBuffer)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
 
   // 9. Excel (.xlsx) to PDF
-  app.post('/api/pdf/excel-to-pdf', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select an Excel (.xlsx) file.')
-      if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
-
-      const wb = new ExcelJS.Workbook()
+  app.post(
+    '/api/pdf/excel-to-pdf',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadXlsxSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
       try {
-        await wb.xlsx.load(file.buffer as unknown as ArrayBuffer)
-      } catch {
-        throw new HttpError(400, 'Invalid Excel (.xlsx) file.')
-      }
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select an Excel (.xlsx) file.')
+        if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
 
-      const blocks: Array<{ text: string; heading?: boolean }> = []
-      wb.eachSheet((ws) => {
-        blocks.push({ text: `Worksheet: ${ws.name}`, heading: true })
-        ws.eachRow((row) => {
-          const vals = (row.values as unknown[])
-            .slice(1)
-            .map((v) => (v == null ? '' : typeof v === 'object' && 'text' in v ? String((v as { text: unknown }).text) : String(v)))
-          const line = vals.join('   |   ').trim()
-          if (line) {
-            blocks.push({ text: line })
-          }
+        const scan = await scanUploadedBuffer(file.buffer)
+        if (!scan.clean) throw new HttpError(400, scan.reason)
+
+        const zipCheck = inspectZipArchiveSafety(file.buffer)
+        if (!zipCheck.ok) {
+          logSecurityEvent({
+            event: 'archive_bomb_blocked',
+            severity: 'warn',
+            ip: getClientIp(req),
+            method: req.method,
+            path: req.path,
+            status: 400,
+            detail: zipCheck.reason,
+          })
+          throw new HttpError(400, zipCheck.reason)
+        }
+
+        const wb = new ExcelJS.Workbook()
+        try {
+          await wb.xlsx.load(file.buffer as unknown as ArrayBuffer)
+        } catch {
+          throw new HttpError(400, 'Invalid Excel (.xlsx) file.')
+        }
+
+        const blocks: Array<{ text: string; heading?: boolean }> = []
+        wb.eachSheet((ws) => {
+          blocks.push({ text: `Worksheet: ${ws.name}`, heading: true })
+          ws.eachRow((row) => {
+            const vals = (row.values as unknown[])
+              .slice(1)
+              .map((v) =>
+                v == null ? '' : typeof v === 'object' && 'text' in v ? String((v as { text: unknown }).text) : String(v),
+              )
+            const line = vals.join('   |   ').trim()
+            if (line) {
+              blocks.push({ text: line })
+            }
+          })
         })
-      })
 
-      if (blocks.length === 0) {
-        throw new HttpError(400, 'No data found inside this Excel workbook.')
+        if (blocks.length === 0) {
+          throw new HttpError(400, 'No data found inside this Excel workbook.')
+        }
+
+        const pdfBuffer = await renderBlocksToPdf(blocks, true)
+        const baseName = sanitizeFilename(file.originalname.replace(/\.xlsx?$/i, ''))
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}.pdf`))
+        res.send(pdfBuffer)
+      } catch (err) {
+        next(err)
       }
-
-      const pdfBuffer = await renderBlocksToPdf(blocks, true)
-      const baseName = sanitizeFilename(file.originalname.replace(/\.xlsx?$/i, ''))
-      res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}.pdf"`)
-      res.send(pdfBuffer)
-    } catch (err) {
-      next(err)
-    }
-  })
+    },
+  )
 
   // 10. PowerPoint (.pptx) to PDF
-  app.post('/api/pdf/ppt-to-pdf', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const file = req.file
-      if (!file) throw new HttpError(400, 'Select a PowerPoint (.pptx) file.')
-      if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
-
-      let zip: JSZip
+  app.post(
+    '/api/pdf/ppt-to-pdf',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadPptxSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
       try {
-        zip = await JSZip.loadAsync(file.buffer)
-      } catch {
-        throw new HttpError(400, 'Invalid PPTX file.')
-      }
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a PowerPoint (.pptx) file.')
+        if (file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
+
+        const scan = await scanUploadedBuffer(file.buffer)
+        if (!scan.clean) throw new HttpError(400, scan.reason)
+
+        const zipCheck = inspectZipArchiveSafety(file.buffer)
+        if (!zipCheck.ok) {
+          logSecurityEvent({
+            event: 'archive_bomb_blocked',
+            severity: 'warn',
+            ip: getClientIp(req),
+            method: req.method,
+            path: req.path,
+            status: 400,
+            detail: zipCheck.reason,
+          })
+          throw new HttpError(400, zipCheck.reason)
+        }
+
+        let zip: JSZip
+        try {
+          zip = await JSZip.loadAsync(file.buffer)
+        } catch {
+          throw new HttpError(400, 'Invalid PPTX file.')
+        }
 
       const slideNames = Object.keys(zip.files)
         .filter((name) => /^ppt\/slides\/slide\d+\.xml$/i.test(name))
@@ -769,7 +936,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       const pdfBuffer = Buffer.from(await doc.save())
       const baseName = sanitizeFilename(file.originalname.replace(/\.pptx?$/i, ''))
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}.pdf`))
       res.setHeader('X-Converted-Pages', String(slideNames.length))
       res.send(pdfBuffer)
     } catch (err) {
@@ -777,45 +944,37 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
     }
   })
 
-  // 11. HTML to PDF
-  app.post('/api/pdf/html-to-pdf', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  // 11. HTML to PDF (ReDoS-safe linear parser + strict size cap)
+  app.post('/api/pdf/html-to-pdf', uploadHtmlSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       let rawHtml = String(req.body?.html || '')
       if (req.file) {
-        if (req.file.buffer.length > MAX_FILE_SIZE) throw new HttpError(413, 'Individual file exceeds 25 MB.')
+        if (req.file.buffer.length > SECURITY_CONFIG.maxHtmlBytes) {
+          throw new HttpError(413, 'HTML file exceeds 512 KB limit.')
+        }
+        const scan = await scanUploadedBuffer(req.file.buffer)
+        if (!scan.clean) throw new HttpError(400, scan.reason)
+        if (req.file.buffer.includes(0)) {
+          throw new HttpError(400, 'Invalid binary bytes in HTML file.')
+        }
         rawHtml = req.file.buffer.toString('utf8')
+      }
+      if (Buffer.byteLength(rawHtml, 'utf8') > SECURITY_CONFIG.maxHtmlBytes) {
+        throw new HttpError(413, 'HTML input exceeds 512 KB limit.')
       }
       if (!rawHtml.trim()) {
         throw new HttpError(400, 'Enter HTML markup or upload an HTML file.')
       }
 
-      const cleaned = rawHtml
-        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-        .replace(/<br\s*\/?>/gi, '\n')
-
-      const blocks: Array<{ text: string; heading?: boolean }> = []
-      const blockMatches = cleaned.matchAll(/<(h[1-6]|p|li|div|blockquote)[^>]*>([\s\S]*?)<\/\1>/gi)
-      for (const match of blockMatches) {
-        const tag = match[1].toLowerCase()
-        const inner = decodeXmlEntities(match[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
-        if (!inner) continue
-        blocks.push({
-          text: tag === 'li' ? `* ${inner}` : inner,
-          heading: tag.startsWith('h'),
-        })
-      }
-
+      const blocks = extractHtmlBlocksLinear(rawHtml, decodeXmlEntities)
       if (blocks.length === 0) {
-        const fallback = decodeXmlEntities(cleaned.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
-        if (!fallback) throw new HttpError(400, 'No readable content found in HTML.')
-        blocks.push({ text: fallback })
+        throw new HttpError(400, 'No readable content found in HTML.')
       }
 
       const pdfBuffer = await renderBlocksToPdf(blocks)
       const baseName = req.file ? sanitizeFilename(req.file.originalname.replace(/\.html?$/i, '')) : 'webpage'
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}.pdf`))
       res.send(pdfBuffer)
     } catch (err) {
       next(err)
@@ -823,7 +982,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 12. Edit PDF (Add text stamp + optional page numbers)
-  app.post('/api/pdf/edit', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/pdf/edit', uploadPdfSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')
@@ -886,7 +1045,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       const outBytes = Buffer.from(await doc.save())
       const baseName = sanitizeFilename(file.originalname)
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_edited.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_edited.pdf`))
       res.send(outBytes)
     } catch (err) {
       next(err)
@@ -894,7 +1053,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 13. Sign PDF (Embed PNG signature onto chosen page(s))
-  app.post('/api/pdf/sign', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/pdf/sign', uploadPdfSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')
@@ -906,8 +1065,8 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       }
 
       const pngBuffer = Buffer.from(sigDataUrl.slice(prefix.length), 'base64')
-      if (pngBuffer.length < 32 || pngBuffer.length > 5 * 1024 * 1024) {
-        throw new HttpError(400, 'Invalid signature image.')
+      if (pngBuffer.length < 32 || pngBuffer.length > 5 * 1024 * 1024 || !isPngSignature(pngBuffer)) {
+        throw new HttpError(400, 'Invalid PNG signature image.')
       }
 
       const doc = await loadPdfOrThrow(file.buffer)
@@ -942,7 +1101,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       const outBytes = Buffer.from(await doc.save())
       const baseName = sanitizeFilename(file.originalname)
       res.setHeader('Content-Type', PDF_MIME)
-      res.setHeader('Content-Disposition', `attachment; filename="${baseName}_signed.pdf"`)
+      res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_signed.pdf`))
       res.send(outBytes)
     } catch (err) {
       next(err)
@@ -950,7 +1109,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   })
 
   // 14. Summarize PDF (Deterministic local extractive summary — no external LLM)
-  app.post('/api/pdf/summarize', upload.single('file'), async (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/pdf/summarize', uploadPdfSingle.single('file'), async (req: Request, res: Response, next: NextFunction) => {
     try {
       const file = req.file
       if (!file) throw new HttpError(400, 'Select a PDF file.')

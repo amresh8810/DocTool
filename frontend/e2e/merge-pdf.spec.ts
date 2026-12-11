@@ -1,20 +1,13 @@
 import { test, expect } from '@playwright/test'
-import fs from 'fs'
+import { makePdfUpload, makeTextUpload } from './helpers'
 
 test.describe('MergePDF End-to-End Verification', () => {
-  const baseURL = 'http://localhost:5173'
-  const test1Pdf = 'C:/Users/Amresh kumar/docutools/backend/test1.pdf'
-  const test2Pdf = 'C:/Users/Amresh kumar/docutools/backend/test2.pdf'
-  const tempTxt = 'C:/Users/Amresh kumar/docutools/backend/test-invalid.txt'
+  const test1Pdf = makePdfUpload('test1.pdf', ['Doc 1 Page 1'])
+  const test2Pdf = makePdfUpload('test2.pdf', ['Doc 2 Page 1'])
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(`${baseURL}/merge`)
-    await expect(page).toHaveURL(`${baseURL}/merge`)
-  })
-
-  test.afterEach(async () => {
-    // Clean up temp file if it exists
-    try { fs.unlinkSync(tempTxt) } catch {}
+    await page.goto('/merge')
+    await expect(page).toHaveURL(/\/merge$/)
   })
 
   test('page loads with correct UI elements', async ({ page }) => {
@@ -26,26 +19,21 @@ test.describe('MergePDF End-to-End Verification', () => {
     await expect(fileInput).toBeVisible()
     const mergeButton = page.getByRole('button', { name: 'Merge PDFs' })
     await expect(mergeButton).toBeDisabled()
-    await expect(page.getByText('2026 DocuTools. All rights reserved.')).toBeVisible()
+    await expect(page.locator('.footer-copyright-note')).toContainText('DocuTools 2026')
   })
 
   test('merge button disabled with fewer than 2 files', async ({ page }) => {
     const fileInput = page.locator('input[type="file"]')
     await fileInput.setInputFiles(test1Pdf)
 
-    // With only 1 file, merge button should be disabled
     const mergeButton = page.getByRole('button', { name: 'Merge PDFs' })
     await expect(mergeButton).toBeDisabled()
   })
 
   test('shows validation error for invalid file type', async ({ page }) => {
-    // Create a temporary text file to test invalid type
-    fs.writeFileSync(tempTxt, 'not a pdf')
-
     const fileInput = page.locator('input[type="file"]')
-    await fileInput.setInputFiles(tempTxt)
+    await fileInput.setInputFiles(makeTextUpload())
 
-    // Should show validation error
     await expect(page.getByText(/Not a PDF file/)).toBeVisible()
   })
 
@@ -56,14 +44,8 @@ test.describe('MergePDF End-to-End Verification', () => {
     const mergeButton = page.getByRole('button', { name: 'Merge PDFs' })
     await expect(mergeButton).toBeEnabled()
 
-    // Click merge - should show loading state
     await mergeButton.click()
-
-    // The "Merging..." text should appear briefly
-    // We check for either loading or success state appearing
     await expect(page.getByRole('button', { name: /Merge|Merging/ })).toBeVisible()
-
-    // Wait for success
     await expect(page.getByText('PDF merged successfully! Your download should start automatically.')).toBeVisible({ timeout: 30000 })
   })
 
@@ -74,7 +56,6 @@ test.describe('MergePDF End-to-End Verification', () => {
     const mergeButton = page.getByRole('button', { name: 'Merge PDFs' })
     await mergeButton.click()
 
-    // Wait for success message confirming server responded
     await expect(page.getByText('PDF merged successfully! Your download should start automatically.')).toBeVisible({ timeout: 30000 })
   })
 
@@ -108,7 +89,6 @@ test.describe('MergePDF End-to-End Verification', () => {
     const fileInput = page.locator('input[type="file"]')
     await fileInput.setInputFiles([test1Pdf, test2Pdf])
 
-    // File summary should show total size
     await expect(page.getByText(/Total:/)).toBeVisible()
   })
 })

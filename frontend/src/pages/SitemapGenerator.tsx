@@ -27,39 +27,74 @@ const DEFAULT_ROUTES = [
   { path: '/sign', priority: '0.8', changefreq: 'monthly' },
   { path: '/summarize', priority: '0.8', changefreq: 'monthly' },
   { path: '/privacy', priority: '0.5', changefreq: 'yearly' },
+  { path: '/terms', priority: '0.5', changefreq: 'yearly' },
 ]
 
 const currentDate = new Date().toISOString().split('T')[0]
 
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
+function normalizeHttpOrigin(rawInput: string): { valid: boolean; origin: string } {
+  const trimmed = rawInput.trim()
+  if (!trimmed) return { valid: false, origin: 'https://simplpdf.com' }
+  try {
+    const parsed = new URL(trimmed)
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return { valid: false, origin: 'https://simplpdf.com' }
+    }
+    return { valid: true, origin: parsed.origin }
+  } catch {
+    return { valid: false, origin: 'https://simplpdf.com' }
+  }
+}
+
 export function SitemapGeneratorPage() {
-  const [domain, setDomain] = useState('https://doctools.app')
+  const [domain, setDomain] = useState('https://simplpdf.com')
   const [copied, setCopied] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+
+  const { valid: domainValid, origin: safeOrigin } = normalizeHttpOrigin(domain)
 
   const generatedXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${DEFAULT_ROUTES.map(
   (route) => `  <url>
-    <loc>${domain.replace(/\/$/, '')}${route.path}</loc>
+    <loc>${escapeXml(`${safeOrigin}${route.path}`)}</loc>
     <lastmod>${currentDate}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
-  </url>`
+  </url>`,
 ).join('\n')}
 </urlset>`
 
   const handleCopy = () => {
+    if (!domainValid) {
+      setNotice('Please enter a valid http:// or https:// base domain URL first.')
+      return
+    }
     void navigator.clipboard.writeText(generatedXml)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
   const handleDownload = () => {
+    if (!domainValid) {
+      setNotice('Please enter a valid http:// or https:// base domain URL first.')
+      return
+    }
     const blob = new Blob([generatedXml], { type: 'application/xml' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
     a.download = 'sitemap.xml'
+    a.rel = 'noopener noreferrer'
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -84,18 +119,23 @@ ${DEFAULT_ROUTES.map(
                 <label htmlFor="domain-input">Website Base Domain URL</label>
                 <input
                   id="domain-input"
-                  type="text"
+                  type="url"
                   value={domain}
                   onChange={(e) => setDomain(e.target.value)}
                   placeholder="https://yourwebsite.com"
                   style={{
                     padding: '0.75rem 1rem',
                     borderRadius: '0.5rem',
-                    border: '1px solid #cbd5e1',
+                    border: `1px solid ${domainValid ? '#cbd5e1' : '#dc2626'}`,
                     fontSize: '1rem',
                     outline: 'none',
                   }}
                 />
+                {!domainValid && (
+                  <p className="error-message" role="alert" style={{ marginTop: 8 }}>
+                    Enter a valid http:// or https:// domain URL (preview defaults to https://simplpdf.com).
+                  </p>
+                )}
               </div>
 
               <div className="tool-field">
@@ -140,7 +180,7 @@ ${DEFAULT_ROUTES.map(
               {notice && <div className="success-message">{notice}</div>}
 
               <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '0.5rem', border: '1px solid #e2e8f0', fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
-                <strong>SEO Tip:</strong> Upload the downloaded <code>sitemap.xml</code> to the root directory of your web server (e.g. <code>https://yourdomain.com/sitemap.xml</code>) and submit it via Google Search Console to index all your PDF tools and keywords instantly.
+                <strong>SEO Tip:</strong> Upload the downloaded <code>sitemap.xml</code> to the root directory of your web server (e.g. <code>https://simplpdf.com/sitemap.xml</code>) and submit it via Google Search Console to index all your PDF tools and keywords instantly.
               </div>
             </div>
           </div>

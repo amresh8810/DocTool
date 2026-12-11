@@ -445,7 +445,15 @@ test('Office, HTML, and Summarize PDF tools', async () => {
   slide.addText('Hello Presentation PDF', { x: 1, y: 1, w: 6, h: 1 })
   const pptxBuf = Buffer.from(await pptx.write({ outputType: 'nodebuffer' }))
   const pptToPdfFd = new FormData()
-  pptToPdfFd.append('file', makeFormFile(pptxBuf, 'deck.pptx'), 'deck.pptx')
+  pptToPdfFd.append(
+    'file',
+    makeFormFile(
+      pptxBuf,
+      'deck.pptx',
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ),
+    'deck.pptx',
+  )
   const pptToPdfRes = await fetch(`${BASE_URL}/api/pdf/ppt-to-pdf`, { method: 'POST', body: pptToPdfFd })
   assert.equal(pptToPdfRes.status, 200)
   const pptPdfDoc = await PDFDocument.load(Buffer.from(await pptToPdfRes.arrayBuffer()))
@@ -457,7 +465,15 @@ test('Office, HTML, and Summarize PDF tools', async () => {
   })
   const docxBuf = await Packer.toBuffer(docxDoc)
   const wordFd = new FormData()
-  wordFd.append('file', makeFormFile(docxBuf, 'sample.docx'), 'sample.docx')
+  wordFd.append(
+    'file',
+    makeFormFile(
+      docxBuf,
+      'sample.docx',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ),
+    'sample.docx',
+  )
   const wordRes = await fetch(`${BASE_URL}/api/pdf/word-to-pdf`, { method: 'POST', body: wordFd })
   assert.equal(wordRes.status, 200)
   const wordPdfDoc = await PDFDocument.load(Buffer.from(await wordRes.arrayBuffer()))
@@ -470,7 +486,15 @@ test('Office, HTML, and Summarize PDF tools', async () => {
   ws.addRow(['North', 500])
   const xlsxBuf = Buffer.from(await wb.xlsx.writeBuffer())
   const excelFd = new FormData()
-  excelFd.append('file', makeFormFile(xlsxBuf, 'sales.xlsx'), 'sales.xlsx')
+  excelFd.append(
+    'file',
+    makeFormFile(
+      xlsxBuf,
+      'sales.xlsx',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    ),
+    'sales.xlsx',
+  )
   const excelRes = await fetch(`${BASE_URL}/api/pdf/excel-to-pdf`, { method: 'POST', body: excelFd })
   assert.equal(excelRes.status, 200)
   const excelPdfDoc = await PDFDocument.load(Buffer.from(await excelRes.arrayBuffer()))

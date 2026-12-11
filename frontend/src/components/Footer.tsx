@@ -146,10 +146,10 @@ export function Footer({ onNotify, showTrustSection = true }: FooterProps) {
             <div className="footer-col">
               <h3 className="footer-col-title">{t.footer.legal}</h3>
               <ul className="footer-col-links">
-                <li><Link to="/privacy">{t.footer.security}</Link></li>
+                <li><Link to="/retention">{t.footer.security}</Link></li>
                 <li><Link to="/privacy">{t.footer.privacyPolicy}</Link></li>
-                <li><Link to="/privacy">{t.footer.terms}</Link></li>
-                <li><Link to="/privacy">{t.footer.cookies}</Link></li>
+                <li><Link to="/terms">{t.footer.terms}</Link></li>
+                <li><Link to="/privacy#data-deletion">{t.footer.cookies}</Link></li>
               </ul>
             </div>
 

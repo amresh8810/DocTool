@@ -1,18 +1,12 @@
 import { test, expect } from '@playwright/test'
-import fs from 'fs'
+import { makePdfUpload, makeTextUpload } from './helpers'
 
 test.describe('SplitPDF End-to-End Verification', () => {
-  const baseURL = 'http://localhost:5173'
-  const multiPdf = 'C:/Users/Amresh kumar/docutools/backend/test_split_multi.pdf'
-  const tempTxt = 'C:/Users/Amresh kumar/docutools/backend/test-invalid.txt'
+  const multiPdf = makePdfUpload('test_split_multi.pdf', ['Page 1', 'Page 2', 'Page 3', 'Page 4'])
 
   test.beforeEach(async ({ page }) => {
-    await page.goto(`${baseURL}/split`)
-    await expect(page).toHaveURL(`${baseURL}/split`)
-  })
-
-  test.afterEach(async () => {
-    try { fs.unlinkSync(tempTxt) } catch {}
+    await page.goto('/split')
+    await expect(page).toHaveURL(/\/split$/)
   })
 
   test('page loads with correct UI elements', async ({ page }) => {
@@ -22,7 +16,7 @@ test.describe('SplitPDF End-to-End Verification', () => {
     await expect(page.getByText('Select one PDF file (max 25 MB)')).toBeVisible()
     const fileInput = page.locator('input[type="file"]')
     await expect(fileInput).toBeVisible()
-    await expect(page.getByText('2026 DocuTools. All rights reserved.')).toBeVisible()
+    await expect(page.locator('.footer-copyright-note')).toContainText('DocuTools 2026')
   })
 
   test('shows page count after selecting a PDF', async ({ page }) => {
@@ -47,10 +41,8 @@ test.describe('SplitPDF End-to-End Verification', () => {
   })
 
   test('shows validation error for invalid file type', async ({ page }) => {
-    fs.writeFileSync(tempTxt, 'not a pdf')
-
     const fileInput = page.locator('input[type="file"]')
-    await fileInput.setInputFiles(tempTxt)
+    await fileInput.setInputFiles(makeTextUpload())
 
     await expect(page.getByText(/Not a PDF file/)).toBeVisible()
   })

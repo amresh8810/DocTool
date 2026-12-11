@@ -170,6 +170,8 @@ function App() {
         <Route path="/sign" element={<SignPDFPage />} />
         <Route path="/summarize" element={<SummarizePDFPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<PrivacyPolicyPage />} />
+        <Route path="/retention" element={<PrivacyPolicyPage />} />
         <Route path="/keyword-research" element={<KeywordResearchPage />} />
         <Route path="/sitemap-generator" element={<SitemapGeneratorPage />} />
         <Route path="/user" element={<UserDashboardPage key="user-dashboard" initialTab="dashboard" />} />
