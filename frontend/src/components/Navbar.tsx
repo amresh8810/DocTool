@@ -341,7 +341,7 @@ export function Navbar({ onNotify }: NavbarProps) {
       <div className="navbar-inner">
         <div className="navbar-left">
           <Link to="/" className="navbar-brand" onClick={() => setIsMobileMenuOpen(false)}>
-            <span className="brand-docu">Docu</span>
+            <span className="brand-docu">Simpl</span>
             <span className="brand-heart" aria-hidden="true">
               <svg width="20" height="18" viewBox="0 0 24 22" fill="none">
                 <path
@@ -350,7 +350,7 @@ export function Navbar({ onNotify }: NavbarProps) {
                 />
               </svg>
             </span>
-            <span className="brand-tools">Tools</span>
+            <span className="brand-tools">PDF</span>
           </Link>
 
           <nav className="navbar-desktop" aria-label="Main navigation">

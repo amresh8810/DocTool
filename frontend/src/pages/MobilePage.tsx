@@ -34,14 +34,14 @@ const TABLET_TOOLS = [
 function SimplPDFBrandMark({ small = false }: { small?: boolean }) {
   return (
     <span className={`device-brand-mark ${small ? 'small' : ''}`}>
-      <span className="device-brand-docu">Docu</span>
+      <span className="device-brand-docu">Simpl</span>
       <svg width={small ? 13 : 16} height={small ? 12 : 14} viewBox="0 0 24 22" fill="none" aria-hidden="true">
         <path
           d="M12 20.5s-8.5-5.3-10-10.7C.8 5.6 3.5 1.5 7.7 1.5c2.1 0 3.7 1.1 4.3 2.4.6-1.3 2.2-2.4 4.3-2.4 4.2 0 6.9 4.1 5.7 8.3-1.5 5.4-10 10.7-10 10.7z"
           fill="#E5322D"
         />
       </svg>
-      <span className="device-brand-tools">Tools</span>
+      <span className="device-brand-tools">PDF</span>
     </span>
   )
 }
