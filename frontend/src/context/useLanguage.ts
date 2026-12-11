@@ -229,7 +229,7 @@ export const EN_BUNDLE: TranslationBundle = {
   footer: {
     trustHeading: 'The PDF software trusted by millions of users',
     trustSubheading:
-      'DocuTools is your number one web app for editing PDF with ease. Enjoy all the tools you need to work efficiently with your digital documents while keeping your data safe and secure.',
+      'SimplPDF is your number one web app for editing PDF with ease. Enjoy all the tools you need to work efficiently with your digital documents while keeping your data safe and secure.',
     product: 'PRODUCT',
     resources: 'RESOURCES',
     solutions: 'SOLUTIONS',
@@ -246,7 +246,7 @@ export const EN_BUNDLE: TranslationBundle = {
     contactUs: 'Contact us',
     blogGuides: 'Blog & Guides',
     press: 'Press',
-    copyright: '© DocuTools 2026 ® - Your PDF Editor',
+    copyright: '© SimplPDF 2026 ® - Your PDF Editor',
   },
   dashboard: {
     welcome: 'Welcome',
@@ -348,7 +348,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'लाखों यूज़र्स का भरोसेमंद PDF सॉफ़्टवेयर',
       trustSubheading:
-        'DocuTools आसानी से PDF एडिट करने के लिए आपका नंबर 1 वेब ऐप है। अपने डेटा को सुरक्षित रखते हुए सभी डिजिटल डॉक्यूमेंट टूल्स का उपयोग करें।',
+        'SimplPDF आसानी से PDF एडिट करने के लिए आपका नंबर 1 वेब ऐप है। अपने डेटा को सुरक्षित रखते हुए सभी डिजिटल डॉक्यूमेंट टूल्स का उपयोग करें।',
       product: 'प्रोडक्ट',
       resources: 'रिसोर्सेज़',
       solutions: 'सॉल्यूशंस',
@@ -365,7 +365,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'संपर्क करें',
       blogGuides: 'ब्लॉग और गाइड्स',
       press: 'प्रेस',
-      copyright: '© DocuTools 2026 ® - आपका PDF एडिटर',
+      copyright: '© SimplPDF 2026 ® - आपका PDF एडिटर',
     },
     dashboard: {
       welcome: 'स्वागत है',
@@ -464,7 +464,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'El software PDF en el que confían millones de usuarios',
       trustSubheading:
-        'DocuTools es tu aplicación web número uno para editar PDF con facilidad manteniendo tus datos seguros.',
+        'SimplPDF es tu aplicación web número uno para editar PDF con facilidad manteniendo tus datos seguros.',
       product: 'PRODUCTO',
       resources: 'RECURSOS',
       solutions: 'SOLUCIONES',
@@ -481,7 +481,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'Contacto',
       blogGuides: 'Blog y guías',
       press: 'Prensa',
-      copyright: '© DocuTools 2026 ® - Tu editor PDF',
+      copyright: '© SimplPDF 2026 ® - Tu editor PDF',
     },
     dashboard: {
       welcome: 'Bienvenido',
@@ -580,7 +580,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'Le logiciel PDF approuvé par des millions d’utilisateurs',
       trustSubheading:
-        'DocuTools est votre application web numéro un pour gérer vos PDF facilement et en toute sécurité.',
+        'SimplPDF est votre application web numéro un pour gérer vos PDF facilement et en toute sécurité.',
       product: 'PRODUIT',
       resources: 'RESSOURCES',
       solutions: 'SOLUTIONS',
@@ -597,7 +597,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'Contact',
       blogGuides: 'Blog & Guides',
       press: 'Presse',
-      copyright: '© DocuTools 2026 ® - Votre éditeur PDF',
+      copyright: '© SimplPDF 2026 ® - Votre éditeur PDF',
     },
     dashboard: {
       welcome: 'Bienvenue',
@@ -696,7 +696,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'Die PDF-Software, der Millionen Nutzer vertrauen',
       trustSubheading:
-        'DocuTools ist Ihre Nummer-1-Web-App für einfaches und sicheres Bearbeiten von PDF-Dokumenten.',
+        'SimplPDF ist Ihre Nummer-1-Web-App für einfaches und sicheres Bearbeiten von PDF-Dokumenten.',
       product: 'PRODUKT',
       resources: 'RESSOURCEN',
       solutions: 'LÖSUNGEN',
@@ -713,7 +713,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'Kontakt',
       blogGuides: 'Blog & Anleitungen',
       press: 'Presse',
-      copyright: '© DocuTools 2026 ® - Ihr PDF-Editor',
+      copyright: '© SimplPDF 2026 ® - Ihr PDF-Editor',
     },
     dashboard: {
       welcome: 'Willkommen',
@@ -812,7 +812,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'Il software PDF scelto da milioni di utenti',
       trustSubheading:
-        'DocuTools è la tua web app numero uno per gestire i PDF in modo semplice e sicuro.',
+        'SimplPDF è la tua web app numero uno per gestire i PDF in modo semplice e sicuro.',
       product: 'PRODOTTO',
       resources: 'RISORSE',
       solutions: 'SOLUZIONI',
@@ -829,7 +829,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'Contattaci',
       blogGuides: 'Blog e Guide',
       press: 'Stampa',
-      copyright: '© DocuTools 2026 ® - Il tuo editor PDF',
+      copyright: '© SimplPDF 2026 ® - Il tuo editor PDF',
     },
     dashboard: {
       welcome: 'Benvenuto',
@@ -928,7 +928,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     footer: {
       trustHeading: 'O software de PDF escolhido por milhões de usuários',
       trustSubheading:
-        'DocuTools é o seu aplicativo web número um para editar PDFs com facilidade e segurança.',
+        'SimplPDF é o seu aplicativo web número um para editar PDFs com facilidade e segurança.',
       product: 'PRODUTO',
       resources: 'RECURSOS',
       solutions: 'SOLUÇÕES',
@@ -945,7 +945,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       contactUs: 'Contato',
       blogGuides: 'Blog e Guias',
       press: 'Imprensa',
-      copyright: '© DocuTools 2026 ® - Seu editor de PDF',
+      copyright: '© SimplPDF 2026 ® - Seu editor de PDF',
     },
     dashboard: {
       welcome: 'Bem-vindo',

@@ -16,7 +16,7 @@ test.describe('PDFToWord End-to-End Verification', () => {
     await expect(page.locator('label.upload-label p.upload-hint').first()).toBeVisible()
     const fileInput = page.locator('input[type="file"]')
     await expect(fileInput).toBeVisible()
-    await expect(page.locator('.footer-copyright-note')).toContainText('DocuTools 2026')
+    await expect(page.locator('.footer-copyright-note')).toContainText('SimplPDF 2026')
   })
 
   test('convert button disabled until file selected', async ({ page }) => {

@@ -19,7 +19,7 @@ test.describe('MergePDF End-to-End Verification', () => {
     await expect(fileInput).toBeVisible()
     const mergeButton = page.getByRole('button', { name: 'Merge PDFs' })
     await expect(mergeButton).toBeDisabled()
-    await expect(page.locator('.footer-copyright-note')).toContainText('DocuTools 2026')
+    await expect(page.locator('.footer-copyright-note')).toContainText('SimplPDF 2026')
   })
 
   test('merge button disabled with fewer than 2 files', async ({ page }) => {

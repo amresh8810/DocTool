@@ -31,7 +31,7 @@ export function PrivacyPolicyPage() {
           <header className="merge-header">
             <h1>Privacy, Retention &amp; Terms Policy</h1>
             <p>
-              Accurate, transparent documentation of how DocuTools processes files, deletes temporary artifacts,
+              Accurate, transparent documentation of how SimplPDF processes files, deletes temporary artifacts,
               protects accounts, and governs service usage.
             </p>
           </header>
@@ -67,7 +67,7 @@ export function PrivacyPolicyPage() {
                 1. Privacy Policy
               </h2>
               <p style={{ color: 'var(--fg)', fontSize: 14.5, marginBottom: 10 }}>
-                DocuTools is designed around data minimization. You can use PDF tools without creating an account or
+                SimplPDF is designed around data minimization. You can use PDF tools without creating an account or
                 providing personal information.
               </p>
               <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
@@ -101,7 +101,7 @@ export function PrivacyPolicyPage() {
                 2. File Retention &amp; Automatic Deletion Policy
               </h2>
               <p style={{ color: 'var(--fg)', fontSize: 14.5, marginBottom: 10 }}>
-                DocuTools enforces automatic ephemeral handling for every uploaded and generated file:
+                SimplPDF enforces automatic ephemeral handling for every uploaded and generated file:
               </p>
               <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
                 <li>
@@ -164,7 +164,7 @@ export function PrivacyPolicyPage() {
               </h2>
               <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
                 <li>
-                  <strong>Permitted Use:</strong> You may use DocuTools only to process files you own or are authorized
+                  <strong>Permitted Use:</strong> You may use SimplPDF only to process files you own or are authorized
                   to modify.
                 </li>
                 <li>

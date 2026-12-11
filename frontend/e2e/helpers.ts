@@ -1,4 +1,4 @@
-export function createSamplePdfBuffer(pagesText: string[] = ['DocuTools Sample PDF Page 1']): Buffer {
+export function createSamplePdfBuffer(pagesText: string[] = ['SimplPDF Sample PDF Page 1']): Buffer {
   const objects: string[] = []
   const pageObjNums: number[] = []
   // 1 = Catalog, 2 = Pages, 3 = Font

@@ -1,5 +1,5 @@
 {
-  "name": "DocuTools",
+  "name": "SimplPDF",
   "description": "Online PDF processing platform to merge, split, compress, and convert PDFs to Word and Excel.",
   "requestFramePermissions": []
 }

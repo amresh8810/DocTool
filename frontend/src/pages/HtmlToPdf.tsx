@@ -5,7 +5,7 @@ import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileH
 import { postPdfApi } from '../utils/pdfApiClient'
 
 const SAMPLE_HTML = `<h1>Project Proposal</h1>
-<p>DocuTools converts structured HTML into clean, readable PDF documents.</p>
+<p>SimplPDF converts structured HTML into clean, readable PDF documents.</p>
 <ul>
   <li>Fast local processing with no external dependencies</li>
   <li>Supports headings, paragraphs, and bulleted lists</li>

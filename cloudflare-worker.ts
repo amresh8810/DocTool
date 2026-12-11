@@ -135,7 +135,7 @@ export default {
           return new Response(
             JSON.stringify({
               status: 'healthy',
-              service: 'DocuTools',
+              service: 'SimplPDF',
               mode: 'cloudflare-edge',
               domain: resolveCanonicalOrigin(url),
             }),

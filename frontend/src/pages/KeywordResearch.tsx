@@ -145,7 +145,7 @@ export function KeywordResearchPage() {
             SEO Keyword Research &amp; Ahrefs Studio
           </h1>
           <p style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.05rem', color: '#475569' }}>
-            Analyze search volume, keyword difficulty (KD), intent, and phrase match variations for DocuTools. Discover high-traffic PDF keywords to rank on Google.
+            Analyze search volume, keyword difficulty (KD), intent, and phrase match variations for SimplPDF. Discover high-traffic PDF keywords to rank on Google.
           </p>
         </section>
 

@@ -31,7 +31,7 @@ const TABLET_TOOLS = [
   { name: 'Summarize PDF', icon: 'intelligence', route: '/summarize' },
 ]
 
-function DocuToolsBrandMark({ small = false }: { small?: boolean }) {
+function SimplPDFBrandMark({ small = false }: { small?: boolean }) {
   return (
     <span className={`device-brand-mark ${small ? 'small' : ''}`}>
       <span className="device-brand-docu">Docu</span>
@@ -75,16 +75,16 @@ export function MobilePage() {
         {/* 1. Centered Hero & Tablet + Phone Device Showcase (Matching Reference Screenshot) */}
         <section className="mobile-showcase-hero">
           <div className="mobile-showcase-header">
-            <h1>DocuTools Mobile</h1>
+            <h1>SimplPDF Mobile</h1>
             <div className="mobile-store-row centered">
               <button
                 type="button"
                 className="store-badge-card mobile-store-btn"
                 onClick={() =>
                   setNotice({
-                    title: 'DocuTools for Android',
+                    title: 'SimplPDF for Android',
                     message:
-                      'Open DocuTools in Chrome on Android and tap Menu -> Install App to use all PDF tools right from your home screen.',
+                      'Open SimplPDF in Chrome on Android and tap Menu -> Install App to use all PDF tools right from your home screen.',
                   })
                 }
               >
@@ -105,9 +105,9 @@ export function MobilePage() {
                 className="store-badge-card mobile-store-btn"
                 onClick={() =>
                   setNotice({
-                    title: 'DocuTools for iOS',
+                    title: 'SimplPDF for iOS',
                     message:
-                      'Open DocuTools in Safari on iPhone or iPad and tap Share -> Add to Home Screen for instant app access.',
+                      'Open SimplPDF in Safari on iPhone or iPad and tap Share -> Add to Home Screen for instant app access.',
                   })
                 }
               >
@@ -147,7 +147,7 @@ export function MobilePage() {
                     </div>
                   </div>
 
-                  <div className="tablet-brand-heading">DocuTools</div>
+                  <div className="tablet-brand-heading">SimplPDF</div>
 
                   <div className="tablet-nav-list">
                     {(['Home', 'Files', 'Tools', 'Scanner', 'Settings'] as const).map((item) => (
@@ -173,7 +173,7 @@ export function MobilePage() {
                 {/* Tablet Right Main Grid */}
                 <div className="tablet-main-pane">
                   <div className="tablet-main-topbar">
-                    <DocuToolsBrandMark />
+                    <SimplPDFBrandMark />
                     <div className="tablet-topbar-right">
                       <span className="tablet-mini-stack" aria-hidden="true" />
                       {user?.photoURL ? (
@@ -224,7 +224,7 @@ export function MobilePage() {
               <div className="phone-device-speaker" aria-hidden="true" />
               <div className="phone-device-screen">
                 <div className="phone-topbar">
-                  <DocuToolsBrandMark small />
+                  <SimplPDFBrandMark small />
                   <span className="phone-status-dots" aria-hidden="true">•••</span>
                 </div>
 

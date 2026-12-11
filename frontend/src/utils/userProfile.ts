@@ -17,7 +17,7 @@ export function ensureUserProfile(firebaseUser: User): Promise<void> {
     const displayName = (
       firebaseUser.displayName ||
       firebaseUser.email?.split('@')[0] ||
-      'DocuTools User'
+      'SimplPDF User'
     ).slice(0, 100)
     const email = (firebaseUser.email || '').slice(0, 200)
     const photoURL = firebaseUser.photoURL ? firebaseUser.photoURL.slice(0, 500) : undefined

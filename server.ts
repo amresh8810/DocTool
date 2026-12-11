@@ -820,7 +820,7 @@ async function createApp() {
 
   app.get('/health', (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store')
-    res.json({ status: 'healthy', service: 'DocuTools', mode: 'server' })
+    res.json({ status: 'healthy', service: 'SimplPDF', mode: 'server' })
   })
 
   app.post(
@@ -1306,11 +1306,11 @@ async function createApp() {
 
   const port = Number(process.env.PORT) || 3000
   app.listen(port, '0.0.0.0', () => {
-    console.log(`DocuTools server listening on http://0.0.0.0:${port}`)
+    console.log(`SimplPDF server listening on http://0.0.0.0:${port}`)
   })
 }
 
 createApp().catch((err) => {
-  console.error('Failed to start DocuTools server:', err)
+  console.error('Failed to start SimplPDF server:', err)
   process.exit(1)
 })

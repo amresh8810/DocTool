@@ -421,7 +421,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                       <h3>{t.dashboard.plansPackages}</h3>
                       <div className="user-plan-name">{t.dashboard.freePlan}</div>
                       <p className="user-card-desc">
-                        Get full access to all DocuTools features. Enjoy simple and fast PDF tools to convert, edit and e-sign your documents.
+                        Get full access to all SimplPDF features. Enjoy simple and fast PDF tools to convert, edit and e-sign your documents.
                       </p>
                     </div>
                     <button
@@ -430,7 +430,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                       onClick={() =>
                         setNotice({
                           title: 'All Features Unlocked',
-                          message: 'DocuTools currently gives you free unlimited access to all PDF tools, compression, and conversions.',
+                          message: 'SimplPDF currently gives you free unlimited access to all PDF tools, compression, and conversions.',
                         })
                       }
                     >
@@ -654,7 +654,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                 <div style={{ width: '100%' }}>
                   <h3>Tool Settings &amp; Preferences</h3>
                   <p className="user-card-desc">
-                    Configure default PDF compression quality and download behavior across all DocuTools utilities.
+                    Configure default PDF compression quality and download behavior across all SimplPDF utilities.
                   </p>
                   <div style={{ marginTop: 14 }}>
                     <div className="user-setting-title" style={{ marginBottom: 6 }}>Default Compression Level</div>
@@ -746,7 +746,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                         : 'Business Billing Details'}
                   </h3>
                   <p className="user-card-desc">
-                    You are currently on the Free DocuTools plan with full access to all 18+ PDF tools and workflows.
+                    You are currently on the Free SimplPDF plan with full access to all 18+ PDF tools and workflows.
                   </p>
                   <button type="button" className="btn btn-secondary" onClick={() => setActiveTab('dashboard')}>
                     Back to Dashboard

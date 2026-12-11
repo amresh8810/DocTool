@@ -98,10 +98,10 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
         <div className="auth-modal-header">
           <h2>
             {mode === 'signup'
-              ? 'Create DocuTools Account'
+              ? 'Create SimplPDF Account'
               : mode === 'reset'
                 ? 'Reset Password'
-                : 'Sign in to DocuTools'}
+                : 'Sign in to SimplPDF'}
           </h2>
           <button type="button" className="auth-modal-close" onClick={onClose} aria-label="Close">
             ✕

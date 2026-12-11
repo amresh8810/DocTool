@@ -132,7 +132,7 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
     if (onNotify) {
       onNotify(
         t.workYourWay.desktopTitle,
-        'DocuTools works straight in your desktop browser with fast batch processing and zero installation required.',
+        'SimplPDF works straight in your desktop browser with fast batch processing and zero installation required.',
       )
     }
   }
