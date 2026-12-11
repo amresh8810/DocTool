@@ -32,7 +32,7 @@ test('Health and all frontend routes respond 200', async () => {
   assert.equal(healthRes.status, 200)
   const healthJson = await healthRes.json()
   assert.equal(healthJson.status, 'healthy')
-  assert.equal(healthJson.service, 'DocuTools')
+  assert.equal(healthJson.service, 'SimplPDF')
 
   const routes = [
     '/',
