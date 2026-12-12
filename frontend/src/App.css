@@ -1039,6 +1039,22 @@ a {
   white-space: nowrap;
 }
 
+.file-order {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.file-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.file-move,
 .file-remove {
   width: 28px;
   height: 28px;
@@ -1053,6 +1069,17 @@ a {
   justify-content: center;
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.file-move:hover:not(:disabled) {
+  border-color: var(--heading);
+  color: var(--heading);
+  background: #f3f4f6;
+}
+
+.file-move:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .file-remove:hover:not(:disabled) {
@@ -1106,6 +1133,7 @@ a {
   gap: 20px;
 }
 
+.tool-radio,
 .tool-radio-label {
   display: inline-flex;
   align-items: center;
@@ -1114,6 +1142,12 @@ a {
   font-weight: 500;
   color: var(--heading);
   cursor: pointer;
+}
+
+.workflow-chip-btn.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .tool-option-stack {

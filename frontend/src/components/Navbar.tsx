@@ -207,17 +207,20 @@ const SEVEN_COLUMNS: MegaCol[] = [
     title: 'ORGANIZE PDF',
     items: [
       { name: 'Merge PDF', route: '/merge', icon: 'merge', color: '#F15B40' },
+      { name: 'Merge Identity PDF', route: '/merge-identity-pdf', icon: 'merge', color: '#F15B40' },
       { name: 'Split PDF', route: '/split', icon: 'split', color: '#F15B40' },
       { name: 'Remove pages', route: '/split', icon: 'remove-pages', color: '#F15B40' },
       { name: 'Extract pages', route: '/split', icon: 'extract-pages', color: '#F15B40' },
-      { name: 'Organize PDF', route: '/merge', icon: 'organize', color: '#F15B40' },
+      { name: 'Rotate PDF', route: '/rotate', icon: 'rotate', color: '#F15B40' },
     ],
   },
   {
     title: 'OPTIMIZE PDF',
     items: [
       { name: 'Compress PDF', route: '/compress', icon: 'compress', color: '#77B82E' },
-      { name: 'OCR PDF', route: '/to-word', icon: 'ocr', color: '#77B82E' },
+      { name: 'Compress to 100 KB', route: '/compress-pdf-to-100kb', icon: 'compress', color: '#77B82E' },
+      { name: 'Compress to 200 KB', route: '/compress-pdf-to-200kb', icon: 'compress', color: '#77B82E' },
+      { name: 'Compress to 500 KB', route: '/compress-pdf-to-500kb', icon: 'compress', color: '#77B82E' },
     ],
   },
   {
@@ -240,11 +243,12 @@ const SEVEN_COLUMNS: MegaCol[] = [
     ],
   },
   {
-    title: 'EDIT PDF',
+    title: 'EDIT & RESIZE',
     items: [
       { name: 'Rotate PDF', route: '/rotate', icon: 'rotate', color: '#A355A3' },
       { name: 'Add watermark', route: '/watermark', icon: 'watermark', color: '#A355A3' },
       { name: 'Edit PDF', route: '/edit', icon: 'edit', color: '#A355A3' },
+      { name: 'Resize Photo & Sign', route: '/resize-photo-signature', icon: 'image', color: '#A355A3' },
     ],
   },
   {
@@ -256,10 +260,11 @@ const SEVEN_COLUMNS: MegaCol[] = [
     ],
   },
   {
-    title: 'PDF INTELLIGENCE',
+    title: 'WORKFLOWS & TOOLS',
     items: [
-      { name: 'AI Summarizer', route: '/summarize', icon: 'summarize', color: '#863bff' },
+      { name: 'Summarize PDF', route: '/summarize', icon: 'summarize', color: '#863bff' },
       { name: 'Workflows', route: '/workflows', icon: 'workflows', color: '#E5322D' },
+      { name: 'Sitemap Generator', route: '/sitemap-generator', icon: 'sitemap', color: '#4676C2' },
       { name: 'My Account', route: '/user', icon: 'account', color: '#E5322D' },
     ],
   },

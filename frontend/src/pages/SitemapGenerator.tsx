@@ -2,33 +2,14 @@ import { useState } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
+import { ROUTE_SEO_MAP } from '../data/seoMetadata'
 
-const DEFAULT_ROUTES = [
-  '/',
-  '/merge',
-  '/split',
-  '/compress',
-  '/to-word',
-  '/to-excel',
-  '/to-ppt',
-  '/word-to-pdf',
-  '/excel-to-pdf',
-  '/ppt-to-pdf',
-  '/edit',
-  '/to-jpg',
-  '/jpg-to-pdf',
-  '/rotate',
-  '/watermark',
-  '/html-to-pdf',
-  '/unlock',
-  '/protect',
-  '/sign',
-  '/summarize',
-  '/workflows',
-  '/mobile',
-  '/privacy',
-  '/sitemap-generator',
-]
+const DEFAULT_ROUTES = Object.values(ROUTE_SEO_MAP)
+  .filter(
+    (entry) =>
+      !entry.robots.toLowerCase().includes('noindex') && entry.canonicalPath === entry.path,
+  )
+  .map((entry) => entry.path)
 
 function escapeXml(str: string): string {
   return str

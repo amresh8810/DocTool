@@ -334,3 +334,28 @@ test('Rate limiter blocks excessive unlock requests with HTTP 429 and Retry-Afte
   assert.equal(saw429, true, 'Expected HTTP 429 rate limit response after >15 unlock requests')
   assert.ok(Number(retryAfter) >= 1, 'Expected Retry-After header >= 1')
 })
+
+test('Target-KB compress and identity merge reject disguised files and active PDF scripts', async () => {
+  const validPdf = await makeValidPdf('Valid Identity Page')
+  const fakeImg = Buffer.from('<html><script>alert(1)</script></html>')
+
+  const fakeIdFd = new FormData()
+  fakeIdFd.append('files', new Blob([validPdf], { type: 'application/pdf' }), 'front.pdf')
+  fakeIdFd.append('files', new Blob([fakeImg], { type: 'image/png' }), 'back.png')
+  const fakeIdRes = await fetch(`${BASE_URL}/api/pdf/merge-identity`, { method: 'POST', body: fakeIdFd })
+  assert.equal(fakeIdRes.status, 400)
+
+  const doc = await PDFDocument.create()
+  doc.addPage([595, 842])
+  const raw = Buffer.from(await doc.save({ useObjectStreams: false })).toString('latin1')
+  const jsPdf = Buffer.from(
+    raw.replace('/Type /Catalog', '/Type /Catalog /OpenAction << /S /JavaScript /JS (app.alert(1)) >>'),
+    'latin1',
+  )
+
+  const jsTargetFd = new FormData()
+  jsTargetFd.append('file', new Blob([jsPdf], { type: 'application/pdf' }), 'evil.pdf')
+  jsTargetFd.append('targetKb', '100')
+  const jsTargetRes = await fetch(`${BASE_URL}/api/pdf/compress-target`, { method: 'POST', body: jsTargetFd })
+  assert.equal(jsTargetRes.status, 400)
+})

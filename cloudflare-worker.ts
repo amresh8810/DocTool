@@ -1,3 +1,5 @@
+import seoRoutesData from './frontend/src/data/seoRoutes.json'
+
 interface AssetsFetcher {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
 }
@@ -9,32 +11,15 @@ interface WorkerEnv {
 
 const API_OR_META_PREFIXES = ['/api/', '/health', '/sitemap.xml']
 
-const SITEMAP_ROUTES = [
-  '/',
-  '/merge',
-  '/split',
-  '/compress',
-  '/to-word',
-  '/to-excel',
-  '/to-ppt',
-  '/word-to-pdf',
-  '/excel-to-pdf',
-  '/ppt-to-pdf',
-  '/edit',
-  '/to-jpg',
-  '/jpg-to-pdf',
-  '/rotate',
-  '/watermark',
-  '/html-to-pdf',
-  '/unlock',
-  '/protect',
-  '/sign',
-  '/summarize',
-  '/workflows',
-  '/mobile',
-  '/privacy',
-  '/sitemap-generator',
-]
+const SITEMAP_ROUTES: string[] = Object.values(
+  seoRoutesData as Record<string, { path: string; canonicalPath: string; robots?: string }>,
+)
+  .filter(
+    (entry) =>
+      !String(entry.robots || '').toLowerCase().includes('noindex') &&
+      entry.canonicalPath === entry.path,
+  )
+  .map((entry) => entry.path)
 
 const BASE_CSP = [
   "default-src 'self'",

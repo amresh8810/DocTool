@@ -37,6 +37,7 @@ export interface ExtractedPdfPageLines {
 export interface ExtraPdfDeps {
   uploadPdfSingle: multer.Multer
   uploadImagesMany: multer.Multer
+  uploadIdentityMany: multer.Multer
   uploadDocxSingle: multer.Multer
   uploadXlsxSingle: multer.Multer
   uploadPptxSingle: multer.Multer
@@ -51,6 +52,15 @@ export interface ExtraPdfDeps {
   parsePageRanges: (pagesStr: string, totalPages: number) => Array<{ start: number; end: number }>
   extractPdfTextPages: (data: Buffer) => Promise<ExtractedPdfPageLines[]>
   bundleItemsToZip: (items: Array<{ name: string; buffer: Buffer; mimeType: string }>) => Promise<Buffer>
+  compressPdfItem: (
+    item: { name: string; buffer: Buffer; mimeType: string },
+    level: string,
+  ) => Promise<{
+    item: { name: string; buffer: Buffer; mimeType: string }
+    originalSize: number
+    outputSize: number
+    saved: number
+  }>
 }
 
 function decodeXmlEntities(text: string): string {
@@ -198,6 +208,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
   const {
     uploadPdfSingle,
     uploadImagesMany,
+    uploadIdentityMany,
     uploadDocxSingle,
     uploadXlsxSingle,
     uploadPptxSingle,
@@ -207,10 +218,12 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
     heavyConcurrencyGuard,
     HttpError,
     sanitizeFilename,
+    isPdfBuffer,
     loadPdfOrThrow,
     parsePageRanges,
     extractPdfTextPages,
     bundleItemsToZip,
+    compressPdfItem,
   } = deps
 
   // 1. Rotate PDF
@@ -1192,4 +1205,247 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       next(err)
     }
   })
+
+  // 15. Target-KB PDF Compression (100 KB, 200 KB, 500 KB, or custom limit)
+  app.post(
+    '/api/pdf/compress-target',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadPdfSingle.single('file'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const file = req.file
+        if (!file) throw new HttpError(400, 'Select a PDF file.')
+
+        const targetKb = Number(req.body?.targetKb ?? 0)
+        if (!Number.isFinite(targetKb) || targetKb < 10 || targetKb > 25_000) {
+          throw new HttpError(400, 'Target size must be between 10 KB and 25,000 KB.')
+        }
+        const targetBytes = Math.round(targetKb * 1024)
+
+        const srcDoc = await loadPdfOrThrow(file.buffer)
+        const expectedPages = srcDoc.getPageCount()
+        const originalSize = file.buffer.length
+        const baseName = sanitizeFilename(file.originalname)
+
+        const lossless = await compressPdfItem(
+          { name: file.originalname, buffer: file.buffer, mimeType: PDF_MIME },
+          'maximum',
+        )
+        let bestBuffer = lossless.item.buffer
+        let modeLabel = 'lossless'
+
+        if (bestBuffer.length > targetBytes) {
+          const gsSteps = [
+            { dpi: 144, jpegQ: 75 },
+            { dpi: 110, jpegQ: 62 },
+            { dpi: 90, jpegQ: 50 },
+            { dpi: 72, jpegQ: 38 },
+            { dpi: 58, jpegQ: 28 },
+          ]
+
+          await withTempDir(async (dir) => {
+            const inputPath = path.join(dir, 'input.pdf')
+            await fs.writeFile(inputPath, file.buffer)
+
+            for (const step of gsSteps) {
+              const outPath = path.join(dir, `out-${step.dpi}.pdf`)
+              try {
+                await runGhostscriptSafe(
+                  [
+                    '-dNOPAUSE',
+                    '-dBATCH',
+                    '-dSAFER',
+                    '-sDEVICE=pdfwrite',
+                    '-dCompatibilityLevel=1.4',
+                    '-dEmbedAllFonts=true',
+                    '-dSubsetFonts=true',
+                    '-dCompressFonts=true',
+                    '-dDownsampleColorImages=true',
+                    '-dColorImageDownsampleType=/Bicubic',
+                    `-dColorImageResolution=${step.dpi}`,
+                    '-dDownsampleGrayImages=true',
+                    '-dGrayImageDownsampleType=/Bicubic',
+                    `-dGrayImageResolution=${step.dpi}`,
+                    '-dDownsampleMonoImages=true',
+                    '-dMonoImageDownsampleType=/Subsample',
+                    `-dMonoImageResolution=${Math.max(150, step.dpi * 2)}`,
+                    '-dAutoFilterColorImages=false',
+                    '-dColorImageFilter=/DCTEncode',
+                    '-dAutoFilterGrayImages=false',
+                    '-dGrayImageFilter=/DCTEncode',
+                    `-dJPEGQ=${step.jpegQ}`,
+                    `-sOutputFile=${outPath}`,
+                    inputPath,
+                  ],
+                  dir,
+                )
+
+                const candidateBuf = await fs.readFile(outPath)
+                if (candidateBuf.length < 16) continue
+                const verifyDoc = await PDFDocument.load(candidateBuf, { ignoreEncryption: true })
+                if (verifyDoc.getPageCount() !== expectedPages) continue
+
+                if (candidateBuf.length < bestBuffer.length) {
+                  bestBuffer = candidateBuf
+                  modeLabel = `adaptive-${step.dpi}dpi`
+                }
+                if (bestBuffer.length <= targetBytes) {
+                  break
+                }
+              } catch {
+                // Continue trying lower step or fall back to smallest valid candidate
+              }
+            }
+          })
+        }
+
+        const outputSize = bestBuffer.length
+        const saved = Math.max(0, Math.round((1 - outputSize / originalSize) * 100))
+        const targetMet = outputSize <= targetBytes
+
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition(`${baseName}_${Math.round(targetKb)}kb.pdf`))
+        res.setHeader('X-Original-Size', String(originalSize))
+        res.setHeader('X-Output-Size', String(outputSize))
+        res.setHeader('X-Target-Bytes', String(targetBytes))
+        res.setHeader('X-Target-Met', targetMet ? 'true' : 'false')
+        res.setHeader('X-Saved-Percentage', String(saved))
+        res.setHeader('X-Compression-Mode', modeLabel)
+        res.send(bestBuffer)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
+
+  // 16. Merge Identity Documents (JPG/PNG/PDF front & back onto single A4 sheet or sequential pages)
+  app.post(
+    '/api/pdf/merge-identity',
+    heavyPdfLimiter,
+    heavyConcurrencyGuard,
+    uploadIdentityMany.array('files'),
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const files = (req.files as Express.Multer.File[] | undefined) || []
+        if (files.length < 2) {
+          throw new HttpError(400, 'Select at least two identity files (e.g. front and back).')
+        }
+
+        const layout = String(req.body?.layout || 'single-a4-sheet')
+        if (layout !== 'single-a4-sheet' && layout !== 'separate-pages') {
+          throw new HttpError(400, "Invalid layout. Use 'single-a4-sheet' or 'separate-pages'.")
+        }
+
+        const outDoc = await PDFDocument.create()
+        type IdentitySlot =
+          | { kind: 'image'; embedded: Awaited<ReturnType<PDFDocument['embedJpg']>> }
+          | { kind: 'pdf-page'; embedded: Awaited<ReturnType<PDFDocument['embedPage']>> }
+
+        const slots: IdentitySlot[] = []
+        let totalSize = 0
+
+        for (const f of files) {
+          totalSize += f.buffer.length
+          if (f.buffer.length > MAX_FILE_SIZE) {
+            throw new HttpError(413, 'Individual file exceeds 25 MB.')
+          }
+          if (totalSize > MAX_TOTAL_SIZE) {
+            throw new HttpError(413, 'Total upload exceeds 50 MB.')
+          }
+
+          const scan = await scanUploadedBuffer(f.buffer)
+          if (!scan.clean) {
+            throw new HttpError(400, scan.reason)
+          }
+
+          if (isPdfBuffer(f.buffer)) {
+            const srcDoc = await loadPdfOrThrow(f.buffer)
+            const pages = srcDoc.getPages()
+            if (slots.length + pages.length > SECURITY_CONFIG.maxPdfPages) {
+              throw new HttpError(413, `Maximum ${SECURITY_CONFIG.maxPdfPages} pages allowed.`)
+            }
+            const embeddedPages = await outDoc.embedPages(pages)
+            for (const ep of embeddedPages) {
+              slots.push({ kind: 'pdf-page', embedded: ep })
+            }
+          } else if (isJpegSignature(f.buffer)) {
+            const embedded = await outDoc.embedJpg(f.buffer)
+            slots.push({ kind: 'image', embedded })
+          } else if (isPngSignature(f.buffer)) {
+            const embedded = await outDoc.embedPng(f.buffer)
+            slots.push({ kind: 'image', embedded })
+          } else {
+            throw new HttpError(
+              400,
+              `Unsupported image or PDF signature in "${sanitizeFilename(f.originalname)}". Upload valid JPG, PNG, or PDF files.`,
+            )
+          }
+        }
+
+        if (slots.length === 0) {
+          throw new HttpError(400, 'No valid pages or images found to merge.')
+        }
+
+        const A4_W = 595.28
+        const A4_H = 841.89
+        const margin = 28
+        const gap = 20
+
+        const drawSlotInBox = (
+          page: ReturnType<PDFDocument['addPage']>,
+          slot: IdentitySlot,
+          boxX: number,
+          boxY: number,
+          boxW: number,
+          boxH: number,
+        ) => {
+          const srcW = slot.embedded.width
+          const srcH = slot.embedded.height
+          if (srcW <= 0 || srcH <= 0) return
+          const scale = Math.min(boxW / srcW, boxH / srcH)
+          const drawW = srcW * scale
+          const drawH = srcH * scale
+          const x = boxX + (boxW - drawW) / 2
+          const y = boxY + (boxH - drawH) / 2
+          if (slot.kind === 'image') {
+            page.drawImage(slot.embedded, { x, y, width: drawW, height: drawH })
+          } else {
+            page.drawPage(slot.embedded, { x, y, width: drawW, height: drawH })
+          }
+        }
+
+        if (layout === 'separate-pages') {
+          const boxW = A4_W - margin * 2
+          const boxH = A4_H - margin * 2
+          for (const slot of slots) {
+            const page = outDoc.addPage([A4_W, A4_H])
+            drawSlotInBox(page, slot, margin, margin, boxW, boxH)
+          }
+        } else {
+          const slotW = A4_W - margin * 2
+          const slotH = (A4_H - margin * 2 - gap) / 2
+          const topY = margin + slotH + gap
+          const bottomY = margin
+
+          for (let i = 0; i < slots.length; i += 2) {
+            const page = outDoc.addPage([A4_W, A4_H])
+            drawSlotInBox(page, slots[i], margin, topY, slotW, slotH)
+            if (i + 1 < slots.length) {
+              drawSlotInBox(page, slots[i + 1], margin, bottomY, slotW, slotH)
+            }
+          }
+        }
+
+        const outBytes = Buffer.from(await outDoc.save())
+        res.setHeader('Content-Type', PDF_MIME)
+        res.setHeader('Content-Disposition', buildContentDisposition('identity_documents.pdf'))
+        res.setHeader('X-Merged-Items', String(slots.length))
+        res.setHeader('X-Converted-Pages', String(outDoc.getPageCount()))
+        res.send(outBytes)
+      } catch (err) {
+        next(err)
+      }
+    },
+  )
 }

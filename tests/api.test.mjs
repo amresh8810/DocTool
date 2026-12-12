@@ -39,6 +39,11 @@ test('Health and all frontend routes respond 200', async () => {
     '/merge',
     '/split',
     '/compress',
+    '/compress-pdf-to-100kb',
+    '/compress-pdf-to-200kb',
+    '/compress-pdf-to-500kb',
+    '/resize-photo-signature',
+    '/merge-identity-pdf',
     '/to-word',
     '/to-excel',
     '/workflows',
@@ -57,6 +62,10 @@ test('Health and all frontend routes respond 200', async () => {
     '/sign',
     '/summarize',
     '/privacy',
+    '/terms',
+    '/retention',
+    '/about',
+    '/contact',
     '/keyword-research',
     '/sitemap-generator',
     '/mobile',
@@ -65,20 +74,41 @@ test('Health and all frontend routes respond 200', async () => {
     '/user/profile',
     '/user/security',
   ]
+  const seenTitles = new Map()
   for (const route of routes) {
     const res = await fetch(`${BASE_URL}${route}`)
     assert.equal(res.status, 200, `Route ${route} should return 200`)
     const html = await res.text()
     assert.match(html, /<div id="root"><\/div>/)
+    assert.match(html, /og-banner\.png/)
+    assert.match(html, /<application\/ld\+json|application\/ld\+json/)
+    assert.match(html, /<noscript>/)
+    const titleMatch = html.match(/<title>([^<]+)<\/title>/)
+    assert.ok(titleMatch, `Route ${route} should contain <title>`)
+    seenTitles.set(route, titleMatch[1])
   }
+  assert.notEqual(seenTitles.get('/'), seenTitles.get('/merge'))
+  assert.notEqual(seenTitles.get('/terms'), seenTitles.get('/privacy'))
+  assert.notEqual(seenTitles.get('/compress-pdf-to-100kb'), seenTitles.get('/compress-pdf-to-200kb'))
+
+  const termsHtml = await (await fetch(`${BASE_URL}/terms`)).text()
+  assert.match(termsHtml, /href="https:\/\/simplpdf\.com\/terms"/)
+  const retentionHtml = await (await fetch(`${BASE_URL}/retention`)).text()
+  assert.match(retentionHtml, /href="https:\/\/simplpdf\.com\/privacy"/)
 
   const sitemapRes = await fetch(`${BASE_URL}/api/sitemap.xml`)
   assert.equal(sitemapRes.status, 200)
-  assert.match(await sitemapRes.text(), /<urlset/)
+  const sitemapXml = await sitemapRes.text()
+  assert.match(sitemapXml, /<urlset/)
+  assert.match(sitemapXml, /\/compress-pdf-to-100kb<\/loc>/)
+  assert.match(sitemapXml, /\/resize-photo-signature<\/loc>/)
+  assert.match(sitemapXml, /\/merge-identity-pdf<\/loc>/)
+  assert.match(sitemapXml, /\/about<\/loc>/)
+  assert.match(sitemapXml, /\/terms<\/loc>/)
 
   const llmsRes = await fetch(`${BASE_URL}/llms.txt`)
   assert.equal(llmsRes.status, 200)
-  assert.match(await llmsRes.text(), /# DocuTools/)
+  assert.match(await llmsRes.text(), /# SimplPDF/)
 
   const robotsRes = await fetch(`${BASE_URL}/robots.txt`)
   assert.equal(robotsRes.status, 200)
@@ -517,4 +547,50 @@ test('Office, HTML, and Summarize PDF tools', async () => {
   assert.equal(sumJson.pages, 2)
   assert.ok(sumJson.wordCount > 10)
   assert.ok(Array.isArray(sumJson.summaryPoints) && sumJson.summaryPoints.length > 0)
+})
+
+test('Target-KB compression and Merge Identity Documents endpoints', async () => {
+  const pdf = await makePdf(['Target KB Certificate Page 1', 'Supporting Page 2'])
+
+  // 1) Valid target-KB compression (100 KB)
+  const targetFd = new FormData()
+  targetFd.append('file', makeFormFile(pdf, 'certificate.pdf'), 'certificate.pdf')
+  targetFd.append('targetKb', '100')
+  const targetRes = await fetch(`${BASE_URL}/api/pdf/compress-target`, { method: 'POST', body: targetFd })
+  assert.equal(targetRes.status, 200)
+  assert.equal(targetRes.headers.get('content-type'), 'application/pdf')
+  assert.ok(['true', 'false'].includes(targetRes.headers.get('x-target-met') || ''))
+  const targetDoc = await PDFDocument.load(Buffer.from(await targetRes.arrayBuffer()))
+  assert.equal(targetDoc.getPageCount(), 2)
+
+  // Invalid targetKb (< 10) -> 400
+  const badTargetFd = new FormData()
+  badTargetFd.append('file', makeFormFile(pdf, 'certificate.pdf'), 'certificate.pdf')
+  badTargetFd.append('targetKb', '2')
+  const badTargetRes = await fetch(`${BASE_URL}/api/pdf/compress-target`, { method: 'POST', body: badTargetFd })
+  assert.equal(badTargetRes.status, 400)
+
+  // 2) Merge Identity Documents (mixed PNG + PDF onto single A4 sheet and separate pages)
+  const singlePagePdf = await makePdf(['ID Card Front Side'])
+  const singleSheetFd = new FormData()
+  singleSheetFd.append('files', makeFormFile(singlePagePdf, 'id_front.pdf'), 'id_front.pdf')
+  singleSheetFd.append('files', makeFormFile(TINY_PNG, 'id_back.png', 'image/png'), 'id_back.png')
+  singleSheetFd.append('layout', 'single-a4-sheet')
+
+  const singleSheetRes = await fetch(`${BASE_URL}/api/pdf/merge-identity`, { method: 'POST', body: singleSheetFd })
+  assert.equal(singleSheetRes.status, 200)
+  assert.equal(singleSheetRes.headers.get('x-merged-items'), '2')
+  assert.equal(singleSheetRes.headers.get('x-converted-pages'), '1')
+  const sheetDoc = await PDFDocument.load(Buffer.from(await singleSheetRes.arrayBuffer()))
+  assert.equal(sheetDoc.getPageCount(), 1)
+
+  const sepFd = new FormData()
+  sepFd.append('files', makeFormFile(singlePagePdf, 'id_front.pdf'), 'id_front.pdf')
+  sepFd.append('files', makeFormFile(TINY_PNG, 'id_back.png', 'image/png'), 'id_back.png')
+  sepFd.append('layout', 'separate-pages')
+  const sepRes = await fetch(`${BASE_URL}/api/pdf/merge-identity`, { method: 'POST', body: sepFd })
+  assert.equal(sepRes.status, 200)
+  assert.equal(sepRes.headers.get('x-converted-pages'), '2')
+  const sepDoc = await PDFDocument.load(Buffer.from(await sepRes.arrayBuffer()))
+  assert.equal(sepDoc.getPageCount(), 2)
 })

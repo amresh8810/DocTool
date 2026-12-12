@@ -2,44 +2,40 @@
   <rect width="1200" height="630" fill="#0f172a" />
   <circle cx="1050" cy="120" r="320" fill="url(#redGlow)" opacity="0.35" />
   <circle cx="150" cy="550" r="280" fill="url(#coralGlow)" opacity="0.25" />
-  
-  <g transform="translate(100, 140)">
-    <!-- Brand row -->
+
+  <g transform="translate(100, 130)">
     <g transform="translate(0, 0)">
       <rect x="0" y="0" width="56" height="56" rx="14" fill="#E5322D" />
       <path d="M28 42s-14-8.8-16.5-17.7C9.3 17.4 13.8 10.7 20.8 10.7c3.5 0 6.1 1.8 7.2 4 1.1-2.2 3.7-4 7.2-4 7 0 11.5 6.7 9.3 13.6C42 33.2 28 42 28 42z" fill="#ffffff" />
-      <text x="76" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-0.03em">Simpl<tspan fill="#E5322D">PDF</tspan></text>
+      <text x="76" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="bold" fill="#ffffff">Simpl<tspan fill="#E5322D">PDF</tspan></text>
     </g>
 
-    <!-- Main Headline -->
-    <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">
+    <text x="0" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="56" font-weight="bold" fill="#ffffff">
       Free Online PDF Tools
     </text>
-    <text x="0" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500" fill="#94a3b8">
-      Merge, Split, Compress, Convert, Edit, &amp; Sign PDFs in Seconds.
+    <text x="0" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" fill="#cbd5e1">
+      Merge, Split, Compress, Convert, Edit &amp; Sign PDFs in Your Browser.
     </text>
 
-    <!-- Feature Badges -->
-    <g transform="translate(0, 260)">
-      <rect x="0" y="0" width="160" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-      <text x="80" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Merge PDF</text>
+    <g transform="translate(0, 268)">
+      <rect x="0" y="0" width="168" height="48" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="84" y="31" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc" text-anchor="middle">Merge PDF</text>
 
-      <rect x="180" y="0" width="160" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-      <text x="260" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Split PDF</text>
+      <rect x="186" y="0" width="156" height="48" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="264" y="31" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc" text-anchor="middle">Split PDF</text>
 
-      <rect x="360" y="0" width="180" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-      <text x="450" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Compress PDF</text>
+      <rect x="360" y="0" width="192" height="48" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="456" y="31" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc" text-anchor="middle">Compress PDF</text>
 
-      <rect x="560" y="0" width="180" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-      <text x="650" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">PDF to Word</text>
+      <rect x="570" y="0" width="184" height="48" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="662" y="31" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc" text-anchor="middle">PDF to Word</text>
 
-      <rect x="760" y="0" width="170" height="48" rx="24" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-      <text x="845" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#f8fafc" text-anchor="middle">Workflows</text>
+      <rect x="772" y="0" width="196" height="48" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+      <text x="870" y="31" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc" text-anchor="middle">Resize &amp; ID PDF</text>
     </g>
 
-    <!-- Trust banner -->
-    <text x="0" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#10b981">
-      ✓ 100% Free  •  ✓ No Software Required  •  ✓ Private &amp; Secure
+    <text x="0" y="384" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="bold" fill="#34d399">
+      Free to Use   •   No Software Install   •   Zero Permanent File Storage
     </text>
   </g>
 

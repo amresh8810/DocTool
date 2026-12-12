@@ -53,7 +53,7 @@ export function MobilePage() {
   const [notice, setNotice] = useState<NoticeState | null>(null)
   const [tabletNav, setTabletNav] = useState<'Home' | 'Files' | 'Tools' | 'Scanner' | 'Settings'>('Tools')
 
-  const displayName = user?.displayName || user?.email?.split('@')[0] || 'Alex Carter'
+  const displayName = user?.displayName || user?.email?.split('@')[0] || 'SimplPDF Guest'
   const initials = displayName.charAt(0).toUpperCase()
 
   return (
@@ -86,21 +86,19 @@ export function MobilePage() {
                 className="store-badge-card mobile-store-btn"
                 onClick={() =>
                   setNotice({
-                    title: 'SimplPDF for Android',
+                    title: 'Android Web App',
                     message:
-                      'Open SimplPDF in Chrome on Android and tap Menu -> Install App to use all PDF tools right from your home screen.',
+                      'Open SimplPDF in Chrome on Android and tap Menu -> Add to Home screen to access PDF tools quickly.',
                   })
                 }
               >
                 <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-                  <path d="M1.5 1.5l13.2 11.5L1.5 24.5V1.5z" fill="#4285F4" />
-                  <path d="M19.8 8.8l-5.1 4.2-13.2-11.5L18.4 7.6c.6.4 1 .8 1.4 1.2z" fill="#EA4335" />
-                  <path d="M14.7 13l5.1 4.2c-.4.4-.8.8-1.4 1.2L1.5 24.5 14.7 13z" fill="#34A853" />
-                  <path d="M22.8 11.5c.6.5.9 1.1.9 1.5s-.3 1-.9 1.5l-3 2-5.1-4 5.1-4 3 2c0 1 0 1 0 1z" fill="#FBBC05" />
+                  <rect x="4" y="2" width="16" height="22" rx="3" stroke="#34A853" strokeWidth="2" />
+                  <circle cx="12" cy="20" r="1.3" fill="#34A853" />
                 </svg>
                 <div className="store-badge-texts">
-                  <span className="store-badge-small">GET IT ON</span>
-                  <span className="store-badge-big">Google Play</span>
+                  <span className="store-badge-small">CHROME MOBILE</span>
+                  <span className="store-badge-big">Android Browser</span>
                 </div>
               </button>
 
@@ -109,18 +107,19 @@ export function MobilePage() {
                 className="store-badge-card mobile-store-btn"
                 onClick={() =>
                   setNotice({
-                    title: 'SimplPDF for iOS',
+                    title: 'iPhone & iPad Safari',
                     message:
-                      'Open SimplPDF in Safari on iPhone or iPad and tap Share -> Add to Home Screen for instant app access.',
+                      'Open SimplPDF in Safari on iOS and tap Share -> Add to Home Screen for quick mobile browser access.',
                   })
                 }
               >
-                <svg width="22" height="24" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.64-.78 1.08-1.86.96-2.95-.93.04-2.06.62-2.73 1.4-.58.67-1.1 1.77-.96 2.84 1.04.08 2.1-.52 2.73-1.29z" />
+                <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="22" rx="3" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="12" cy="20" r="1.3" fill="currentColor" />
                 </svg>
                 <div className="store-badge-texts">
-                  <span className="store-badge-small">Download on the</span>
-                  <span className="store-badge-big">App Store</span>
+                  <span className="store-badge-small">SAFARI ON IOS</span>
+                  <span className="store-badge-big">iPhone &amp; iPad</span>
                 </div>
               </button>
             </div>

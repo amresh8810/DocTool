@@ -171,6 +171,34 @@ export function ToolIcon({ kind }: { kind: string }) {
             <path d="M19 15h6v8" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )
+      case 'compress-kb':
+        return (
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="34" height="34" rx="6" fill="#65A30D" />
+            <path d="M21 9v8m0 0l-3.5-3.5M21 17l3.5-3.5M12 22h18" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="21" y="34" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="800" fontFamily="sans-serif">KB</text>
+          </svg>
+        )
+      case 'resize-photo':
+        return (
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="34" height="34" rx="6" fill="#D97706" />
+            <rect x="10" y="11" width="16" height="16" rx="2" stroke="#fff" strokeWidth="2.1" />
+            <circle cx="15.5" cy="16.5" r="1.8" fill="#fff" />
+            <path d="M12 24l4.5-4.5 3 3 2.5-2.5 2.5 4H12z" fill="#fff" />
+            <path d="M29 14v15H14" stroke="#FDE68A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )
+      case 'merge-identity':
+        return (
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="34" height="34" rx="6" fill="#DC2626" />
+            <rect x="10" y="10" width="22" height="9.5" rx="2" fill="#fff" />
+            <rect x="10" y="22.5" width="22" height="9.5" rx="2" fill="#FEE2E2" />
+            <circle cx="14.5" cy="14.8" r="2" fill="#DC2626" />
+            <path d="M19 13.5h9M19 16.5h6M13.5 26h15M13.5 29h10" stroke="#DC2626" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        )
       case 'intelligence':
       default:
         return (

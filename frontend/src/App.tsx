@@ -30,6 +30,15 @@ const KeywordResearchPage = lazy(() => import('./pages/KeywordResearch').then((m
 const SitemapGeneratorPage = lazy(() => import('./pages/SitemapGenerator').then((m) => ({ default: m.SitemapGeneratorPage })))
 const UserDashboardPage = lazy(() => import('./pages/UserDashboard').then((m) => ({ default: m.UserDashboardPage })))
 const MobilePage = lazy(() => import('./pages/MobilePage').then((m) => ({ default: m.MobilePage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
+const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })))
+const ResizePhotoSignaturePage = lazy(() =>
+  import('./pages/ResizePhotoSignature').then((m) => ({ default: m.ResizePhotoSignaturePage })),
+)
+const MergeIdentityPDFPage = lazy(() =>
+  import('./pages/MergeIdentityPDF').then((m) => ({ default: m.MergeIdentityPDFPage })),
+)
 
 interface NoticeState {
   title: string
@@ -175,17 +184,20 @@ function HomePage() {
                 <h3>Compress &amp; Optimize</h3>
                 <p>
                   <Link to="/compress" className="seo-inline-link">Shrink PDF file sizes</Link> instantly with Fast,
-                  Balanced, or Maximum profiles while preserving clear text for email sharing and web uploads.
+                  Balanced, Maximum, or{' '}
+                  <Link to="/compress-pdf-to-100kb" className="seo-inline-link">100 KB / 200 KB portal limits</Link>{' '}
+                  while preserving clear text for email sharing and form uploads.
                 </p>
               </div>
               <div className="seo-highlight-card">
                 <h3>Convert, Edit &amp; Secure</h3>
                 <p>
                   Convert with <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
-                  <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>, or{' '}
-                  <Link to="/edit" className="seo-inline-link">edit text and page numbers</Link>,{' '}
+                  <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>,{' '}
+                  <Link to="/resize-photo-signature" className="seo-inline-link">resize photo &amp; signature</Link>,{' '}
+                  <Link to="/merge-identity-pdf" className="seo-inline-link">merge identity PDFs</Link>,{' '}
                   <Link to="/sign" className="seo-inline-link">sign documents</Link>, and{' '}
-                  <Link to="/protect" className="seo-inline-link">protect PDFs</Link> with AES-256 encryption.
+                  <Link to="/protect" className="seo-inline-link">protect PDFs</Link> with 128-bit password encryption.
                 </p>
               </div>
             </div>
@@ -211,7 +223,7 @@ function HomePage() {
             <h2>Why Choose SimplPDF?</h2>
             <ul className="seo-benefits-list">
               <li>
-                <strong>100% Free &amp; No Sign-Up Required:</strong> Access all PDF tools without subscriptions,
+                <strong>Free &amp; No Sign-Up Required:</strong> Access all PDF tools without subscriptions,
                 watermarks, or mandatory accounts.
               </li>
               <li>
@@ -273,7 +285,21 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/merge" element={<MergePDFPage />} />
         <Route path="/split" element={<SplitPDFPage />} />
-        <Route path="/compress" element={<CompressPDFPage />} />
+        <Route path="/compress" element={<CompressPDFPage key="compress-default" />} />
+        <Route
+          path="/compress-pdf-to-100kb"
+          element={<CompressPDFPage key="compress-100kb" defaultTargetKb={100} routePath="/compress-pdf-to-100kb" />}
+        />
+        <Route
+          path="/compress-pdf-to-200kb"
+          element={<CompressPDFPage key="compress-200kb" defaultTargetKb={200} routePath="/compress-pdf-to-200kb" />}
+        />
+        <Route
+          path="/compress-pdf-to-500kb"
+          element={<CompressPDFPage key="compress-500kb" defaultTargetKb={500} routePath="/compress-pdf-to-500kb" />}
+        />
+        <Route path="/resize-photo-signature" element={<ResizePhotoSignaturePage />} />
+        <Route path="/merge-identity-pdf" element={<MergeIdentityPDFPage />} />
         <Route path="/to-word" element={<PDFToWordPage />} />
         <Route path="/to-excel" element={<ExcelPDFPage />} />
         <Route path="/workflows" element={<WorkflowsPage />} />
@@ -292,8 +318,10 @@ function App() {
         <Route path="/sign" element={<SignPDFPage />} />
         <Route path="/summarize" element={<SummarizePDFPage />} />
         <Route path="/privacy" element={<PrivacyPolicyPage />} />
-        <Route path="/terms" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/retention" element={<PrivacyPolicyPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/keyword-research" element={<KeywordResearchPage />} />
         <Route path="/sitemap-generator" element={<SitemapGeneratorPage />} />
         <Route path="/user" element={<UserDashboardPage key="user-dashboard" initialTab="dashboard" />} />

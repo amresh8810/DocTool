@@ -124,17 +124,8 @@ function BusinessIllustration() {
   )
 }
 
-export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
+export function WorkYourWaySection({ onNotify: _onNotify }: WorkYourWaySectionProps) {
   const { t } = useLanguage()
-
-  const handleDesktopClick = () => {
-    if (onNotify) {
-      onNotify(
-        t.workYourWay.desktopTitle,
-        'SimplPDF works straight in your desktop browser with fast batch processing and zero installation required.',
-      )
-    }
-  }
 
   return (
     <section className="work-your-way-section" aria-labelledby="work-your-way-title">
@@ -144,7 +135,7 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
         </div>
 
         <div className="work-your-way-grid">
-          <button type="button" className="work-img-card" onClick={handleDesktopClick}>
+          <Link to="/about" className="work-img-card">
             <div className="work-img-card-media">
               <DesktopIllustration />
             </div>
@@ -155,7 +146,7 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
                 <DiagonalArrowIcon />
               </div>
             </div>
-          </button>
+          </Link>
 
           <Link to="/mobile" className="work-img-card">
             <div className="work-img-card-media">

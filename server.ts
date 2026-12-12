@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import zlib from 'node:zlib'
@@ -9,6 +10,7 @@ import { Document, Packer, Paragraph, TextRun, PageBreak, AlignmentType } from '
 import ExcelJS from 'exceljs'
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { registerExtraPdfRoutes } from './pdfToolsExtra.ts'
+import { getIndexableRoutes, injectRouteSeoIntoHtml } from './shared/seoHtml.mjs'
 import {
   SECURITY_CONFIG,
   UploadFilterError,
@@ -57,6 +59,11 @@ const uploadPdfMany = makeUploader(
 const uploadImagesMany = makeUploader(
   ['.jpg', '.jpeg', '.png'],
   ['image/jpeg', 'image/jpg', 'image/png'],
+  SECURITY_CONFIG.maxFilesPerRequest,
+)
+const uploadIdentityMany = makeUploader(
+  ['.jpg', '.jpeg', '.png', '.pdf'],
+  ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf', 'application/x-pdf'],
   SECURITY_CONFIG.maxFilesPerRequest,
 )
 const uploadDocxSingle = makeUploader(
@@ -1168,36 +1175,12 @@ async function createApp() {
   const sendSitemapXml = (req: Request, res: Response) => {
     const baseUrl = escapeXml(sanitizeSitemapBaseUrl(req))
 
-    const routes = [
-      '/',
-      '/merge',
-      '/split',
-      '/compress',
-      '/to-word',
-      '/to-excel',
-      '/to-ppt',
-      '/word-to-pdf',
-      '/excel-to-pdf',
-      '/ppt-to-pdf',
-      '/edit',
-      '/to-jpg',
-      '/jpg-to-pdf',
-      '/rotate',
-      '/watermark',
-      '/html-to-pdf',
-      '/unlock',
-      '/protect',
-      '/sign',
-      '/summarize',
-      '/workflows',
-      '/mobile',
-      '/privacy',
-      '/sitemap-generator',
-    ]
+    const routes = getIndexableRoutes()
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
     for (const route of routes) {
-      xml += `  <url>\n    <loc>${baseUrl}${route}</loc>\n  </url>\n`
+      const normalizedLoc = route === '/' ? `${baseUrl}/` : `${baseUrl}${route}`
+      xml += `  <url>\n    <loc>${normalizedLoc}</loc>\n  </url>\n`
     }
     xml += `</urlset>`
 
@@ -1224,6 +1207,7 @@ async function createApp() {
   registerExtraPdfRoutes(app, {
     uploadPdfSingle,
     uploadImagesMany,
+    uploadIdentityMany,
     uploadDocxSingle,
     uploadXlsxSingle,
     uploadPptxSingle,
@@ -1238,6 +1222,7 @@ async function createApp() {
     parsePageRanges,
     extractPdfTextPages,
     bundleItemsToZip,
+    compressPdfItem,
   })
 
   // API error handler — never expose internal stack traces, system file paths, or secrets
@@ -1309,14 +1294,39 @@ async function createApp() {
     const vite = await createViteServer({
       root: path.resolve('frontend'),
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     })
     app.use(vite.middlewares)
+    app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const templatePath = path.resolve('frontend/index.html')
+        const rawTemplate = await fs.promises.readFile(templatePath, 'utf8')
+        const viteHtml = await vite.transformIndexHtml(req.originalUrl, rawTemplate)
+        const finalHtml = injectRouteSeoIntoHtml(viteHtml, req.path)
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').end(finalHtml)
+      } catch (err) {
+        next(err)
+      }
+    })
   } else {
     const distDir = path.resolve('frontend/dist')
-    app.use(express.static(distDir))
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'))
+    app.use(express.static(distDir, { index: false }))
+    app.get('*', (req: Request, res: Response) => {
+      const cleanPath = req.path.replace(/^\/+|\/+$/g, '')
+      const defaultHtml = path.join(distDir, 'index.html')
+      if (!cleanPath || !/^[a-zA-Z0-9/_-]+$/.test(cleanPath) || cleanPath.includes('..')) {
+        res.sendFile(defaultHtml)
+        return
+      }
+      const candidates = [
+        path.join(distDir, `${cleanPath}.html`),
+        path.join(distDir, cleanPath, 'index.html'),
+      ]
+      const match = candidates.find((candidate) => {
+        const resolved = path.resolve(candidate)
+        return resolved.startsWith(distDir + path.sep) && fs.existsSync(resolved)
+      })
+      res.sendFile(match || defaultHtml)
     })
   }
 

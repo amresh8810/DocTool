@@ -132,7 +132,7 @@ export const EN_BUNDLE: TranslationBundle = {
   home: {
     heroTitle: 'Free Online PDF Tools to Merge, Split & Compress PDFs',
     heroSubtitle:
-      'Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.',
+      'Essential PDF tools directly in your browser. Free and easy to use with no software installation—merge, split, compress, convert, rotate, unlock, and watermark PDFs in seconds.',
     categories: {
       all: 'All',
       workflows: 'Workflows',
@@ -225,11 +225,31 @@ export const EN_BUNDLE: TranslationBundle = {
       name: 'Summarize PDF',
       desc: 'Extract key takeaways, topics, and reading stats from PDF documents.',
     },
+    'compress-100kb': {
+      name: 'Compress to 100 KB',
+      desc: 'Automatically tune PDF size toward 100 KB for strict exam and portal limits.',
+    },
+    'compress-200kb': {
+      name: 'Compress to 200 KB',
+      desc: 'Reduce scanned forms and certificates under 200 KB with readable clarity.',
+    },
+    'compress-500kb': {
+      name: 'Compress to 500 KB',
+      desc: 'Optimize multi-page PDF documents under 500 KB for fast uploads.',
+    },
+    'resize-photo-signature': {
+      name: 'Resize Photo & Signature',
+      desc: 'Resize passport photos and signatures to exact px & KB portal limits in your browser.',
+    },
+    'merge-identity-pdf': {
+      name: 'Merge Identity PDF',
+      desc: 'Combine front and back ID card scans or PDFs onto a single clean A4 PDF.',
+    },
   },
   footer: {
-    trustHeading: 'The PDF software trusted by millions of users',
+    trustHeading: 'Built for fast, private PDF document workflows',
     trustSubheading:
-      'SimplPDF is your number one web app for editing PDF with ease. Enjoy all the tools you need to work efficiently with your digital documents while keeping your data safe and secure.',
+      'SimplPDF is a fast web application for merging, splitting, compressing, and converting PDFs cleanly while processing files ephemerally with zero permanent storage.',
     product: 'PRODUCT',
     resources: 'RESOURCES',
     solutions: 'SOLUTIONS',
@@ -282,12 +302,12 @@ export const EN_BUNDLE: TranslationBundle = {
   },
   workYourWay: {
     heading: 'Work your way',
-    desktopTitle: 'Work offline with Desktop',
-    desktopDesc: 'Batch edit and manage documents locally, with no internet and no limits.',
+    desktopTitle: 'Fast Browser & Edge Processing',
+    desktopDesc: 'Merge, split, resize, and convert files directly in your browser without desktop installers.',
     mobileTitle: 'On-the-go with Mobile',
-    mobileDesc: 'Your favorite tools, right in your pocket. Keep working on your projects anytime, anywhere.',
-    businessTitle: 'Built for business',
-    businessDesc: 'Automate document management, onboard teams easily, and scale with flexible plans.',
+    mobileDesc: 'Open PDF tools in Chrome or Safari on your phone and keep working on your documents anywhere.',
+    businessTitle: 'Automate with Workflows',
+    businessDesc: 'Chain repeated merge, split, compress, and export steps into one repeatable pipeline.',
   },
 }
 
@@ -309,9 +329,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       signInWithEmailOrGoogle: 'ईमेल या Google से साइन इन करें',
     },
     home: {
-      heroTitle: 'PDF के साथ काम करने के सभी टूल्स एक ही जगह पर',
+      heroTitle: 'PDF के साथ काम करने के सभी ज़रूरी टूल्स एक ही जगह पर',
       heroSubtitle:
-        'PDF उपयोग करने के लिए हर ज़रूरी टूल आपकी उंगलियों पर। सब कुछ 100% मुफ़्त और आसान है! कुछ ही क्लिक में PDF जोड़ें, अलग करें, कंप्रेस, कन्वर्ट, रोटेट, अनलॉक और वॉटरमार्क करें।',
+        'PDF उपयोग करने के लिए हर ज़रूरी टूल सीधे आपके ब्राउज़र में। बिना किसी सॉफ़्टवेयर इंस्टॉल किए मुफ़्त और आसान! कुछ ही क्लिक में PDF जोड़ें, अलग करें, कंप्रेस, कन्वर्ट, रोटेट, अनलॉक और वॉटरमार्क करें।',
       categories: {
         all: 'सभी',
         workflows: 'वर्कफ़्लो',
@@ -346,9 +366,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'PDF सारांश (Summarize)', desc: 'PDF डॉक्यूमेंट के मुख्य बिंदु, विषय और रीडिंग आँकड़े निकालें।' },
     },
     footer: {
-      trustHeading: 'लाखों यूज़र्स का भरोसेमंद PDF सॉफ़्टवेयर',
+      trustHeading: 'तेज़ और सुरक्षित PDF डॉक्यूमेंट वर्कफ़्लो के लिए डिज़ाइन किया गया',
       trustSubheading:
-        'SimplPDF आसानी से PDF एडिट करने के लिए आपका नंबर 1 वेब ऐप है। अपने डेटा को सुरक्षित रखते हुए सभी डिजिटल डॉक्यूमेंट टूल्स का उपयोग करें।',
+        'SimplPDF आसानी से PDF जोड़ने, अलग करने, कंप्रेस और कन्वर्ट करने के लिए एक तेज़ वेब ऐप है, जहाँ आपकी फ़ाइलें स्थायी रूप से सेव नहीं होतीं।',
       product: 'प्रोडक्ट',
       resources: 'रिसोर्सेज़',
       solutions: 'सॉल्यूशंस',
@@ -401,12 +421,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'अपने तरीके से काम करें',
-      desktopTitle: 'डेस्कटॉप पर ऑफ़लाइन काम करें',
-      desktopDesc: 'बिना इंटरनेट और बिना किसी सीमा के डॉक्यूमेंट्स को लोकल बैच में एडिट और मैनेज करें।',
+      desktopTitle: 'तेज़ ब्राउज़र और एज प्रोसेसिंग',
+      desktopDesc: 'बिना डेस्कटॉप ऐप इंस्टॉल किए सीधे ब्राउज़र में PDF फ़ाइलें मर्ज, स्प्लिट और कंप्रेस करें।',
       mobileTitle: 'मोबाइल पर चलते-फिरते काम करें',
-      mobileDesc: 'आपके पसंदीदा PDF टूल्स सीधे आपकी जेब में। कभी भी, कहीं भी अपने प्रोजेक्ट्स पर काम जारी रखें।',
-      businessTitle: 'बिज़नेस के लिए तैयार',
-      businessDesc: 'डॉक्यूमेंट मैनेजमेंट ऑटोमेट करें, टीम्स को आसानी से जोड़ें और लचीले प्लान के साथ स्केल करें।',
+      mobileDesc: 'आपके पसंदीदा PDF टूल्स सीधे मोबाइल ब्राउज़र में। कभी भी, कहीं भी अपने प्रोजेक्ट्स पर काम करें।',
+      businessTitle: 'वर्कफ़्लो के साथ ऑटोमेट करें',
+      businessDesc: 'बार-बार होने वाले मर्ज, स्प्लिट, कंप्रेस और एक्सपोर्ट चरणों को एक पाइपलाइन में जोड़ें।',
     },
   },
   Español: {
@@ -427,7 +447,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     home: {
       heroTitle: 'Todas las herramientas para trabajar con PDF en un solo lugar',
       heroSubtitle:
-        'Todas las herramientas que necesitas para usar PDF al alcance de tu mano. ¡100% GRATIS y fáciles de usar! Une, divide, comprime, convierte, rota, desbloquea y añade marcas de agua en pocos clics.',
+        'Las herramientas PDF que necesitas directamente en tu navegador. ¡Gratis y fáciles de usar sin instalar programas! Une, divide, comprime, convierte, rota, desbloquea y añade marcas de agua en pocos clics.',
       categories: {
         all: 'Todos',
         workflows: 'Flujos',
@@ -462,9 +482,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'Resumir PDF', desc: 'Extrae puntos clave, temas y estadísticas de lectura del PDF.' },
     },
     footer: {
-      trustHeading: 'El software PDF en el que confían millones de usuarios',
+      trustHeading: 'Diseñado para flujos de trabajo PDF rápidos y privados',
       trustSubheading:
-        'SimplPDF es tu aplicación web número uno para editar PDF con facilidad manteniendo tus datos seguros.',
+        'SimplPDF es una aplicación web ágil para unir, dividir, comprimir y convertir documentos PDF sin almacenamiento permanente de archivos.',
       product: 'PRODUCTO',
       resources: 'RECURSOS',
       solutions: 'SOLUCIONES',
@@ -517,12 +537,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'Trabaja a tu manera',
-      desktopTitle: 'Trabaja sin conexión en Escritorio',
-      desktopDesc: 'Edita por lotes y gestiona documentos localmente, sin internet y sin límites.',
+      desktopTitle: 'Procesamiento rápido en navegador',
+      desktopDesc: 'Une, divide, comprime y convierte documentos directamente desde tu navegador sin instalaciones.',
       mobileTitle: 'En movimiento con Móvil',
-      mobileDesc: 'Tus herramientas favoritas en tu bolsillo. Sigue trabajando en cualquier momento y lugar.',
-      businessTitle: 'Diseñado para empresas',
-      businessDesc: 'Automatiza la gestión documental, incorpora equipos fácilmente y escala sin límites.',
+      mobileDesc: 'Tus herramientas favoritas en tu navegador móvil para trabajar en cualquier momento y lugar.',
+      businessTitle: 'Automatiza con flujos',
+      businessDesc: 'Encadena pasos repetidos de unión, división, compresión y exportación en un flujo continuo.',
     },
   },
   Français: {
@@ -543,7 +563,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     home: {
       heroTitle: 'Tous les outils pour vos PDF réunis au même endroit',
       heroSubtitle:
-        'Tous les outils PDF à portée de main. 100% GRATUITS et simples à utiliser ! Fusionnez, divisez, compressez, convertissez, pivotez et sécurisez vos PDF en quelques clics.',
+        'Les outils PDF essentiels directement dans votre navigateur. Gratuits et simples sans installation : fusionnez, divisez, compressez, convertissez, pivotez et sécurisez vos PDF en quelques clics.',
       categories: {
         all: 'Tous',
         workflows: 'Flux',
@@ -578,9 +598,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'Résumer PDF', desc: 'Extrayez les points clés et statistiques de lecture.' },
     },
     footer: {
-      trustHeading: 'Le logiciel PDF approuvé par des millions d’utilisateurs',
+      trustHeading: 'Conçu pour des flux PDF rapides et confidentiels',
       trustSubheading:
-        'SimplPDF est votre application web numéro un pour gérer vos PDF facilement et en toute sécurité.',
+        'SimplPDF est une application web rapide pour fusionner, diviser, compresser et convertir vos PDF sans stockage permanent.',
       product: 'PRODUIT',
       resources: 'RESSOURCES',
       solutions: 'SOLUTIONS',
@@ -633,12 +653,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'Travaillez à votre façon',
-      desktopTitle: 'Travaillez hors ligne sur Desktop',
-      desktopDesc: 'Modifiez par lots et gérez vos documents localement, sans internet et sans limites.',
+      desktopTitle: 'Traitement rapide sur navigateur',
+      desktopDesc: 'Fusionnez, divisez, compressez et convertissez vos documents directement dans votre navigateur sans logiciel.',
       mobileTitle: 'En déplacement sur Mobile',
-      mobileDesc: 'Vos outils favoris dans votre poche. Travaillez sur vos projets partout et à tout moment.',
-      businessTitle: 'Conçu pour les entreprises',
-      businessDesc: 'Automatisez vos flux documentaires, intégrez vos équipes et évoluez facilement.',
+      mobileDesc: 'Vos outils favoris dans votre navigateur mobile pour travailler sur vos documents partout.',
+      businessTitle: 'Automatisez vos Workflows',
+      businessDesc: 'Enchaînez fusion, division, compression et exportation en une seule séquence reproductible.',
     },
   },
   Deutsch: {
@@ -659,7 +679,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     home: {
       heroTitle: 'Alle Werkzeuge für PDFs an einem Ort',
       heroSubtitle:
-        'Jedes PDF-Werkzeug sofort griffbereit. 100% KOSTENLOS und einfach! PDFs mit wenigen Klicks zusammenfügen, teilen, komprimieren, konvertieren, drehen und schützen.',
+        'Wichtige PDF-Werkzeuge direkt im Browser. Kostenlos und einfach ohne Software-Installation: PDFs mit wenigen Klicks zusammenfügen, teilen, komprimieren, konvertieren, drehen und schützen.',
       categories: {
         all: 'Alle',
         workflows: 'Workflows',
@@ -694,9 +714,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'PDF zusammenfassen', desc: 'Wichtige Erkenntnisse und Lesestatistiken extrahieren.' },
     },
     footer: {
-      trustHeading: 'Die PDF-Software, der Millionen Nutzer vertrauen',
+      trustHeading: 'Entwickelt für schnelle, datensparsame PDF-Workflows',
       trustSubheading:
-        'SimplPDF ist Ihre Nummer-1-Web-App für einfaches und sicheres Bearbeiten von PDF-Dokumenten.',
+        'SimplPDF ist eine schnelle Web-App zum Zusammenfügen, Teilen, Komprimieren und Konvertieren von PDFs ohne dauerhafte Speicherung.',
       product: 'PRODUKT',
       resources: 'RESSOURCEN',
       solutions: 'LÖSUNGEN',
@@ -749,12 +769,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'Arbeiten Sie auf Ihre Weise',
-      desktopTitle: 'Offline am Desktop arbeiten',
-      desktopDesc: 'Dokumente lokal im Stapel bearbeiten und verwalten – ohne Internet und ohne Limits.',
+      desktopTitle: 'Schnelle Browser- & Edge-Verarbeitung',
+      desktopDesc: 'PDFs direkt im Browser zusammenfügen, teilen und komprimieren – ganz ohne Desktop-Installation.',
       mobileTitle: 'Unterwegs mit Mobilgeräten',
-      mobileDesc: 'Ihre Lieblingstools immer dabei. Arbeiten Sie jederzeit und überall an Ihren Projekten.',
-      businessTitle: 'Für Unternehmen entwickelt',
-      businessDesc: 'Dokumenten-Workflows automatisieren, Teams einbinden und flexibel skalieren.',
+      mobileDesc: 'Nutzen Sie PDF-Werkzeuge bequem im mobilen Browser, jederzeit und überall.',
+      businessTitle: 'Mit Workflows automatisieren',
+      businessDesc: 'Verketten Sie Zusammenfügen, Teilen, Komprimieren und Export in einer wiederholbaren Pipeline.',
     },
   },
   Italiano: {
@@ -775,7 +795,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     home: {
       heroTitle: 'Tutti gli strumenti per lavorare con i PDF in un unico posto',
       heroSubtitle:
-        'Ogni strumento PDF a portata di mano. 100% GRATUITO e facile da usare! Unisci, dividi, comprimi, converti, ruota e proteggi i tuoi PDF in pochi clic.',
+        'Gli strumenti PDF essenziali direttamente nel tuo browser. Gratuiti e facili da usare senza installazioni: unisci, dividi, comprimi, converti, ruota e proteggi i tuoi PDF in pochi clic.',
       categories: {
         all: 'Tutti',
         workflows: 'Flussi',
@@ -810,9 +830,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'Riassumi PDF', desc: 'Estrai punti chiave, argomenti e statistiche dal PDF.' },
     },
     footer: {
-      trustHeading: 'Il software PDF scelto da milioni di utenti',
+      trustHeading: 'Progettato per flussi PDF rapidi e riservati',
       trustSubheading:
-        'SimplPDF è la tua web app numero uno per gestire i PDF in modo semplice e sicuro.',
+        'SimplPDF è un’app web veloce per unire, dividere, comprimere e convertire file PDF senza archiviazione permanente.',
       product: 'PRODOTTO',
       resources: 'RISORSE',
       solutions: 'SOLUZIONI',
@@ -865,12 +885,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'Lavora a modo tuo',
-      desktopTitle: 'Lavora offline con Desktop',
-      desktopDesc: 'Modifica in batch e gestisci i documenti in locale, senza internet e senza limiti.',
+      desktopTitle: 'Elaborazione veloce nel browser',
+      desktopDesc: 'Unisci, dividi, comprimi e converti file direttamente dal browser senza installare programmi.',
       mobileTitle: 'Sempre con te su Mobile',
-      mobileDesc: 'I tuoi strumenti preferiti in tasca. Continua a lavorare ovunque e in qualsiasi momento.',
-      businessTitle: 'Creato per le aziende',
-      businessDesc: 'Automatizza la gestione documentale, aggiungi team facilmente e scala con flessibilità.',
+      mobileDesc: 'Gli strumenti PDF sempre pronti nel browser del tuo smartphone, ovunque ti trovi.',
+      businessTitle: 'Automatizza con i flussi',
+      businessDesc: 'Combina passaggi di unione, divisione, compressione ed esportazione in un flusso unico.',
     },
   },
   Português: {
@@ -891,7 +911,7 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     home: {
       heroTitle: 'Todas as ferramentas para trabalhar com PDFs em um só lugar',
       heroSubtitle:
-        'Tudo o que você precisa para usar PDFs ao seu alcance. 100% GRATUITO e fácil de usar! Junte, divida, comprima, converta, gire e proteja PDFs em poucos cliques.',
+        'Ferramentas essenciais de PDF direto no navegador. Gratuitas e fáceis de usar sem instalar programas: junte, divida, comprima, converta, gire e proteja PDFs em poucos cliques.',
       categories: {
         all: 'Todos',
         workflows: 'Fluxos',
@@ -926,9 +946,9 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
       'ai-summarize': { name: 'Resumir PDF', desc: 'Extraia pontos principais, tópicos e estatísticas de leitura.' },
     },
     footer: {
-      trustHeading: 'O software de PDF escolhido por milhões de usuários',
+      trustHeading: 'Criado para fluxos de trabalho PDF rápidos e privados',
       trustSubheading:
-        'SimplPDF é o seu aplicativo web número um para editar PDFs com facilidade e segurança.',
+        'SimplPDF é um aplicativo web ágil para juntar, dividir, comprimir e converter PDFs sem armazenamento permanente.',
       product: 'PRODUTO',
       resources: 'RECURSOS',
       solutions: 'SOLUÇÕES',
@@ -981,12 +1001,12 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationBundle> = {
     },
     workYourWay: {
       heading: 'Trabalhe do seu jeito',
-      desktopTitle: 'Trabalhe offline no Desktop',
-      desktopDesc: 'Edite em lote e gerencie documentos localmente, sem internet e sem limites.',
+      desktopTitle: 'Processamento rápido no navegador',
+      desktopDesc: 'Junte, divida, comprima e converta documentos direto no navegador sem instalar software.',
       mobileTitle: 'Em movimento no Celular',
-      mobileDesc: 'Suas ferramentas favoritas no bolso. Continue trabalhando a qualquer hora e lugar.',
-      businessTitle: 'Feito para empresas',
-      businessDesc: 'Automatize a gestão de documentos, integre equipes e escale com facilidade.',
+      mobileDesc: 'Suas ferramentas PDF direto no navegador do celular para trabalhar em qualquer lugar.',
+      businessTitle: 'Automatize com fluxos',
+      businessDesc: 'Encadeie etapas de juntar, dividir, comprimir e exportar em uma única sequência.',
     },
   },
 }

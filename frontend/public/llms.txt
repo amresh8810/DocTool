@@ -1,38 +1,51 @@
-# DocuTools
+# SimplPDF
 
-> 100% Free Online PDF Suite & Developer Toolkit
+> Free Online PDF Tools & Document Processing Toolkit
 
-DocuTools is a high-performance web platform providing browser-based tools to merge, split, compress, convert, edit, and secure PDF documents.
+SimplPDF (https://simplpdf.com) provides browser-first and ephemeral server-side tools to merge, split, compress, target-size optimize, convert, edit, watermark, rotate, sign, and password-protect PDF documents without mandatory account registration or permanent file storage.
 
-## Core Tools & Capabilities
-- Merge PDF (/merge): Combine multiple PDF documents into a single ordered file.
-- Split PDF (/split): Extract page ranges or split every page into separate PDF files.
-- Compress PDF (/compress): Reduce file size with Extreme, Recommended, or Low compression profiles.
-- PDF to Word (/to-word): Convert PDF documents into editable Microsoft Word (.docx) documents.
-- PDF to Excel (/to-excel): Extract data tables into Microsoft Excel (.xlsx) spreadsheets.
-- PDF to PowerPoint (/to-ppt): Convert PDF presentations into Microsoft PowerPoint (.pptx) slides.
-- Word to PDF (/word-to-pdf): Convert Microsoft Word (.docx) files into standard PDFs.
-- Excel to PDF (/excel-to-pdf): Convert Microsoft Excel (.xlsx) files into PDF sheets.
-- PowerPoint to PDF (/ppt-to-pdf): Convert presentations to PDF.
-- JPG to PDF (/jpg-to-pdf): Turn images into clean PDF documents.
-- PDF to JPG (/to-jpg): Convert PDF pages into high-resolution JPG images.
-- Edit PDF (/edit): Add custom text, headers, annotations, and visual notes to PDF pages.
-- Sign PDF (/sign): Draw handwritten signatures and place them anywhere on document pages.
-- Protect PDF (/protect): Encrypt PDF files with password protection.
-- Unlock PDF (/unlock): Remove password protection from authorized documents.
-- Rotate PDF (/rotate): Rotate document pages clockwise by 90, 180, or 270 degrees.
-- HTML to PDF (/html-to-pdf): Convert HTML markup or uploaded .html documents into PDF files.
-- Summarize PDF (/summarize): Extract key insights, topics, word counts, and reading statistics.
-- Workflows (/workflows): Build and save multi-step automated pipelines chaining merge, split, compress, and conversion actions.
-- SEO Keyword Research (/keyword-research): Keyword research studio for search volume, intent, and difficulty analysis.
-- XML Sitemap Generator (/sitemap-generator): Generate and download sitemap.xml for search engines.
+## Core PDF & Identity Tools
+- Merge PDF (/merge): Combine two or more PDF documents into a single ordered file.
+- Split PDF (/split): Split by custom page ranges or extract specific pages into separate PDFs bundled in a ZIP.
+- Compress PDF (/compress): Reduce PDF size using Fast, Balanced, Maximum, or target KB profiles.
+- Compress PDF to 100 KB (/compress-pdf-to-100kb): Adaptive image downsampling and stream compression targeting <= 100 KB.
+- Compress PDF to 200 KB (/compress-pdf-to-200kb): Adaptive compression targeting <= 200 KB for KYC and government forms.
+- Compress PDF to 500 KB (/compress-pdf-to-500kb): Adaptive compression targeting <= 500 KB for multi-page documents.
+- Resize Photo & Signature (/resize-photo-signature): Client-side HTML5 Canvas resizing to exact pixel dimensions and KB caps for exam and ID portals.
+- Merge Identity Documents into One PDF (/merge-identity-pdf): Combine front and back ID scans (JPG, PNG, or PDF) onto a single printable A4 sheet or multi-page PDF.
+- PDF to Word (/to-word): Extract text and paragraphs from text-based PDFs into editable .docx files.
+- PDF to Excel (/to-excel): Extract tabular coordinates into Microsoft Excel (.xlsx) spreadsheets.
+- PDF to PowerPoint (/to-ppt): Convert PDF pages into .pptx presentation slides.
+- Word to PDF (/word-to-pdf): Convert .docx documents into standard PDF files.
+- Excel to PDF (/excel-to-pdf): Convert .xlsx workbooks into clean landscape PDF pages.
+- PowerPoint to PDF (/ppt-to-pdf): Convert .pptx decks into PDF handouts.
+- JPG to PDF (/jpg-to-pdf): Convert JPG and PNG images into formatted PDFs.
+- PDF to JPG (/to-jpg): Render PDF pages into JPG images at 100, 150, or 200 DPI.
+- Edit PDF (/edit): Add text stamps and automatic footer page numbering.
+- Watermark PDF (/watermark): Stamp configurable text watermarks across PDF pages.
+- Rotate PDF (/rotate): Rotate all or selected PDF pages by 90, 180, or 270 degrees clockwise.
+- Sign PDF (/sign): Draw or type an electronic signature and embed it onto PDF pages.
+- HTML to PDF (/html-to-pdf): Convert HTML markup or uploaded .html files into formatted PDFs.
+- Protect PDF (/protect): Lock PDFs using 128-bit password encryption.
+- Unlock PDF (/unlock): Decrypt an authorized PDF using its password.
+- Summarize PDF (/summarize): Extract key points, topic keywords, word count, and reading time from text-based PDFs.
+- Workflows (/workflows): Chain Merge, Split, Compress, and Word/Excel conversion into reusable multi-step pipelines.
 
-## Key APIs
-- POST /api/merge: Merge multipart PDF uploads.
-- POST /api/split: Split PDF with ranges or extract parameter.
-- POST /api/compress: Compress PDF with level parameter (fast, balanced, maximum).
-- POST /api/to-word: Convert PDF to DOCX.
-- POST /api/to-excel: Convert PDF to XLSX.
-- POST /api/workflow/run: Execute sequential pipeline steps.
-- GET /api/sitemap.xml: Dynamic XML Sitemap for web crawlers.
-- GET /llms.txt: AI discovery and index file.
+## Trust, Legal & Discovery Pages
+- About SimplPDF (/about)
+- Contact & Support (/contact)
+- Privacy & File Retention Policy (/privacy)
+- Terms of Service (/terms)
+- XML Sitemap Generator (/sitemap-generator)
+
+## Server API Endpoints
+- POST /api/pdf/merge
+- POST /api/pdf/split
+- POST /api/pdf/compress
+- POST /api/pdf/compress-target
+- POST /api/pdf/merge-identity
+- POST /api/pdf/to-word
+- POST /api/pdf/excel
+- POST /api/pdf/workflow/run
+- GET /sitemap.xml
+- GET /health

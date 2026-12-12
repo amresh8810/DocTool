@@ -55,6 +55,10 @@ export function RouteSeoSync() {
     upsertMetaTag('property', 'og:title', seo.title)
     upsertMetaTag('property', 'og:description', seo.description)
     upsertMetaTag('property', 'og:image', DEFAULT_OG_IMAGE)
+    upsertMetaTag('property', 'og:image:type', 'image/png')
+    upsertMetaTag('property', 'og:image:width', '1200')
+    upsertMetaTag('property', 'og:image:height', '630')
+    upsertMetaTag('property', 'og:image:alt', `${seo.pageName} — ${SITE_NAME}`)
 
     upsertMetaTag('name', 'twitter:card', 'summary_large_image')
     upsertMetaTag('name', 'twitter:title', seo.title)
