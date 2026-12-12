@@ -11,5 +11,10 @@
   },
   "vars": {
     "BACKEND_URL": ""
+  },
+  "previews": {
+    "vars": {
+      "BACKEND_URL": ""
+    }
   }
 }
