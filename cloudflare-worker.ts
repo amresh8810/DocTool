@@ -130,6 +130,36 @@ export default {
 
       if (!backendOrigin) {
         if (url.pathname === '/health') {
+          
+        if (url.pathname === '/api/health') {
+          if (request.method !== 'GET') {
+            const headers = new Headers({
+              'Content-Type': 'application/json; charset=utf-8',
+              Allow: 'GET',
+            })
+            applyEdgeSecurityHeaders(headers, true)
+            return new Response(
+              JSON.stringify({ detail: 'Method not allowed' }),
+              { status: 405, headers },
+            )
+          }
+
+          const headers = new Headers({
+            'Content-Type': 'application/json; charset=utf-8',
+          })
+          applyEdgeSecurityHeaders(headers, true)
+
+          return new Response(
+            JSON.stringify({
+              status: 'healthy',
+              service: 'SimplPDF',
+              mode: 'cloudflare-edge',
+              domain: resolveCanonicalOrigin(url),
+            }),
+            { status: 200, headers },
+          )
+        }
+
           const headers = new Headers({ 'Content-Type': 'application/json; charset=utf-8' })
           applyEdgeSecurityHeaders(headers, true)
           return new Response(
