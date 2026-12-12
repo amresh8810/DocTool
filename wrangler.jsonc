@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/schema.json",
   "name": "doctool",
@@ -7,14 +8,18 @@
     "directory": "./frontend/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/health", "/sitemap.xml", "/llms.txt", "/robots.txt", "/BingSiteAuth.xml"]
+    "run_worker_first": [
+      "/api/*",
+      "/health",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/robots.txt",
+      "/BingSiteAuth.xml"
+    ]
   },
   "vars": {
     "BACKEND_URL": ""
   },
-"previews": {
-  "vars": {
-    "BACKEND_URL": ""
+  "previews": {}
 }
-}
-}
+
