@@ -3,6 +3,7 @@
   "name": "doctool",
   "main": "cloudflare-worker.ts",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
   "assets": {
     "directory": "./frontend/dist",
     "binding": "ASSETS",

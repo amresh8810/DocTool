@@ -1,5 +1,18 @@
 import seoRoutesData from './frontend/src/data/seoRoutes.json'
 
+declare class HTMLRewriter {
+  on(
+    selector: string,
+    handlers: {
+      element?: (element: {
+        setInnerContent(content: string): void
+        setAttribute(name: string, value: string): void
+      }) => void
+    },
+  ): HTMLRewriter
+  transform(response: Response): Response
+}
+
 interface AssetsFetcher {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
 }
@@ -7,6 +20,13 @@ interface AssetsFetcher {
 interface WorkerEnv {
   ASSETS: AssetsFetcher
   BACKEND_URL?: string
+}
+
+interface SeoRouteEntry {
+  title: string
+  description: string
+  robots: string
+  canonicalPath: string
 }
 
 const API_OR_META_PREFIXES = ['/api/', '/health', '/sitemap.xml']
@@ -96,6 +116,11 @@ function parseBackendOrigin(rawUrl: string | undefined): string | null {
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url)
+
+    if (url.hostname.toLowerCase() === 'www.simplpdf.com') {
+      return Response.redirect('https://simplpdf.com' + url.pathname + url.search, 301)
+    }
+
     const isApiRoute = API_OR_META_PREFIXES.some(
       (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix),
     )
@@ -155,11 +180,24 @@ export default {
         upstreamHeaders.set('CF-Connecting-IP', clientIp)
       }
 
-      const upstreamRes = await fetch(targetUrl.toString(), {
-        method: request.method,
-        headers: upstreamHeaders,
-        body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
-      })
+      let upstreamRes: Response
+      try {
+        upstreamRes = await fetch(targetUrl.toString(), {
+          method: request.method,
+          headers: upstreamHeaders,
+          body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+          signal: AbortSignal.timeout(25000),
+        })
+      } catch {
+        if (url.pathname === '/sitemap.xml' || url.pathname === '/api/sitemap.xml') {
+          const h = new Headers({ 'Content-Type': 'application/xml; charset=utf-8' })
+          applyEdgeSecurityHeaders(h, true)
+          return new Response(buildEdgeSitemapXml(resolveCanonicalOrigin(url)), { headers: h })
+        }
+        const h = new Headers({ 'Content-Type': 'application/json; charset=utf-8' })
+        applyEdgeSecurityHeaders(h, true)
+        return new Response(JSON.stringify({ detail: 'Backend unavailable' }), { status: 502, headers: h })
+      }
 
       const resHeaders = new Headers(upstreamRes.headers)
       applyEdgeSecurityHeaders(resHeaders, url.pathname.startsWith('/api/') || url.pathname === '/health')
@@ -173,6 +211,42 @@ export default {
     const assetRes = await env.ASSETS.fetch(request)
     const headers = new Headers(assetRes.headers)
     applyEdgeSecurityHeaders(headers, false)
+
+    const routesMap = seoRoutesData as Record<string, SeoRouteEntry>
+    const routeKey = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : '/'
+    const route = routesMap[routeKey]
+    if (route && (assetRes.headers.get('content-type') || '').includes('text/html')) {
+      const origin = resolveCanonicalOrigin(url)
+      return new HTMLRewriter()
+        .on('title', {
+          element(e) {
+            e.setInnerContent(route.title)
+          },
+        })
+        .on('meta[name="description"]', {
+          element(e) {
+            e.setAttribute('content', route.description)
+          },
+        })
+        .on('meta[name="robots"]', {
+          element(e) {
+            e.setAttribute('content', route.robots)
+          },
+        })
+        .on('link[rel="canonical"]', {
+          element(e) {
+            e.setAttribute('href', origin + route.canonicalPath)
+          },
+        })
+        .transform(
+          new Response(assetRes.body, {
+            status: assetRes.status,
+            statusText: assetRes.statusText,
+            headers,
+          }),
+        )
+    }
+
     return new Response(assetRes.body, {
       status: assetRes.status,
       statusText: assetRes.statusText,
