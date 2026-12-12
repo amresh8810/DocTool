@@ -129,20 +129,83 @@ export default {
       const backendOrigin = parseBackendOrigin(env.BACKEND_URL)
 
       if (!backendOrigin) {
-        if (url.pathname === '/health') {
-          
-        if (url.pathname === '/api/health') {
-          if (request.method !== 'GET') {
-            const headers = new Headers({
-              'Content-Type': 'application/json; charset=utf-8',
-              Allow: 'GET',
-            })
-            applyEdgeSecurityHeaders(headers, true)
-            return new Response(
-              JSON.stringify({ detail: 'Method not allowed' }),
-              { status: 405, headers },
-            )
-          }
+       
+if (!backendOrigin) {
+  // GET /health
+  if (url.pathname === '/health' && request.method === 'GET') {
+    const headers = new Headers({
+      'Content-Type': 'application/json; charset=utf-8',
+    })
+    applyEdgeSecurityHeaders(headers, true)
+
+    return new Response(
+      JSON.stringify({
+        status: 'healthy',
+        service: 'SimplPDF',
+        mode: 'cloudflare-edge',
+        domain: resolveCanonicalOrigin(url),
+      }),
+      { status: 200, headers },
+    )
+  }
+
+  // GET /api/health
+  if (url.pathname === '/api/health') {
+    if (request.method !== 'GET') {
+      const headers = new Headers({
+        'Content-Type': 'application/json; charset=utf-8',
+        Allow: 'GET',
+      })
+      applyEdgeSecurityHeaders(headers, true)
+
+      return new Response(
+        JSON.stringify({ detail: 'Method not allowed' }),
+        { status: 405, headers },
+      )
+    }
+
+    const headers = new Headers({
+      'Content-Type': 'application/json; charset=utf-8',
+    })
+    applyEdgeSecurityHeaders(headers, true)
+
+    return new Response(
+      JSON.stringify({
+        status: 'healthy',
+        service: 'SimplPDF',
+        mode: 'cloudflare-edge',
+        domain: resolveCanonicalOrigin(url),
+      }),
+      { status: 200, headers },
+    )
+  }
+
+  if (url.pathname === '/sitemap.xml' || url.pathname === '/api/sitemap.xml') {
+    const headers = new Headers({
+      'Content-Type': 'application/xml; charset=utf-8',
+    })
+    applyEdgeSecurityHeaders(headers, true)
+
+    return new Response(
+      buildEdgeSitemapXml(resolveCanonicalOrigin(url)),
+      { status: 200, headers },
+    )
+  }
+
+  const headers = new Headers({
+    'Content-Type': 'application/json; charset=utf-8',
+  })
+  applyEdgeSecurityHeaders(headers, true)
+
+  return new Response(
+    JSON.stringify({
+      detail: 'Standalone Cloudflare mode active. PDF tools process locally in your browser.',
+      mode: 'cloudflare-edge',
+    }),
+    { status: 501, headers },
+  )
+}
+
 
           const headers = new Headers({
             'Content-Type': 'application/json; charset=utf-8',
