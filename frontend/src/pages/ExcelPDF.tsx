@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
@@ -163,6 +164,7 @@ export function ExcelPDFPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/to-excel" />
           <header className="merge-header">
             <h1>PDF to Excel</h1>
             <p>Convert PDF to editable spreadsheet.</p>
@@ -272,6 +274,8 @@ export function ExcelPDFPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/to-excel" />
         </div>
       </main>
 

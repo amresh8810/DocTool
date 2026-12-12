@@ -1,36 +1,34 @@
 import { useState } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 
 const DEFAULT_ROUTES = [
-  { path: '/', priority: '1.0', changefreq: 'daily' },
-  { path: '/merge', priority: '0.9', changefreq: 'weekly' },
-  { path: '/split', priority: '0.9', changefreq: 'weekly' },
-  { path: '/compress', priority: '0.9', changefreq: 'weekly' },
-  { path: '/to-word', priority: '0.9', changefreq: 'weekly' },
-  { path: '/to-excel', priority: '0.9', changefreq: 'weekly' },
-  { path: '/workflows', priority: '0.8', changefreq: 'weekly' },
-  { path: '/keyword-research', priority: '0.8', changefreq: 'weekly' },
-  { path: '/sitemap-generator', priority: '0.8', changefreq: 'weekly' },
-  { path: '/rotate', priority: '0.8', changefreq: 'monthly' },
-  { path: '/watermark', priority: '0.8', changefreq: 'monthly' },
-  { path: '/jpg-to-pdf', priority: '0.8', changefreq: 'monthly' },
-  { path: '/to-jpg', priority: '0.8', changefreq: 'monthly' },
-  { path: '/protect', priority: '0.8', changefreq: 'monthly' },
-  { path: '/unlock', priority: '0.8', changefreq: 'monthly' },
-  { path: '/to-ppt', priority: '0.8', changefreq: 'monthly' },
-  { path: '/word-to-pdf', priority: '0.8', changefreq: 'monthly' },
-  { path: '/excel-to-pdf', priority: '0.8', changefreq: 'monthly' },
-  { path: '/ppt-to-pdf', priority: '0.8', changefreq: 'monthly' },
-  { path: '/html-to-pdf', priority: '0.8', changefreq: 'monthly' },
-  { path: '/edit', priority: '0.8', changefreq: 'monthly' },
-  { path: '/sign', priority: '0.8', changefreq: 'monthly' },
-  { path: '/summarize', priority: '0.8', changefreq: 'monthly' },
-  { path: '/privacy', priority: '0.5', changefreq: 'yearly' },
-  { path: '/terms', priority: '0.5', changefreq: 'yearly' },
+  '/',
+  '/merge',
+  '/split',
+  '/compress',
+  '/to-word',
+  '/to-excel',
+  '/to-ppt',
+  '/word-to-pdf',
+  '/excel-to-pdf',
+  '/ppt-to-pdf',
+  '/edit',
+  '/to-jpg',
+  '/jpg-to-pdf',
+  '/rotate',
+  '/watermark',
+  '/html-to-pdf',
+  '/unlock',
+  '/protect',
+  '/sign',
+  '/summarize',
+  '/workflows',
+  '/mobile',
+  '/privacy',
+  '/sitemap-generator',
 ]
-
-const currentDate = new Date().toISOString().split('T')[0]
 
 function escapeXml(str: string): string {
   return str
@@ -65,11 +63,8 @@ export function SitemapGeneratorPage() {
   const generatedXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${DEFAULT_ROUTES.map(
-  (route) => `  <url>
-    <loc>${escapeXml(`${safeOrigin}${route.path}`)}</loc>
-    <lastmod>${currentDate}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
-    <priority>${route.priority}</priority>
+  (routePath) => `  <url>
+    <loc>${escapeXml(`${safeOrigin}${routePath}`)}</loc>
   </url>`,
 ).join('\n')}
 </urlset>`
@@ -108,6 +103,7 @@ ${DEFAULT_ROUTES.map(
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/sitemap-generator" />
           <div className="merge-header">
             <h1>Automated XML Sitemap Generator</h1>
             <p>Generate clean, optimized XML sitemaps for search engine crawling and keyword ranking.</p>
@@ -139,9 +135,9 @@ ${DEFAULT_ROUTES.map(
               </div>
 
               <div className="tool-field">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <label>Generated XML Sitemap ({DEFAULT_ROUTES.length} URLs)</label>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <button
                       type="button"
                       onClick={handleCopy}
@@ -184,6 +180,8 @@ ${DEFAULT_ROUTES.map(
               </div>
             </div>
           </div>
+
+          <ToolSeoSection route="/sitemap-generator" />
         </div>
       </main>
       <Footer />

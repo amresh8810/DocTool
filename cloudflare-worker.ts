@@ -16,27 +16,24 @@ const SITEMAP_ROUTES = [
   '/compress',
   '/to-word',
   '/to-excel',
-  '/workflows',
-  '/keyword-research',
-  '/sitemap-generator',
-  '/rotate',
-  '/watermark',
-  '/jpg-to-pdf',
-  '/to-jpg',
-  '/protect',
-  '/unlock',
   '/to-ppt',
   '/word-to-pdf',
   '/excel-to-pdf',
   '/ppt-to-pdf',
-  '/html-to-pdf',
   '/edit',
+  '/to-jpg',
+  '/jpg-to-pdf',
+  '/rotate',
+  '/watermark',
+  '/html-to-pdf',
+  '/unlock',
+  '/protect',
   '/sign',
   '/summarize',
-  '/privacy',
-  '/terms',
-  '/retention',
+  '/workflows',
   '/mobile',
+  '/privacy',
+  '/sitemap-generator',
 ]
 
 const BASE_CSP = [
@@ -88,17 +85,10 @@ function resolveCanonicalOrigin(url: URL): string {
 
 function buildEdgeSitemapXml(origin: string): string {
   const safeOrigin = escapeXml(origin)
-  const currentDate = new Date().toISOString().split('T')[0]
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
   for (const route of SITEMAP_ROUTES) {
-    const priority =
-      route === '/'
-        ? '1.0'
-        : route.includes('merge') || route.includes('compress') || route.includes('to-word')
-          ? '0.9'
-          : '0.8'
-    xml += `  <url>\n    <loc>${safeOrigin}${route}</loc>\n    <lastmod>${currentDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`
+    xml += `  <url>\n    <loc>${safeOrigin}${route}</loc>\n  </url>\n`
   }
   xml += `</urlset>`
   return xml

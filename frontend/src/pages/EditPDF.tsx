@@ -1,6 +1,7 @@
 import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -80,6 +81,7 @@ export function EditPDFPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/edit" />
           <header className="merge-header">
             <h1>Edit PDF</h1>
             <p>Add custom text stamps, headers, or automatic page numbers to your PDF.</p>
@@ -231,6 +233,8 @@ export function EditPDFPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/edit" />
         </div>
       </main>
       <Footer />

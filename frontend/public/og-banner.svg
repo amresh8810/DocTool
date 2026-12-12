@@ -8,7 +8,7 @@
     <g transform="translate(0, 0)">
       <rect x="0" y="0" width="56" height="56" rx="14" fill="#E5322D" />
       <path d="M28 42s-14-8.8-16.5-17.7C9.3 17.4 13.8 10.7 20.8 10.7c3.5 0 6.1 1.8 7.2 4 1.1-2.2 3.7-4 7.2-4 7 0 11.5 6.7 9.3 13.6C42 33.2 28 42 28 42z" fill="#ffffff" />
-      <text x="76" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-0.03em">Docu<tspan fill="#E5322D">Tools</tspan></text>
+      <text x="76" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-0.03em">Simpl<tspan fill="#E5322D">PDF</tspan></text>
     </g>
 
     <!-- Main Headline -->

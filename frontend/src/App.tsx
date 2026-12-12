@@ -1,9 +1,10 @@
 import { useState, lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { Routes, Route, Navigate, Link } from 'react-router-dom'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { WorkYourWaySection } from './components/WorkYourWaySection'
 import { ToolIcon } from './components/ToolIcon'
+import { RouteSeoSync } from './components/SeoHead'
 import { CATEGORIES, TOOLS, type PdfTool } from './data/tools'
 import { useLanguage } from './context/useLanguage'
 import './App.css'
@@ -39,7 +40,6 @@ function HomePage() {
   const { t } = useLanguage()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [notice, setNotice] = useState<NoticeState | null>(null)
-  const navigate = useNavigate()
 
   const filteredTools = TOOLS.filter(
     (tool) =>
@@ -47,11 +47,7 @@ function HomePage() {
       (selectedCategory === 'all' || tool.category === selectedCategory),
   )
 
-  const handleToolClick = (tool: PdfTool) => {
-    if (tool.status === 'available' && tool.route) {
-      navigate(tool.route)
-      return
-    }
+  const handleSoonClick = (tool: PdfTool) => {
     setNotice({
       title: tool.name,
       message: `${tool.name} is coming soon. Try Merge PDF, Split PDF, Compress PDF, PDF to Word, or PDF to Excel today.`,
@@ -111,19 +107,37 @@ function HomePage() {
             {filteredTools.map((tool) => {
               const isComingSoon = tool.status === 'coming-soon'
               const localized = t.tools[tool.id]
-              return (
-                <button
-                  key={tool.id}
-                  type="button"
-                  className={`tool-card ${isComingSoon ? 'is-soon' : 'is-available'}`}
-                  onClick={() => handleToolClick(tool)}
-                >
+              const cardContent = (
+                <>
                   <ToolIcon kind={tool.icon} />
                   <div className="tool-card-header">
                     <h2>{localized?.name || tool.name}</h2>
                     {isComingSoon && <span className="tool-status-text">Soon</span>}
                   </div>
                   <p>{localized?.desc || tool.description}</p>
+                </>
+              )
+
+              if (!isComingSoon && tool.route) {
+                return (
+                  <Link
+                    key={tool.id}
+                    to={tool.route}
+                    className="tool-card is-available"
+                  >
+                    {cardContent}
+                  </Link>
+                )
+              }
+
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  className="tool-card is-soon"
+                  onClick={() => handleSoonClick(tool)}
+                >
+                  {cardContent}
                 </button>
               )
             })}
@@ -132,70 +146,109 @@ function HomePage() {
 
         <WorkYourWaySection onNotify={(title, message) => setNotice({ title, message })} />
 
-        <section className="seo-content-section" style={{ maxWidth: '1200px', margin: '4rem auto 2rem', padding: '0 1.5rem', color: '#1e293b' }}>
-          <div style={{ background: '#ffffff', borderRadius: '1.25rem', padding: '3rem 2.5rem', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' }}>
-            
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '1.25rem', color: '#0f172a', letterSpacing: '-0.025em' }}>
-              Welcome to SimplPDF – Your Complete Online PDF Toolkit
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: '#475569', marginBottom: '2rem' }}>
-              SimplPDF is a fast, secure, and 100% free web platform designed to help you handle your digital documents without installing bulky desktop software. Whether you need to <strong>merge PDF online</strong> before a presentation, <strong>compress PDF online</strong> to meet email attachment limits, <strong>split PDF online</strong> to extract specific pages, or use our versatile <strong>PDF converter</strong> to transform documents into Word, Excel, or images, SimplPDF provides professional-grade results right inside your browser.
+        <section className="seo-content-section" aria-label="About SimplPDF tools">
+          <div className="seo-card">
+            <h2>Welcome to SimplPDF – Your Complete Online PDF Toolkit</h2>
+            <p className="seo-lead">
+              SimplPDF is a fast, secure, and free web platform designed to help you handle digital documents without
+              installing bulky desktop software. Whether you need to{' '}
+              <Link to="/merge" className="seo-inline-link">merge PDF online</Link> before a presentation,{' '}
+              <Link to="/compress" className="seo-inline-link">compress PDF online</Link> to meet email attachment
+              limits, <Link to="/split" className="seo-inline-link">split PDF online</Link> to extract specific pages,
+              or use our versatile <Link to="/to-word" className="seo-inline-link">PDF converter</Link> to transform
+              documents into Word, <Link to="/to-excel" className="seo-inline-link">Excel</Link>, or{' '}
+              <Link to="/to-jpg" className="seo-inline-link">JPG images</Link>, SimplPDF delivers fast results right in
+              your browser.
             </p>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
-              Explore Our Popular Free PDF Tools
-            </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
-              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Merge & Split PDFs</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Combine multiple PDF files into one clean document in seconds, or split a large PDF into individual pages or custom ranges effortlessly.</p>
+            <h2>Explore Our Popular Free PDF Tools</h2>
+            <div className="seo-highlights-grid">
+              <div className="seo-highlight-card">
+                <h3>Merge &amp; Split PDFs</h3>
+                <p>
+                  <Link to="/merge" className="seo-inline-link">Combine multiple PDF files</Link> into one clean
+                  document in seconds, or <Link to="/split" className="seo-inline-link">split a large PDF</Link> into
+                  individual pages or custom ranges effortlessly.
+                </p>
               </div>
-              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Compress & Optimize</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Shrink PDF file sizes instantly while preserving high visual quality. Perfect for email sharing and web uploads.</p>
+              <div className="seo-highlight-card">
+                <h3>Compress &amp; Optimize</h3>
+                <p>
+                  <Link to="/compress" className="seo-inline-link">Shrink PDF file sizes</Link> instantly with Fast,
+                  Balanced, or Maximum profiles while preserving clear text for email sharing and web uploads.
+                </p>
               </div>
-              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Convert & Edit</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Convert PDF to Word, Excel, PowerPoint, or JPG images, and easily edit text, sign documents, or add secure passwords.</p>
+              <div className="seo-highlight-card">
+                <h3>Convert, Edit &amp; Secure</h3>
+                <p>
+                  Convert with <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
+                  <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>, or{' '}
+                  <Link to="/edit" className="seo-inline-link">edit text and page numbers</Link>,{' '}
+                  <Link to="/sign" className="seo-inline-link">sign documents</Link>, and{' '}
+                  <Link to="/protect" className="seo-inline-link">protect PDFs</Link> with AES-256 encryption.
+                </p>
               </div>
             </div>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
-              How It Works in 3 Simple Steps
-            </h3>
-            <ol style={{ paddingLeft: '1.25rem', fontSize: '1.05rem', lineHeight: 1.8, color: '#475569', marginBottom: '2.5rem' }}>
-              <li style={{ marginBottom: '0.75rem' }}><strong>Select Your Tool:</strong> Choose any utility from our comprehensive suite on the homepage (e.g., Merge PDF, Compress PDF).</li>
-              <li style={{ marginBottom: '0.75rem' }}><strong>Upload Your File:</strong> Drag and drop your PDF or document into the secure browser uploader. Files remain private on your device.</li>
-              <li><strong>Download Result:</strong> Process your document instantly with a single click and save the polished file to your device.</li>
+            <h2>How It Works in 3 Simple Steps</h2>
+            <ol className="seo-steps-list">
+              <li>
+                <strong>Select Your Tool:</strong> Choose any utility from our homepage suite such as{' '}
+                <Link to="/merge" className="seo-inline-link">Merge PDF</Link>,{' '}
+                <Link to="/split" className="seo-inline-link">Split PDF</Link>, or{' '}
+                <Link to="/compress" className="seo-inline-link">Compress PDF</Link>.
+              </li>
+              <li>
+                <strong>Upload Your File:</strong> Drag and drop your PDF or office document into the uploader. Large
+                workflows can also be automated with <Link to="/workflows" className="seo-inline-link">PDF Workflows</Link>.
+              </li>
+              <li>
+                <strong>Download Result:</strong> Process your document in seconds and save the output file directly to
+                your device.
+              </li>
             </ol>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
-              Why Choose SimplPDF?
-            </h3>
-            <ul style={{ paddingLeft: '1.25rem', fontSize: '1.05rem', lineHeight: 1.8, color: '#475569', marginBottom: '2.5rem' }}>
-              <li style={{ marginBottom: '0.75rem' }}><strong>100% Free & Unlimited:</strong> Enjoy full access to all PDF tools without hidden fees, subscriptions, or watermarks.</li>
-              <li style={{ marginBottom: '0.75rem' }}><strong>Privacy First:</strong> Documents are processed securely in your browser or edge worker, ensuring complete data confidentiality.</li>
-              <li><strong>Lightning Fast:</strong> Optimized client-side engines execute conversions and manipulations in milliseconds.</li>
+            <h2>Why Choose SimplPDF?</h2>
+            <ul className="seo-benefits-list">
+              <li>
+                <strong>100% Free &amp; No Sign-Up Required:</strong> Access all PDF tools without subscriptions,
+                watermarks, or mandatory accounts.
+              </li>
+              <li>
+                <strong>Privacy First Architecture:</strong> Documents process ephemerally in memory or directly inside
+                your browser with zero permanent file storage. Read our{' '}
+                <Link to="/privacy" className="seo-inline-link">Privacy &amp; File Retention Policy</Link>.
+              </li>
+              <li>
+                <strong>Cross-Platform Ready:</strong> Works across Windows, macOS, Linux, iOS, and Android browsers,
+                or explore our <Link to="/mobile" className="seo-inline-link">Mobile PDF Tools</Link>.
+              </li>
             </ul>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
-              Frequently Asked Questions (FAQs)
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Are my uploaded files safe and private?</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Yes. SimplPDF processes your files securely with advanced client-side technologies and ephemeral edge handling. Your files are never stored or shared.</p>
+            <h2>Frequently Asked Questions (FAQs)</h2>
+            <div className="seo-faq-list">
+              <div className="seo-faq-item">
+                <h3>Are my uploaded files safe and private?</h3>
+                <p>
+                  Yes. SimplPDF processes files in temporary isolated memory with immediate cleanup after download, and
+                  never stores or shares document contents.
+                </p>
               </div>
-              <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Do I need to install any software or plugins?</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>No installation is required. SimplPDF runs directly in all modern web browsers across Windows, Mac, Linux, iOS, and Android.</p>
+              <div className="seo-faq-item">
+                <h3>Do I need to install any software or plugins?</h3>
+                <p>
+                  No installation is required. SimplPDF runs directly in all modern web browsers across desktop and
+                  mobile devices.
+                </p>
               </div>
-              <div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Is SimplPDF completely free to use?</h4>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Yes, all our tools including merge, split, compress, and conversion utilities are 100% free with no registration needed.</p>
+              <div className="seo-faq-item">
+                <h3>Is SimplPDF completely free to use?</h3>
+                <p>
+                  Yes. Core tools including merge, split, compress, rotate, watermark, sign, protect, and format
+                  conversions are free with no registration required.
+                </p>
               </div>
             </div>
-
           </div>
         </section>
       </main>
@@ -207,14 +260,16 @@ function HomePage() {
 
 function App() {
   return (
-    <Suspense
-      fallback={
-        <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div className="spinner" style={{ width: 28, height: 28, borderWidth: 3 }} />
-        </div>
-      }
-    >
-      <Routes>
+    <>
+      <RouteSeoSync />
+      <Suspense
+        fallback={
+          <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="spinner" style={{ width: 28, height: 28, borderWidth: 3 }} />
+          </div>
+        }
+      >
+        <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/merge" element={<MergePDFPage />} />
         <Route path="/split" element={<SplitPDFPage />} />
@@ -247,8 +302,9 @@ function App() {
         <Route path="/user/security" element={<UserDashboardPage key="user-security" initialTab="security" />} />
         <Route path="/mobile" element={<MobilePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </>
   )
 }
 

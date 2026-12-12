@@ -1,6 +1,7 @@
 import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -67,6 +68,7 @@ export function PdfToJpgPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/to-jpg" />
           <header className="merge-header">
             <h1>PDF to JPG</h1>
             <p>Render every PDF page as a high-quality JPG image.</p>
@@ -152,6 +154,8 @@ export function PdfToJpgPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/to-jpg" />
         </div>
       </main>
       <Footer />

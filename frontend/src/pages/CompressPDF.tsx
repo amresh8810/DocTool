@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
@@ -164,6 +165,7 @@ export function CompressPDFPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/compress" />
           <header className="merge-header">
             <h1>Compress PDF</h1>
             <p>Reduce PDF file size while maintaining quality.</p>
@@ -294,6 +296,8 @@ export function CompressPDFPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/compress" />
         </div>
       </main>
 

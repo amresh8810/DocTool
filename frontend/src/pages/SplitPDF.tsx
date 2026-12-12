@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
@@ -183,6 +184,7 @@ export function SplitPDFPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/split" />
           <header className="merge-header">
             <h1>Split PDF</h1>
             <p>Extract pages from a PDF into separate files.</p>
@@ -347,6 +349,8 @@ export function SplitPDFPage() {
               )}
             </section>
           </div>
+
+          <ToolSeoSection route="/split" />
         </div>
       </main>
 

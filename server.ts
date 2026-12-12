@@ -1165,33 +1165,49 @@ async function createApp() {
     },
   )
 
-  app.get('/api/sitemap.xml', (req: Request, res: Response) => {
+  const sendSitemapXml = (req: Request, res: Response) => {
     const baseUrl = escapeXml(sanitizeSitemapBaseUrl(req))
-    const currentDate = new Date().toISOString().split('T')[0]
 
     const routes = [
-      '/', '/merge', '/split', '/compress', '/to-word', '/to-excel',
-      '/workflows', '/keyword-research', '/sitemap-generator', '/rotate',
-      '/watermark', '/jpg-to-pdf', '/to-jpg', '/protect', '/unlock',
-      '/to-ppt', '/word-to-pdf', '/excel-to-pdf', '/ppt-to-pdf',
-      '/html-to-pdf', '/edit', '/sign', '/summarize', '/privacy', '/mobile',
+      '/',
+      '/merge',
+      '/split',
+      '/compress',
+      '/to-word',
+      '/to-excel',
+      '/to-ppt',
+      '/word-to-pdf',
+      '/excel-to-pdf',
+      '/ppt-to-pdf',
+      '/edit',
+      '/to-jpg',
+      '/jpg-to-pdf',
+      '/rotate',
+      '/watermark',
+      '/html-to-pdf',
+      '/unlock',
+      '/protect',
+      '/sign',
+      '/summarize',
+      '/workflows',
+      '/mobile',
+      '/privacy',
+      '/sitemap-generator',
     ]
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
     for (const route of routes) {
-      const priority =
-        route === '/' ? '1.0' : route.includes('merge') || route.includes('compress') || route.includes('to-word') ? '0.9' : '0.8'
-      xml += `  <url>\n    <loc>${baseUrl}${route}</loc>\n    <lastmod>${currentDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`
+      xml += `  <url>\n    <loc>${baseUrl}${route}</loc>\n  </url>\n`
     }
     xml += `</urlset>`
 
-    res.header('Content-Type', 'application/xml')
+    res.header('Content-Type', 'application/xml; charset=utf-8')
     res.send(xml)
-  })
+  }
 
-  app.get('/sitemap.xml', (_req: Request, res: Response) => {
-    res.redirect('/api/sitemap.xml')
-  })
+  app.get('/api/sitemap.xml', sendSitemapXml)
+
+  app.get('/sitemap.xml', sendSitemapXml)
 
   app.get('/llms.txt', (_req: Request, res: Response) => {
     res.sendFile(path.resolve('frontend/public/llms.txt'))

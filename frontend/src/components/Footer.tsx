@@ -85,7 +85,7 @@ export function Footer({ onNotify, showTrustSection = true }: FooterProps) {
                     <span className="sq sq-3" />
                   </span>
                   <div className="pdf-assoc-labels">
-                    <span className="assoc-title">DOCUTOOLS</span>
+                    <span className="assoc-title">SIMPLPDF</span>
                     <span className="assoc-subtitle">OFFICIAL PDF SUITE</span>
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export function Footer({ onNotify, showTrustSection = true }: FooterProps) {
                   </button>
                 </li>
                 <li>
-                  <button type="button" className="footer-text-btn" onClick={() => showInfo('Contact Us', 'Support team is available 24/7 at support@docutools.app.')}>
+                  <button type="button" className="footer-text-btn" onClick={() => showInfo('Contact Us', 'Support team is available 24/7 at support@simplpdf.com.')}>
                     {t.footer.contactUs}
                   </button>
                 </li>

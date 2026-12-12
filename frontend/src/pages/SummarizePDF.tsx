@@ -3,6 +3,7 @@ import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 
 interface SummaryResult {
   filename: string
@@ -93,6 +94,7 @@ export function SummarizePDFPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/summarize" />
           <header className="merge-header">
             <h1>Summarize PDF</h1>
             <p>Extract key takeaways, topics, and reading stats from any text-based PDF.</p>
@@ -182,6 +184,8 @@ export function SummarizePDFPage() {
               )}
             </section>
           </div>
+
+          <ToolSeoSection route="/summarize" />
         </div>
       </main>
       <Footer />

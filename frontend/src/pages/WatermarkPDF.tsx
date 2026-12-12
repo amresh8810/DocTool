@@ -1,6 +1,7 @@
 import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -81,6 +82,7 @@ export function WatermarkPDFPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/watermark" />
           <header className="merge-header">
             <h1>Watermark PDF</h1>
             <p>Stamp a custom text watermark across all pages of your PDF.</p>
@@ -219,6 +221,8 @@ export function WatermarkPDFPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/watermark" />
         </div>
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
@@ -163,6 +164,7 @@ export function PDFToWordPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/to-word" />
           <header className="merge-header">
             <h1>PDF to Word</h1>
             <p>Convert PDF to editable Word document.</p>
@@ -276,6 +278,8 @@ export function PDFToWordPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/to-word" />
         </div>
       </main>
 

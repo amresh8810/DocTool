@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 
 interface WorkYourWaySectionProps {
@@ -126,7 +126,6 @@ function BusinessIllustration() {
 
 export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
   const { t } = useLanguage()
-  const navigate = useNavigate()
 
   const handleDesktopClick = () => {
     if (onNotify) {
@@ -135,14 +134,6 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
         'SimplPDF works straight in your desktop browser with fast batch processing and zero installation required.',
       )
     }
-  }
-
-  const handleMobileClick = () => {
-    navigate('/mobile')
-  }
-
-  const handleBusinessClick = () => {
-    navigate('/workflows')
   }
 
   return (
@@ -166,7 +157,7 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
             </div>
           </button>
 
-          <button type="button" className="work-img-card" onClick={handleMobileClick}>
+          <Link to="/mobile" className="work-img-card">
             <div className="work-img-card-media">
               <MobileIllustration />
             </div>
@@ -177,9 +168,9 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
                 <DiagonalArrowIcon />
               </div>
             </div>
-          </button>
+          </Link>
 
-          <button type="button" className="work-img-card" onClick={handleBusinessClick}>
+          <Link to="/workflows" className="work-img-card">
             <div className="work-img-card-media">
               <BusinessIllustration />
             </div>
@@ -190,7 +181,7 @@ export function WorkYourWaySection({ onNotify }: WorkYourWaySectionProps) {
                 <DiagonalArrowIcon />
               </div>
             </div>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

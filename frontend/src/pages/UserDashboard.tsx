@@ -263,7 +263,14 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
         <aside className="user-sidebar" aria-label="Account navigation">
           <div className="user-sidebar-identity">
             {user?.photoURL ? (
-              <img src={user.photoURL} alt={derivedName} className="user-sidebar-avatar-img" referrerPolicy="no-referrer" />
+              <img
+                src={user.photoURL}
+                alt={derivedName}
+                width={38}
+                height={38}
+                className="user-sidebar-avatar-img"
+                referrerPolicy="no-referrer"
+              />
             ) : (
               <div className="user-sidebar-avatar-fallback">{initials}</div>
             )}
@@ -418,7 +425,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                   <div className="user-card-section-label">{t.dashboard.billing}</div>
                   <div className="user-card">
                     <div>
-                      <h3>{t.dashboard.plansPackages}</h3>
+                      <h2>{t.dashboard.plansPackages}</h2>
                       <div className="user-plan-name">{t.dashboard.freePlan}</div>
                       <p className="user-card-desc">
                         Get full access to all SimplPDF features. Enjoy simple and fast PDF tools to convert, edit and e-sign your documents.
@@ -443,7 +450,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
                   <div className="user-card-section-label">{t.dashboard.myAccount}</div>
                   <div className="user-card">
                     <div className="user-card-head-row">
-                      <h3>{t.dashboard.profile}</h3>
+                      <h2>{t.dashboard.profile}</h2>
                       <button
                         type="button"
                         className="user-inline-action"
@@ -562,7 +569,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
             <section className="user-card user-subpanel">
               {activeTab === 'profile' && (
                 <div style={{ width: '100%' }}>
-                  <h3>Account Profile &amp; Regional Details</h3>
+                  <h2>Account Profile &amp; Regional Details</h2>
                   <p className="user-card-desc">
                     Update your display name, language, and time zone for accurate document timestamps and activity logs.
                   </p>
@@ -627,7 +634,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {activeTab === 'security' && (
                 <div style={{ width: '100%' }}>
-                  <h3>Account Security</h3>
+                  <h2>Account Security</h2>
                   <p className="user-card-desc">
                     All PDF processing runs over 256-bit HTTPS/SSL encryption with zero permanent file retention.
                   </p>
@@ -652,7 +659,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {activeTab === 'tools' && (
                 <div style={{ width: '100%' }}>
-                  <h3>Tool Settings &amp; Preferences</h3>
+                  <h2>Tool Settings &amp; Preferences</h2>
                   <p className="user-card-desc">
                     Configure default PDF compression quality and download behavior across all SimplPDF utilities.
                   </p>
@@ -697,7 +704,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {activeTab === 'regions' && (
                 <div style={{ width: '100%' }}>
-                  <h3>Regional File Processing</h3>
+                  <h2>Regional File Processing</h2>
                   <p className="user-card-desc">Select your preferred document processing region for lower latency and data residency.</p>
                   <div className="user-radio-row">
                     {['Asia-East / Global Edge', 'Europe (GDPR Region)', 'North America'].map((r) => (
@@ -716,7 +723,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {activeTab === 'workflows' && (
                 <div>
-                  <h3>Custom PDF Workflows</h3>
+                  <h2>Custom PDF Workflows</h2>
                   <p className="user-card-desc">Build and save multi-step pipelines like Merge, Compress, and Convert.</p>
                   <Link to="/workflows" className="btn btn-primary" style={{ display: 'inline-flex', textDecoration: 'none' }}>
                     Open Workflow Builder
@@ -726,7 +733,7 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {activeTab.startsWith('sig-') && (
                 <div>
-                  <h3>Digital Signatures</h3>
+                  <h2>Digital Signatures</h2>
                   <p className="user-card-desc">
                     Draw your electronic signature or place verified initials on any PDF document directly in your browser.
                   </p>
@@ -738,13 +745,13 @@ export function UserDashboardPage({ initialTab = 'dashboard' }: { initialTab?: D
 
               {(activeTab === 'teams' || activeTab === 'plans' || activeTab === 'business') && (
                 <div>
-                  <h3>
+                  <h2>
                     {activeTab === 'teams'
                       ? 'Team Workspaces'
                       : activeTab === 'plans'
                         ? 'Plans & Packages'
                         : 'Business Billing Details'}
-                  </h3>
+                  </h2>
                   <p className="user-card-desc">
                     You are currently on the Free SimplPDF plan with full access to all 18+ PDF tools and workflows.
                   </p>

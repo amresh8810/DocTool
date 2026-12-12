@@ -3,6 +3,7 @@ import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 
 export function SignPDFPage() {
   const [file, setFile] = useState<File | null>(null)
@@ -149,6 +150,7 @@ export function SignPDFPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/sign" />
           <header className="merge-header">
             <h1>Sign PDF</h1>
             <p>Draw or type your signature and place it onto any PDF page.</p>
@@ -283,6 +285,8 @@ export function SignPDFPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/sign" />
         </div>
       </main>
       <Footer />

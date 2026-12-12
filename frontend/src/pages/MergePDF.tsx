@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import type { DragEvent, ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { postPdfApi } from '../utils/pdfApiClient'
 
 interface FileInfo {
@@ -170,6 +171,7 @@ export function MergePDFPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/merge" />
           <header className="merge-header">
             <h1>Merge PDF</h1>
             <p>Combine multiple PDF files into a single document.</p>
@@ -286,6 +288,8 @@ export function MergePDFPage() {
               </p>
             </section>
           </div>
+
+          <ToolSeoSection route="/merge" />
         </div>
       </main>
 

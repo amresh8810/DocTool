@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs } from '../components/ToolSeoSection'
 
 export function PrivacyPolicyPage() {
   const location = useLocation()
@@ -28,6 +29,7 @@ export function PrivacyPolicyPage() {
 
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route={location.pathname} />
           <header className="merge-header">
             <h1>Privacy, Retention &amp; Terms Policy</h1>
             <p>
@@ -153,7 +155,7 @@ export function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong>Account Removal:</strong> To request full deletion of your authentication record and cloud user
-                  profile document, contact <code>support@docutools.app</code> from your verified account address.
+                  profile document, contact <code>support@simplpdf.com</code> from your verified account address.
                 </li>
               </ul>
             </section>

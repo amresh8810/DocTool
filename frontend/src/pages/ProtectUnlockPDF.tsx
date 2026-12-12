@@ -1,6 +1,7 @@
 import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -83,6 +84,7 @@ export function ProtectUnlockPDFPage({ mode }: ProtectUnlockProps) {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route={isProtect ? '/protect' : '/unlock'} />
           <header className="merge-header">
             <h1>{isProtect ? 'Protect PDF' : 'Unlock PDF'}</h1>
             <p>
@@ -185,6 +187,8 @@ export function ProtectUnlockPDFPage({ mode }: ProtectUnlockProps) {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route={isProtect ? '/protect' : '/unlock'} />
         </div>
       </main>
       <Footer />

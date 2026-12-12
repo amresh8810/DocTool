@@ -18,6 +18,7 @@ import { Footer } from '../components/Footer'
 import { useAuth } from '../context/useAuth'
 import { db, handleFirestoreError, OperationType } from '../firebase'
 import { ensureUserProfile } from '../utils/userProfile'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 
 export type WorkflowStepType = 'merge' | 'split' | 'compress' | 'to-word' | 'to-excel'
 
@@ -516,6 +517,7 @@ export function WorkflowsPage() {
 
       <main className="merge-main">
         <div className="workflow-container">
+          <ToolBreadcrumbs route="/workflows" />
           <header className="merge-header">
             <h1>PDF Workflows</h1>
             <p>Chain merge, split, compress, and conversion steps into a single automated run.</p>
@@ -588,6 +590,7 @@ export function WorkflowsPage() {
             </section>
 
             <section className="workflow-builder-section" aria-label="Workflow steps builder">
+              <h2 className="workflow-builder-heading">Workflow Pipeline Builder</h2>
               <div className="workflow-presets-bar">
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
                   <span className="tool-options-title">Quick templates & saved presets:</span>
@@ -854,6 +857,8 @@ export function WorkflowsPage() {
               </p>
             </section>
           </div>
+
+          <ToolSeoSection route="/workflows" />
         </div>
       </main>
 

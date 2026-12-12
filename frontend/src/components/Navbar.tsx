@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { TOOLS, type PdfTool } from '../data/tools'
 import { useAuth } from '../context/useAuth'
 import { useLanguage } from '../context/useLanguage'
@@ -274,7 +274,6 @@ export function Navbar({ onNotify }: NavbarProps) {
   const [localNotice, setLocalNotice] = useState<{ title: string; message: string } | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const navigate = useNavigate()
   const location = useLocation()
 
   const handleMouseEnter = (menu: 'convert' | 'all') => {
@@ -320,20 +319,10 @@ export function Navbar({ onNotify }: NavbarProps) {
     }
   }
 
-  const handleItemClick = (route: string) => {
+  const handleSoonSelect = (tool: PdfTool) => {
     setOpenMenu(null)
     setIsMobileMenuOpen(false)
-    navigate(route)
-  }
-
-  const handleToolSelect = (tool: PdfTool) => {
-    setOpenMenu(null)
-    setIsMobileMenuOpen(false)
-    if (tool.status === 'available' && tool.route) {
-      navigate(tool.route)
-    } else {
-      notify(tool.name, `${tool.name} is coming soon. Try Merge, Split, Compress, PDF to Word, or PDF to Excel right now.`)
-    }
+    notify(tool.name, `${tool.name} is coming soon. Try Merge, Split, Compress, PDF to Word, or PDF to Excel right now.`)
   }
 
   return (
@@ -414,7 +403,14 @@ export function Navbar({ onNotify }: NavbarProps) {
                 title="Open My Account Dashboard"
               >
                 {user.photoURL ? (
-                  <img src={user.photoURL} alt="" className="nav-user-avatar" referrerPolicy="no-referrer" />
+                  <img
+                    src={user.photoURL}
+                    alt={user.displayName ? `${user.displayName} avatar` : 'User avatar'}
+                    width={26}
+                    height={26}
+                    className="nav-user-avatar"
+                    referrerPolicy="no-referrer"
+                  />
                 ) : (
                   <span className="nav-user-initial">
                     {(user.displayName || user.email || 'U').charAt(0).toUpperCase()}
@@ -513,18 +509,21 @@ export function Navbar({ onNotify }: NavbarProps) {
                 <div className="megapanel-col-title">{col.title}</div>
                 <div className="megapanel-col-list">
                   {col.items.map((item) => (
-                    <button
+                    <Link
                       key={item.name}
-                      type="button"
+                      to={item.route}
                       className={`nav-mega-item ${location.pathname === item.route ? 'active' : ''}`}
                       role="menuitem"
-                      onClick={() => handleItemClick(item.route)}
+                      onClick={() => {
+                        setOpenMenu(null)
+                        setIsMobileMenuOpen(false)
+                      }}
                     >
                       <span className="nav-mega-icon">
                         <MiniToolIcon icon={item.icon} color={item.color} />
                       </span>
                       <span className="nav-mega-label">{item.name}</span>
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -548,18 +547,21 @@ export function Navbar({ onNotify }: NavbarProps) {
                 <div className="megapanel-col-title">{col.title}</div>
                 <div className="megapanel-col-list">
                   {col.items.map((item) => (
-                    <button
+                    <Link
                       key={item.name}
-                      type="button"
+                      to={item.route}
                       className={`nav-mega-item ${location.pathname === item.route ? 'active' : ''}`}
                       role="menuitem"
-                      onClick={() => handleItemClick(item.route)}
+                      onClick={() => {
+                        setOpenMenu(null)
+                        setIsMobileMenuOpen(false)
+                      }}
                     >
                       <span className="nav-mega-icon">
                         <MiniToolIcon icon={item.icon} color={item.color} />
                       </span>
                       <span className="nav-mega-label">{item.name}</span>
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -609,16 +611,30 @@ export function Navbar({ onNotify }: NavbarProps) {
           </div>
           <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>{t.nav.allToolsHome}</Link>
           <div className="mobile-menu-grid">
-            {TOOLS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className="mobile-menu-tool-btn"
-                onClick={() => handleToolSelect(t)}
-              >
-                {t.name}
-              </button>
-            ))}
+            {TOOLS.map((toolItem) =>
+              toolItem.status === 'available' && toolItem.route ? (
+                <Link
+                  key={toolItem.id}
+                  to={toolItem.route}
+                  className="mobile-menu-tool-btn"
+                  onClick={() => {
+                    setOpenMenu(null)
+                    setIsMobileMenuOpen(false)
+                  }}
+                >
+                  {toolItem.name}
+                </Link>
+              ) : (
+                <button
+                  key={toolItem.id}
+                  type="button"
+                  className="mobile-menu-tool-btn"
+                  onClick={() => handleSoonSelect(toolItem)}
+                >
+                  {toolItem.name}
+                </button>
+              ),
+            )}
           </div>
         </nav>
       )}

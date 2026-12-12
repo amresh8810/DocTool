@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /user
 
 Sitemap: https://simplpdf.com/sitemap.xml
-Sitemap: https://simplpdf.com/api/sitemap.xml
+

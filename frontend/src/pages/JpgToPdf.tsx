@@ -1,6 +1,7 @@
 import { useState, useCallback, type ChangeEvent, type DragEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -76,6 +77,7 @@ export function JpgToPdfPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/jpg-to-pdf" />
           <header className="merge-header">
             <h1>JPG to PDF</h1>
             <p>Convert JPG and PNG images into a clean multi-page PDF document.</p>
@@ -216,6 +218,8 @@ export function JpgToPdfPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/jpg-to-pdf" />
         </div>
       </main>
       <Footer />

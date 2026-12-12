@@ -4,6 +4,7 @@ import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { ToolIcon } from '../components/ToolIcon'
 import { useAuth } from '../context/useAuth'
+import { ToolBreadcrumbs } from '../components/ToolSeoSection'
 
 interface NoticeState {
   title: string
@@ -74,6 +75,9 @@ export function MobilePage() {
 
         {/* 1. Centered Hero & Tablet + Phone Device Showcase (Matching Reference Screenshot) */}
         <section className="mobile-showcase-hero">
+          <div className="mobile-showcase-breadcrumbs">
+            <ToolBreadcrumbs route="/mobile" />
+          </div>
           <div className="mobile-showcase-header">
             <h1>SimplPDF Mobile</h1>
             <div className="mobile-store-row centered">
@@ -137,7 +141,14 @@ export function MobilePage() {
 
                   <div className="tablet-user-row">
                     {user?.photoURL ? (
-                      <img src={user.photoURL} alt="" className="tablet-avatar-img" referrerPolicy="no-referrer" />
+                      <img
+                        src={user.photoURL}
+                        alt={`${displayName} profile avatar`}
+                        width={30}
+                        height={30}
+                        className="tablet-avatar-img"
+                        referrerPolicy="no-referrer"
+                      />
                     ) : (
                       <span className="tablet-avatar-fallback">{initials}</span>
                     )}
@@ -177,7 +188,14 @@ export function MobilePage() {
                     <div className="tablet-topbar-right">
                       <span className="tablet-mini-stack" aria-hidden="true" />
                       {user?.photoURL ? (
-                        <img src={user.photoURL} alt="" className="tablet-mini-avatar" referrerPolicy="no-referrer" />
+                        <img
+                          src={user.photoURL}
+                          alt={`${displayName} avatar`}
+                          width={22}
+                          height={22}
+                          className="tablet-mini-avatar"
+                          referrerPolicy="no-referrer"
+                        />
                       ) : (
                         <span className="tablet-mini-avatar fallback">{initials}</span>
                       )}
@@ -200,7 +218,7 @@ export function MobilePage() {
                     ))}
                   </div>
 
-                  <div className="tablet-bottom-section-label">DOCUTOOLS WORKFLOWS</div>
+                  <div className="tablet-bottom-section-label">SIMPLPDF WORKFLOWS</div>
                   <div className="tablet-bottom-strip">
                     <button type="button" className="tablet-strip-tile" onClick={() => navigate('/workflows')}>
                       <ToolIcon kind="workflow" />

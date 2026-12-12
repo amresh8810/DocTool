@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs } from '../components/ToolSeoSection'
 
 interface KeywordIdea {
   keyword: string
@@ -141,23 +142,27 @@ export function KeywordResearchPage() {
         </div>
 
         <section className="hero-section" style={{ marginBottom: '2.5rem' }}>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '1rem' }}>
-            SEO Keyword Research &amp; Ahrefs Studio
+          <div style={{ maxWidth: '1000px', margin: '0 auto 14px', textAlign: 'left' }}>
+            <ToolBreadcrumbs route="/keyword-research" />
+          </div>
+          <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 800, marginBottom: '1rem' }}>
+            PDF Keyword Research Reference
           </h1>
           <p style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.05rem', color: '#475569' }}>
-            Analyze search volume, keyword difficulty (KD), intent, and phrase match variations for SimplPDF. Discover high-traffic PDF keywords to rank on Google.
+            Analyze search volume, keyword difficulty (KD), intent, and phrase match variations for SimplPDF. Discover high-traffic PDF keywords and search intent clusters.
           </p>
         </section>
 
         <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 1.5rem' }}>
-          <form onSubmit={handleSearch} style={{ display: 'flex', gap: '0.75rem', marginBottom: '2rem' }}>
+          <form onSubmit={handleSearch} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '2rem' }}>
             <input
               type="text"
               value={customQuery}
               onChange={(e) => setCustomQuery(e.target.value)}
               placeholder="Enter seed keyword (e.g., 'split pdf online', 'watermark pdf')..."
               style={{
-                flex: 1,
+                flex: '1 1 220px',
+                minWidth: 0,
                 padding: '0.85rem 1.25rem',
                 borderRadius: '0.75rem',
                 border: '1px solid #cbd5e1',
@@ -173,7 +178,7 @@ export function KeywordResearchPage() {
                 background: '#e5322d',
                 color: '#fff',
                 border: 'none',
-                padding: '0 1.75rem',
+                padding: '0.85rem 1.75rem',
                 borderRadius: '0.75rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -231,9 +236,9 @@ export function KeywordResearchPage() {
               }}
             >
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1e293b' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1e293b' }}>
                   {customQuery ? `Results for "${customQuery}"` : `Keyword Ideas for "${activeTab}"`}
-                </h3>
+                </h2>
                 <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.2rem' }}>
                   Showing {currentList.length} verified phrase match &amp; question variations
                 </p>

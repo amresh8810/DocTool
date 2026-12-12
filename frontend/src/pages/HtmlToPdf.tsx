@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
+import { ToolBreadcrumbs, ToolSeoSection } from '../components/ToolSeoSection'
 import { MAX_FILE_SIZE, downloadResponseBlob, formatBytes } from '../utils/fileHelpers'
 import { postPdfApi } from '../utils/pdfApiClient'
 
@@ -71,6 +72,7 @@ export function HtmlToPdfPage() {
       <Navbar />
       <main className="merge-main">
         <div className="merge-container">
+          <ToolBreadcrumbs route="/html-to-pdf" />
           <header className="merge-header">
             <h1>HTML to PDF</h1>
             <p>Convert HTML markup or an uploaded .html file into a formatted PDF document.</p>
@@ -136,6 +138,8 @@ export function HtmlToPdfPage() {
               </div>
             </section>
           </div>
+
+          <ToolSeoSection route="/html-to-pdf" />
         </div>
       </main>
       <Footer />
