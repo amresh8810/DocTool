@@ -129,7 +129,13 @@ export default {
       const backendOrigin = parseBackendOrigin(env.BACKEND_URL)
 
       if (!backendOrigin) {
-        if (url.pathname === '/health') {
+        if (url.pathname === '/health' || url.pathname === '/api/health') {
+          if (request.method !== 'GET' && request.method !== 'HEAD') {
+            return new Response('Method Not Allowed', {
+              status: 405,
+              headers: { 'Allow': 'GET, HEAD' },
+            })
+          }
           const headers = new Headers({ 'Content-Type': 'application/json; charset=utf-8' })
           applyEdgeSecurityHeaders(headers, true)
           return new Response(
