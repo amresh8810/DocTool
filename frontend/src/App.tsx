@@ -131,6 +131,73 @@ function HomePage() {
         </section>
 
         <WorkYourWaySection onNotify={(title, message) => setNotice({ title, message })} />
+
+        <section className="seo-content-section" style={{ maxWidth: '1200px', margin: '4rem auto 2rem', padding: '0 1.5rem', color: '#1e293b' }}>
+          <div style={{ background: '#ffffff', borderRadius: '1.25rem', padding: '3rem 2.5rem', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' }}>
+            
+            <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '1.25rem', color: '#0f172a', letterSpacing: '-0.025em' }}>
+              Welcome to SimplPDF – Your Complete Online PDF Toolkit
+            </h2>
+            <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: '#475569', marginBottom: '2rem' }}>
+              SimplPDF is a fast, secure, and 100% free web platform designed to help you handle your digital documents without installing bulky desktop software. Whether you need to <strong>merge PDF online</strong> before a presentation, <strong>compress PDF online</strong> to meet email attachment limits, <strong>split PDF online</strong> to extract specific pages, or use our versatile <strong>PDF converter</strong> to transform documents into Word, Excel, or images, SimplPDF provides professional-grade results right inside your browser.
+            </p>
+
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
+              Explore Our Popular Free PDF Tools
+            </h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Merge & Split PDFs</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Combine multiple PDF files into one clean document in seconds, or split a large PDF into individual pages or custom ranges effortlessly.</p>
+              </div>
+              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Compress & Optimize</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Shrink PDF file sizes instantly while preserving high visual quality. Perfect for email sharing and web uploads.</p>
+              </div>
+              <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Convert & Edit</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Convert PDF to Word, Excel, PowerPoint, or JPG images, and easily edit text, sign documents, or add secure passwords.</p>
+              </div>
+            </div>
+
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
+              How It Works in 3 Simple Steps
+            </h3>
+            <ol style={{ paddingLeft: '1.25rem', fontSize: '1.05rem', lineHeight: 1.8, color: '#475569', marginBottom: '2.5rem' }}>
+              <li style={{ marginBottom: '0.75rem' }}><strong>Select Your Tool:</strong> Choose any utility from our comprehensive suite on the homepage (e.g., Merge PDF, Compress PDF).</li>
+              <li style={{ marginBottom: '0.75rem' }}><strong>Upload Your File:</strong> Drag and drop your PDF or document into the secure browser uploader. Files remain private on your device.</li>
+              <li><strong>Download Result:</strong> Process your document instantly with a single click and save the polished file to your device.</li>
+            </ol>
+
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
+              Why Choose SimplPDF?
+            </h3>
+            <ul style={{ paddingLeft: '1.25rem', fontSize: '1.05rem', lineHeight: 1.8, color: '#475569', marginBottom: '2.5rem' }}>
+              <li style={{ marginBottom: '0.75rem' }}><strong>100% Free & Unlimited:</strong> Enjoy full access to all PDF tools without hidden fees, subscriptions, or watermarks.</li>
+              <li style={{ marginBottom: '0.75rem' }}><strong>Privacy First:</strong> Documents are processed securely in your browser or edge worker, ensuring complete data confidentiality.</li>
+              <li><strong>Lightning Fast:</strong> Optimized client-side engines execute conversions and manipulations in milliseconds.</li>
+            </ul>
+
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b', marginTop: '2.5rem' }}>
+              Frequently Asked Questions (FAQs)
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Are my uploaded files safe and private?</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Yes. SimplPDF processes your files securely with advanced client-side technologies and ephemeral edge handling. Your files are never stored or shared.</p>
+              </div>
+              <div>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Do I need to install any software or plugins?</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>No installation is required. SimplPDF runs directly in all modern web browsers across Windows, Mac, Linux, iOS, and Android.</p>
+              </div>
+              <div>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>Is SimplPDF completely free to use?</h4>
+                <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: 1.6, margin: 0 }}>Yes, all our tools including merge, split, compress, and conversion utilities are 100% free with no registration needed.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
       </main>
 
       <Footer onNotify={(title, message) => setNotice({ title, message })} />

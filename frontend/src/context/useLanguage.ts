@@ -130,7 +130,7 @@ export const EN_BUNDLE: TranslationBundle = {
     signInWithEmailOrGoogle: 'Sign in with Email or Google',
   },
   home: {
-    heroTitle: 'Every tool you need to work with PDFs in one place',
+    heroTitle: 'Free Online PDF Tools to Merge, Split & Compress PDFs',
     heroSubtitle:
       'Every tool you need to use PDFs, at your fingertips. All are 100% FREE and easy to use! Merge, split, compress, convert, rotate, unlock and watermark PDFs with just a few clicks.',
     categories: {
