@@ -341,17 +341,13 @@ export function Navbar({ onNotify }: NavbarProps) {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <img
-              src="/simplpdf-logo-original.png"
-              alt="SimplPDF Logo"
-              className="navbar-logo"
-              width={38}
-              height={38}
+              src="/simplpdf-brand-logo.png"
+              alt="SimplPDF"
+              className="navbar-brand-logo"
+              width={160}
+              height={36}
               loading="eager"
             />
-            <span className="brand-title">
-              <span className="brand-docu">Simpl</span>
-              <span className="brand-tools">PDF</span>
-            </span>
           </Link>
 
           <nav className="navbar-desktop" aria-label="Main navigation">

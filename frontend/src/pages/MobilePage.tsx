@@ -36,14 +36,12 @@ function SimplPDFBrandMark({ small = false }: { small?: boolean }) {
   return (
     <span className={`device-brand-mark ${small ? 'small' : ''}`}>
       <img
-        src="/simplpdf-logo-original.png"
+        src="/simplpdf-brand-logo.png"
         alt="SimplPDF"
-        width={small ? 14 : 18}
-        height={small ? 14 : 18}
-        style={{ height: small ? 14 : 18, width: 'auto', objectFit: 'contain', verticalAlign: 'middle' }}
+        width={small ? 72 : 90}
+        height={small ? 16 : 20}
+        style={{ height: small ? 16 : 20, width: 'auto', objectFit: 'contain', verticalAlign: 'middle' }}
       />
-      <span className="device-brand-docu">Simpl</span>
-      <span className="device-brand-tools">PDF</span>
     </span>
   )
 }

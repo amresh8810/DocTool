@@ -60,13 +60,6 @@ a {
 .navbar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #16161a;
-  white-space: nowrap;
   flex-shrink: 0;
   text-decoration: none;
   line-height: 1;
@@ -77,32 +70,13 @@ a {
   opacity: 0.92;
 }
 
+.navbar-brand-logo,
 .navbar-logo {
   height: 38px;
   width: auto;
-  max-width: 100%;
+  max-width: 200px;
   object-fit: contain;
   display: block;
-}
-
-.brand-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #16161a;
-  line-height: 1;
-}
-
-.brand-docu {
-  color: #16161a;
-}
-
-.brand-tools {
-  color: #16161a;
 }
 
 .navbar-desktop {
@@ -2151,12 +2125,10 @@ a {
     gap: 8px;
   }
 
+  .navbar-brand-logo,
   .navbar-logo {
-    height: 34px;
-  }
-
-  .brand-title {
-    font-size: 20px;
+    height: 32px;
+    max-width: 160px;
   }
 
   .nav-auth-btn {
@@ -2235,12 +2207,10 @@ a {
     gap: 6px;
   }
 
+  .navbar-brand-logo,
   .navbar-logo {
-    height: 30px;
-  }
-
-  .brand-title {
-    font-size: 19px;
+    height: 28px;
+    max-width: 140px;
   }
 
   .app-grid-btn {
@@ -2291,12 +2261,10 @@ a {
 }
 
 @media (max-width: 360px) {
+  .navbar-brand-logo,
   .navbar-logo {
-    height: 26px;
-  }
-
-  .brand-title {
-    font-size: 17px;
+    height: 24px;
+    max-width: 120px;
   }
 
   .nav-user-pill {
