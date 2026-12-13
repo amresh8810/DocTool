@@ -334,17 +334,20 @@ export function Navbar({ onNotify }: NavbarProps) {
     <header className="site-header" ref={navRef} onMouseLeave={handleMouseLeave}>
       <div className="navbar-inner">
         <div className="navbar-left">
-          <Link to="/" className="navbar-brand" onClick={() => setIsMobileMenuOpen(false)}>
-            <span className="brand-docu">Simpl</span>
-            <span className="brand-heart" aria-hidden="true">
-              <svg width="20" height="18" viewBox="0 0 24 22" fill="none">
-                <path
-                  d="M12 20.5s-8.5-5.3-10-10.7C.8 5.6 3.5 1.5 7.7 1.5c2.1 0 3.7 1.1 4.3 2.4.6-1.3 2.2-2.4 4.3-2.4 4.2 0 6.9 4.1 5.7 8.3-1.5 5.4-10 10.7-10 10.7z"
-                  fill="#E5322D"
-                />
-              </svg>
-            </span>
-            <span className="brand-tools">PDF</span>
+          <Link
+            to="/"
+            className="navbar-brand"
+            aria-label="SimplPDF Home"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <img
+              src="/simplpdf-logo-original.png"
+              alt="SimplPDF"
+              className="navbar-logo"
+              width={54}
+              height={48}
+              loading="eager"
+            />
           </Link>
 
           <nav className="navbar-desktop" aria-label="Main navigation">

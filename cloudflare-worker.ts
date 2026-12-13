@@ -208,14 +208,27 @@ export default {
       })
     }
 
+    // Static assets + SPA, with real 404 for unknown pages
     const assetRes = await env.ASSETS.fetch(request)
     const headers = new Headers(assetRes.headers)
     applyEdgeSecurityHeaders(headers, false)
 
-    const routesMap = seoRoutesData as Record<string, SeoRouteEntry>
-    const routeKey = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : '/'
-    const route = routesMap[routeKey]
-    if (route && (assetRes.headers.get('content-type') || '').includes('text/html')) {
+    const path = url.pathname.replace(/\/+$/, '') || '/'
+    const isHtml = (assetRes.headers.get('content-type') || '').includes('text/html')
+    const route = (seoRoutesData as Record<string, SeoRouteEntry>)[path]
+    const isKnownRoute = Boolean(route)
+    const isSoft404 = isHtml && assetRes.status === 200 && !isKnownRoute
+
+    if (isSoft404) {
+      headers.set('X-Robots-Tag', 'noindex')
+      return new Response(assetRes.body, {
+        status: 404,
+        statusText: 'Not Found',
+        headers,
+      })
+    }
+
+    if (route && isHtml) {
       const origin = resolveCanonicalOrigin(url)
       return new HTMLRewriter()
         .on('title', {
