@@ -342,12 +342,16 @@ export function Navbar({ onNotify }: NavbarProps) {
           >
             <img
               src="/simplpdf-logo-original.png"
-              alt="SimplPDF"
+              alt="SimplPDF Logo"
               className="navbar-logo"
-              width={54}
-              height={48}
+              width={38}
+              height={38}
               loading="eager"
             />
+            <span className="brand-title">
+              <span className="brand-docu">Simpl</span>
+              <span className="brand-tools">PDF</span>
+            </span>
           </Link>
 
           <nav className="navbar-desktop" aria-label="Main navigation">
