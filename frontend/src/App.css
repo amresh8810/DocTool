@@ -3870,6 +3870,59 @@ a {
   margin: 0;
 }
 
+.tool-seo-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tool-seo-example-card {
+  background: #fafbfe;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-seo-example-card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.tool-seo-example-card p {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #525866;
+  margin: 0;
+}
+
+.tool-seo-example-tip {
+  color: var(--fg);
+  padding-top: 6px;
+  border-top: 1px dashed #e2e6ef;
+}
+
+.tool-seo-limitations-intro {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fg);
+  margin: 0 0 12px;
+}
+
+.tool-seo-inline-nav {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e7eaf0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #525866;
+}
+
 .related-tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3915,6 +3968,7 @@ a {
   }
 
   .tool-seo-columns,
+  .tool-seo-examples-grid,
   .tool-seo-faq-grid {
     grid-template-columns: 1fr;
   }

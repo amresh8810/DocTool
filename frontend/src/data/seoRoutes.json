@@ -1715,67 +1715,139 @@
   },
   "/compress-pdf-to-200kb": {
     "path": "/compress-pdf-to-200kb",
-    "title": "Compress PDF to 200 KB Online Free – Reduce PDF Size | SimplPDF",
-    "description": "Compress PDF files under 200 KB online for free with SimplPDF. Ideal for government portals, exam forms, and strict 200 KB upload limits.",
+    "title": "Compress PDF Under 200 KB Online – Free & Private | SimplPDF",
+    "description": "Shrink scanned PDFs, resumes, and multi-page forms under 200 KB online without losing readability. Adaptive DPI tuning with zero permanent storage.",
     "canonicalPath": "/compress-pdf-to-200kb",
     "robots": "index, follow",
     "pageName": "Compress PDF to 200 KB",
     "breadcrumbLabel": "Compress to 200 KB",
     "h1": "Compress PDF to 200 KB",
-    "heroDescription": "Automatically tune PDF image resolution and object streams to target 200 KB or smaller while preserving legibility.",
+    "heroDescription": "Shrink multi-page scans, mark sheets, and application forms to 200 KB or less with balanced DPI and JPEG tuning that keeps small text and seals readable.",
     "schemaType": "SoftwareApplication",
     "applicationSubCategory": "PDF Compressor",
     "guide": {
-      "introHeading": "Meet Strict 200 KB PDF Upload Limits",
-      "introBody": "Many scholarship portals, job applications, bank KYC forms, and exam boards reject PDFs larger than 200 KB. Instead of guessing generic presets, SimplPDF runs adaptive compression passes—combining PDF object-stream optimization with progressive image downsampling and JPEG quality tuning—to bring your PDF as close to or below 200 KB as possible without unreadable distortion.",
-      "howToHeading": "How to Compress a PDF to 200 KB",
+      "introHeading": "Why 200 KB Is the Sweet Spot for Scanned Forms & Certificates",
+      "introBody": "University admissions, visa VFS portals, HR onboarding systems, and state licensing forms frequently cap PDF uploads at 200 KB. Unlike tighter 100 KB limits that often force heavy blurring on multi-page scans, a 200 KB budget gives you room to keep barcodes, QR codes, signatures, and 8-point table text legible. SimplPDF starts with lossless stream recompression so clean digital PDFs stay vector-sharp, and only steps down image DPI and JPEG quality as far as needed to fit under 200 KB.",
+      "howToHeading": "How to Reduce a PDF File Below 200 KB",
       "steps": [
-        "Upload your PDF file (up to 25 MB) into the 200 KB compressor.",
-        "Confirm the 200 KB target size limit (or customize another exact KB limit if needed).",
-        "Click \"Compress to 200 KB\" to optimize the file and check the before-and-after KB output metrics."
+        "Drag and drop your PDF document (up to 25 MB) into the upload area above.",
+        "Keep the 200 KB target pre-selected, or type a slightly stricter margin such as 190 KB if a portal counts bytes strictly.",
+        "Select \"Compress to 200 KB\" to run adaptive optimization, inspect the Original vs. Output size summary, and verify readability before uploading."
       ],
-      "benefitsHeading": "Why Use Targeted 200 KB Compression?",
+      "benefitsHeading": "What Sets SimplPDF's 200 KB Compressor Apart",
       "benefits": [
-        "Automatically iterates through DPI and quality steps until the PDF reaches 200 KB or the smallest readable floor.",
-        "Reports honestly if a dense multi-page document cannot fit within 200 KB without losing text readability.",
-        "Works on both Ghostscript-powered backend servers and standalone browser edge mode."
+        "Tries lossless object-stream compression first so text-heavy PDFs drop below 200 KB with zero image degradation.",
+        "Stops at the highest DPI step (144 → 110 → 90 → 72 DPI) that satisfies your 200 KB ceiling instead of blindly over-compressing.",
+        "Preserves exact page count and displays an honest warning if a long scan hits its readable size floor above 200 KB.",
+        "Processes documents ephemerally in memory on server mode or directly inside your browser on edge deployments."
       ],
-      "faqHeading": "Compress PDF to 200 KB FAQs",
-      "faqs": [
+      "examplesHeading": "Practical 200 KB Compression Examples",
+      "examples": [
         {
-          "question": "What if my PDF stays slightly above 200 KB?",
-          "answer": "Very long multi-page scans have a minimum readable byte floor. If the output stays above 200 KB, SimplPDF notifies you clearly and suggests using Split PDF to upload fewer pages per file."
+          "title": "Mark Sheets & Degree Certificates (1.8 MB → ~165 KB)",
+          "scenario": "A 2-page color scanner export at 300 DPI carries noisy paper texture that inflates file size.",
+          "tip": "Targeting 200 KB typically settles around 110–144 DPI, keeping registrar stamps, QR verification codes, and subject grades sharp."
         },
         {
-          "question": "Will compressed certificates and forms remain legible?",
-          "answer": "SimplPDF tests lighter compression levels first and stops as soon as the target size is met, preserving higher sharpness whenever possible."
+          "title": "Resume / CV with Embedded Photo (850 KB → ~135 KB)",
+          "scenario": "Two-page resumes exported with uncompressed PNG headshots or full font families often bounce at 200 KB job portals.",
+          "tip": "Lossless font subsetting plus mild photo resampling trims the file well below 200 KB while preserving clean text formatting."
         },
         {
-          "question": "Can I resize passport photos or signatures to exact KB limits too?",
-          "answer": "Yes. Open our Resize Photo & Signature tool for 20 KB signature and 50 KB photo presets."
+          "title": "Front & Back ID Verification Sheet (2.4 MB → ~180 KB)",
+          "scenario": "Smartphone camera photos combined onto one A4 verification PDF routinely start around 2–3 MB.",
+          "tip": "Assemble both sides first using Merge Identity Documents, then compress to 200 KB so portrait details and ID digits remain clear."
         }
       ],
-      "relatedHeading": "Related Size-Limit & Document Tools",
+      "limitations": {
+        "heading": "Compression Limitations & Readability Trade-Offs",
+        "intro": "Every PDF has a physical byte floor determined by page count, embedded fonts, and image density. Understanding these limits helps you avoid submitting blurry documents:",
+        "points": [
+          "Minimum readable floor: SimplPDF stops downsampling around 58–60 DPI rather than crushing text into unreadable blocks. If a 10-page color scan cannot fit inside 200 KB, the tool warns you honestly instead of pretending it succeeded.",
+          "Selectable text vs. rasterization: When lossless stream compression meets 200 KB, all text stays selectable. On Ghostscript server processing, vector fonts remain sharp even when images are downsampled; in standalone browser-only mode, pages requiring heavy resampling are rebuilt as optimized JPEG PDF pages.",
+          "Password-protected or already compressed PDFs: Encrypted PDFs block optimization until unlocked, and files already packed with dense monochrome scans may show smaller gains without reducing page count."
+        ],
+        "recommendedRoutes": [
+          {
+            "label": "Split PDF",
+            "route": "/split",
+            "summary": "divide multi-page packets when 4+ scanned pages exceed 200 KB"
+          },
+          {
+            "label": "Unlock PDF",
+            "route": "/unlock",
+            "summary": "remove password restrictions before compressing"
+          },
+          {
+            "label": "Compress PDF to 500 KB",
+            "route": "/compress-pdf-to-500kb",
+            "summary": "switch to a 500 KB ceiling for longer reports"
+          },
+          {
+            "label": "Standard Compress PDF",
+            "route": "/compress",
+            "summary": "use lossless Fast, Balanced, or Maximum presets"
+          }
+        ]
+      },
+      "faqHeading": "200 KB PDF Compression Questions & Answers",
+      "faqs": [
+        {
+          "question": "How many pages can fit in a 200 KB PDF while staying readable?",
+          "answer": "Text-based digital PDFs (such as exported invoices, CVs, or forms) can often fit 5 to 15 pages under 200 KB. Image-heavy smartphone photos or flatbed scans usually stay sharp for 1 to 4 pages; beyond 4 scanned pages, splitting into separate files preserves much better clarity."
+        },
+        {
+          "question": "Why did my compressed PDF stop slightly above 200 KB?",
+          "answer": "Long multi-page scans or dense photographic backgrounds reach a minimum byte floor around 58–60 DPI. Rather than producing illegible text, SimplPDF delivers the smallest readable file and flags that the 200 KB limit was not met so you can split pages or trim unnecessary attachments."
+        },
+        {
+          "question": "How is 200 KB mode different from Preset (Fast/Balanced/Maximum) compression?",
+          "answer": "Preset modes only reorganize and deflate internal PDF object streams losslessly without altering embedded image resolution. Target 200 KB mode runs that lossless pass first and only downsamples image DPI and JPEG quality if the file still exceeds 200 KB."
+        },
+        {
+          "question": "Should I set 190 KB instead of 200 KB for strict government portals?",
+          "answer": "Yes—if a portal measures 200 KB as 200,000 decimal bytes rather than 204,800 binary bytes (200 KiB), entering 190 in the custom target box gives you a safe buffer so the upload never gets rejected for a few extra kilobytes."
+        },
+        {
+          "question": "Does compressing a PDF to 200 KB keep text selectable?",
+          "answer": "Whenever lossless optimization alone reaches 200 KB, vector text remains 100% selectable. On server deployments using Ghostscript, font subsetting also preserves selectable text while resampling images; in pure browser-only edge mode, pages that require aggressive DPI reduction are rasterized to JPEG inside the PDF."
+        },
+        {
+          "question": "What should I do if a password-locked PDF fails to compress?",
+          "answer": "Encrypted PDFs prevent stream optimization and page rendering. Open Unlock PDF to remove the password with your credentials first, compress the unlocked copy under 200 KB, and use Protect PDF afterward if encryption is still required."
+        }
+      ],
+      "relatedHeading": "Related PDF Size & Document Preparation Tools",
       "relatedTools": [
         {
           "label": "Compress PDF to 100 KB",
           "route": "/compress-pdf-to-100kb",
-          "summary": "Shrink PDFs for stricter 100 KB application uploads."
+          "summary": "Target a stricter 100 KB limit for single-page forms and exam uploads."
         },
         {
           "label": "Compress PDF to 500 KB",
           "route": "/compress-pdf-to-500kb",
-          "summary": "Compress longer multi-page documents under 500 KB."
+          "summary": "Keep higher image sharpness for 5–10 page documents under 500 KB."
         },
         {
-          "label": "Resize Photo & Signature",
-          "route": "/resize-photo-signature",
-          "summary": "Resize applicant photos and signatures to exact px and KB limits."
+          "label": "Split PDF",
+          "route": "/split",
+          "summary": "Extract specific pages or divide oversized scans before compressing."
         },
         {
           "label": "Merge Identity Documents",
           "route": "/merge-identity-pdf",
-          "summary": "Combine front and back ID scans cleanly into one PDF."
+          "summary": "Combine front and back ID card scans onto one clean A4 sheet."
+        },
+        {
+          "label": "Resize Photo & Signature",
+          "route": "/resize-photo-signature",
+          "summary": "Match exact pixel dimensions and 20 KB / 50 KB image upload rules."
+        },
+        {
+          "label": "Unlock PDF",
+          "route": "/unlock",
+          "summary": "Remove PDF passwords before optimizing file size."
         }
       ]
     }

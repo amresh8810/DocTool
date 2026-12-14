@@ -59,6 +59,49 @@ export function ToolSeoSection({ route }: ToolSeoSectionProps) {
           </div>
         </div>
 
+        {guide.examples && guide.examples.length > 0 && (
+          <div className="tool-seo-block">
+            <h2>{guide.examplesHeading || 'Practical Compression Examples'}</h2>
+            <div className="tool-seo-examples-grid">
+              {guide.examples.map((ex, i) => (
+                <div key={i} className="tool-seo-example-card">
+                  <h3>{ex.title}</h3>
+                  <p>{ex.scenario}</p>
+                  <p className="tool-seo-example-tip">
+                    <strong>Practical tip:</strong> {ex.tip}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {guide.limitations && (
+          <div className="tool-seo-panel tool-seo-limitations">
+            <h2>{guide.limitations.heading}</h2>
+            <p className="tool-seo-limitations-intro">{guide.limitations.intro}</p>
+            <ul className="tool-seo-list">
+              {guide.limitations.points.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ul>
+            {guide.limitations.recommendedRoutes && guide.limitations.recommendedRoutes.length > 0 && (
+              <p className="tool-seo-inline-nav">
+                <strong>Helpful workflows when hitting size limits:</strong>{' '}
+                {guide.limitations.recommendedRoutes.map((item, idx) => (
+                  <span key={item.route}>
+                    {idx > 0 ? ' · ' : ''}
+                    <Link to={item.route} className="seo-inline-link">
+                      {item.label}
+                    </Link>{' '}
+                    ({item.summary})
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="tool-seo-block">
           <h2>{guide.faqHeading}</h2>
           <div className="tool-seo-faq-grid">

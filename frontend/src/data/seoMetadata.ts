@@ -11,6 +11,19 @@ export interface RelatedToolLink {
   summary: string
 }
 
+export interface SeoExampleItem {
+  title: string
+  scenario: string
+  tip: string
+}
+
+export interface SeoLimitationsSection {
+  heading: string
+  intro: string
+  points: string[]
+  recommendedRoutes?: RelatedToolLink[]
+}
+
 export interface ToolGuideContent {
   introHeading: string
   introBody: string
@@ -18,6 +31,9 @@ export interface ToolGuideContent {
   steps: string[]
   benefitsHeading: string
   benefits: string[]
+  examplesHeading?: string
+  examples?: SeoExampleItem[]
+  limitations?: SeoLimitationsSection
   faqHeading: string
   faqs: SeoFaqItem[]
   relatedHeading: string

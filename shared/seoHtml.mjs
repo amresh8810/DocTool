@@ -191,6 +191,33 @@ function buildNoscriptMarkup(seo) {
       )
       .join('')
 
+    const examplesHtml =
+      seo.guide.examples && seo.guide.examples.length > 0
+        ? `<section><h2>${escapeHtml(seo.guide.examplesHeading || 'Practical Compression Examples')}</h2>${seo.guide.examples
+            .map(
+              (ex) =>
+                `<article><h3>${escapeHtml(ex.title)}</h3><p>${escapeHtml(ex.scenario)}</p><p><strong>Practical tip:</strong> ${escapeHtml(ex.tip)}</p></article>`,
+            )
+            .join('')}</section>`
+        : ''
+
+    const limitationsHtml = seo.guide.limitations
+      ? `<section><h2>${escapeHtml(seo.guide.limitations.heading)}</h2><p>${escapeHtml(seo.guide.limitations.intro)}</p><ul>${(
+          seo.guide.limitations.points || []
+        )
+          .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+          .join('')}</ul>${
+          seo.guide.limitations.recommendedRoutes && seo.guide.limitations.recommendedRoutes.length > 0
+            ? `<p>Helpful workflows: ${seo.guide.limitations.recommendedRoutes
+                .map(
+                  (r) =>
+                    `<a href="${escapeHtml(r.route)}">${escapeHtml(r.label)}</a> (${escapeHtml(r.summary)})`,
+                )
+                .join(' · ')}</p>`
+            : ''
+        }</section>`
+      : ''
+
     guideHtml = `
       <section>
         <h2>${escapeHtml(seo.guide.introHeading)}</h2>
@@ -204,6 +231,8 @@ function buildNoscriptMarkup(seo) {
         <h2>${escapeHtml(seo.guide.benefitsHeading)}</h2>
         <ul>${benefitsHtml}</ul>
       </section>
+      ${examplesHtml}
+      ${limitationsHtml}
       <section>
         <h2>${escapeHtml(seo.guide.faqHeading)}</h2>
         ${faqsHtml}
