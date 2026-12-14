@@ -95,7 +95,14 @@
       ]
     },
     "h1": "Merge PDF",
-    "heroDescription": "Combine multiple PDF documents in the order you want quickly and privately."
+    "heroDescription": "Combine multiple PDF documents in the order you want quickly and privately.",
+    "previewImage": {
+      "src": "/images/tools/merge-pdf-tool.webp",
+      "alt": "SimplPDF Merge PDF interface showing drag-and-drop file upload and Merge PDFs action button",
+      "caption": "SimplPDF Merge PDF workspace where multiple PDF documents can be uploaded and combined into one file.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/split": {
     "path": "/split",
@@ -163,7 +170,14 @@
       ]
     },
     "h1": "Split PDF",
-    "heroDescription": "Separate one page or a whole set for clean extraction into independent PDF files."
+    "heroDescription": "Separate one page or a whole set for clean extraction into independent PDF files.",
+    "previewImage": {
+      "src": "/images/tools/split-pdf-tool.webp",
+      "alt": "SimplPDF Split PDF tool screen for extracting individual pages or custom page ranges",
+      "caption": "SimplPDF Split PDF tool interface for separating PDF pages by custom range or extracting individual files.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/compress": {
     "path": "/compress",
@@ -231,7 +245,14 @@
       ]
     },
     "h1": "Compress PDF",
-    "heroDescription": "Reduce PDF file size using presets or custom KB limits while keeping documents readable."
+    "heroDescription": "Reduce PDF file size using presets or custom KB limits while keeping documents readable.",
+    "previewImage": {
+      "src": "/images/tools/compress-pdf-tool.webp",
+      "alt": "SimplPDF Compress PDF interface with Fast, Balanced, Maximum, and target KB size options",
+      "caption": "SimplPDF Compress PDF workspace showing lossless preset levels and target-KB compression controls.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/to-word": {
     "path": "/to-word",
@@ -299,7 +320,14 @@
       ]
     },
     "h1": "PDF to Word",
-    "heroDescription": "Extract text and paragraphs from text-based PDFs into editable .docx files."
+    "heroDescription": "Extract text and paragraphs from text-based PDFs into editable .docx files.",
+    "previewImage": {
+      "src": "/images/tools/pdf-to-word-converter.webp",
+      "alt": "SimplPDF PDF to Word converter interface for turning PDF documents into editable DOCX files",
+      "caption": "SimplPDF PDF to Word online converter workspace for extracting text into editable Microsoft Word (.docx) format.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/to-excel": {
     "path": "/to-excel",
@@ -367,7 +395,14 @@
       ]
     },
     "h1": "PDF to Excel",
-    "heroDescription": "Extract structured tables from PDF pages into organized Microsoft Excel (.xlsx) sheets."
+    "heroDescription": "Extract structured tables from PDF pages into organized Microsoft Excel (.xlsx) sheets.",
+    "previewImage": {
+      "src": "/images/tools/pdf-to-excel-converter.webp",
+      "alt": "SimplPDF PDF to Excel converter tool screen for extracting tables into XLSX spreadsheets",
+      "caption": "SimplPDF PDF to Excel interface for converting structured PDF tables into downloadable .xlsx workbooks.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/to-ppt": {
     "path": "/to-ppt",
@@ -434,7 +469,14 @@
       ]
     },
     "h1": "PDF to PowerPoint",
-    "heroDescription": "Convert PDF pages into editable .pptx presentation slides."
+    "heroDescription": "Convert PDF pages into editable .pptx presentation slides.",
+    "previewImage": {
+      "src": "/images/tools/pdf-to-ppt-converter.webp",
+      "alt": "SimplPDF PDF to PowerPoint converter interface for turning PDF pages into editable PPTX slides",
+      "caption": "SimplPDF PDF to PowerPoint converter screen where PDF documents are transformed into editable .pptx decks.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/word-to-pdf": {
     "path": "/word-to-pdf",
@@ -501,7 +543,14 @@
       ]
     },
     "h1": "Word to PDF",
-    "heroDescription": "Convert Microsoft Word (.docx) documents into portable PDF files."
+    "heroDescription": "Convert Microsoft Word (.docx) documents into portable PDF files.",
+    "previewImage": {
+      "src": "/images/tools/word-to-pdf-converter.webp",
+      "alt": "SimplPDF Word to PDF tool screen accepting DOCX files for clean PDF conversion",
+      "caption": "SimplPDF Word to PDF converter workspace for exporting Microsoft Word (.docx) documents into portable PDFs.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/excel-to-pdf": {
     "path": "/excel-to-pdf",
@@ -568,7 +617,14 @@
       ]
     },
     "h1": "Excel to PDF",
-    "heroDescription": "Convert .xlsx spreadsheets into clean landscape PDF pages."
+    "heroDescription": "Convert .xlsx spreadsheets into clean landscape PDF pages.",
+    "previewImage": {
+      "src": "/images/tools/excel-to-pdf-converter.webp",
+      "alt": "SimplPDF Excel to PDF converter interface for turning XLSX spreadsheets into formatted PDF tables",
+      "caption": "SimplPDF Excel to PDF interface for converting .xlsx workbooks into clean, printable PDF reports.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/ppt-to-pdf": {
     "path": "/ppt-to-pdf",
@@ -635,7 +691,14 @@
       ]
     },
     "h1": "PowerPoint to PDF",
-    "heroDescription": "Convert .pptx slide decks into readable PDF handouts."
+    "heroDescription": "Convert .pptx slide decks into readable PDF handouts.",
+    "previewImage": {
+      "src": "/images/tools/ppt-to-pdf-converter.webp",
+      "alt": "SimplPDF PowerPoint to PDF converter tool screen for converting PPTX slide decks into PDF handouts",
+      "caption": "SimplPDF PowerPoint to PDF converter workspace for turning .pptx presentations into shareable PDF documents.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/edit": {
     "path": "/edit",
@@ -702,7 +765,14 @@
       ]
     },
     "h1": "Edit PDF",
-    "heroDescription": "Add custom text stamps, headers, colors, and automatic footer page numbers."
+    "heroDescription": "Add custom text stamps, headers, colors, and automatic footer page numbers.",
+    "previewImage": {
+      "src": "/images/tools/edit-pdf-tool.webp",
+      "alt": "SimplPDF Edit PDF interface with custom text annotation, header, and page numbering options",
+      "caption": "SimplPDF Edit PDF workspace for adding text stamps, custom colors, and automatic footer page numbers.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/to-jpg": {
     "path": "/to-jpg",
@@ -769,7 +839,14 @@
       ]
     },
     "h1": "PDF to JPG",
-    "heroDescription": "Render PDF pages as crisp JPG images at 100, 150, or 200 DPI."
+    "heroDescription": "Render PDF pages as crisp JPG images at 100, 150, or 200 DPI.",
+    "previewImage": {
+      "src": "/images/tools/pdf-to-jpg-converter.webp",
+      "alt": "SimplPDF PDF to JPG converter interface for exporting PDF pages as separate JPG images",
+      "caption": "SimplPDF PDF to JPG converter screen for rendering each PDF page into high-resolution JPG images.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/jpg-to-pdf": {
     "path": "/jpg-to-pdf",
@@ -836,7 +913,14 @@
       ]
     },
     "h1": "JPG to PDF",
-    "heroDescription": "Combine JPG and PNG images into a clean A4, Letter, or exact-fit PDF."
+    "heroDescription": "Combine JPG and PNG images into a clean A4, Letter, or exact-fit PDF.",
+    "previewImage": {
+      "src": "/images/tools/jpg-to-pdf-converter.webp",
+      "alt": "SimplPDF JPG to PDF tool screen with page orientation and margin layout settings",
+      "caption": "SimplPDF JPG to PDF converter interface for combining JPG and PNG photos into a single PDF document.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/sign": {
     "path": "/sign",
@@ -903,7 +987,14 @@
       ]
     },
     "h1": "Sign PDF",
-    "heroDescription": "Draw or type your electronic signature and place it onto selected PDF pages."
+    "heroDescription": "Draw or type your electronic signature and place it onto selected PDF pages.",
+    "previewImage": {
+      "src": "/images/tools/sign-pdf-tool.webp",
+      "alt": "SimplPDF Sign PDF workspace showing signature pad, typed signature, and placement controls",
+      "caption": "SimplPDF Sign PDF interface for drawing or typing an electronic signature and placing it on PDF pages.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/watermark": {
     "path": "/watermark",
@@ -970,7 +1061,14 @@
       ]
     },
     "h1": "Watermark PDF",
-    "heroDescription": "Stamp custom text watermarks across PDF pages with adjustable size and opacity."
+    "heroDescription": "Stamp custom text watermarks across PDF pages with adjustable size and opacity.",
+    "previewImage": {
+      "src": "/images/tools/watermark-pdf-tool.webp",
+      "alt": "SimplPDF Watermark PDF tool screen with text, opacity, font size, and color configuration",
+      "caption": "SimplPDF Watermark PDF workspace for applying diagonal or centered text watermarks across PDF pages.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/rotate": {
     "path": "/rotate",
@@ -1037,7 +1135,14 @@
       ]
     },
     "h1": "Rotate PDF",
-    "heroDescription": "Rotate all PDF pages or specific page ranges by 90, 180, or 270 degrees clockwise."
+    "heroDescription": "Rotate all PDF pages or specific page ranges by 90, 180, or 270 degrees clockwise.",
+    "previewImage": {
+      "src": "/images/tools/rotate-pdf-tool.webp",
+      "alt": "SimplPDF Rotate PDF interface showing 90, 180, and 270 degree page rotation options",
+      "caption": "SimplPDF Rotate PDF tool screen for correcting orientation on all pages or selected page ranges.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/html-to-pdf": {
     "path": "/html-to-pdf",
@@ -1104,7 +1209,14 @@
       ]
     },
     "h1": "HTML to PDF",
-    "heroDescription": "Convert pasted HTML markup or uploaded .html files into formatted PDFs."
+    "heroDescription": "Convert pasted HTML markup or uploaded .html files into formatted PDFs.",
+    "previewImage": {
+      "src": "/images/tools/html-to-pdf-converter.webp",
+      "alt": "SimplPDF HTML to PDF converter interface supporting pasted HTML markup or uploaded HTML files",
+      "caption": "SimplPDF HTML to PDF workspace for turning raw HTML code or .html files into formatted PDF pages.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/unlock": {
     "path": "/unlock",
@@ -1171,7 +1283,14 @@
       ]
     },
     "h1": "Unlock PDF",
-    "heroDescription": "Remove password protection from an encrypted PDF using its authorized password."
+    "heroDescription": "Remove password protection from an encrypted PDF using its authorized password.",
+    "previewImage": {
+      "src": "/images/tools/unlock-pdf-tool.webp",
+      "alt": "SimplPDF Unlock PDF screen for removing PDF password protection with authorized credentials",
+      "caption": "SimplPDF Unlock PDF interface for decrypting password-protected PDF documents into an unlocked copy.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/protect": {
     "path": "/protect",
@@ -1238,7 +1357,14 @@
       ]
     },
     "h1": "Protect PDF",
-    "heroDescription": "Encrypt confidential PDF files with 128-bit password protection."
+    "heroDescription": "Encrypt confidential PDF files with 128-bit password protection.",
+    "previewImage": {
+      "src": "/images/tools/protect-pdf-tool.webp",
+      "alt": "SimplPDF Protect PDF interface for securing documents with 128-bit password encryption",
+      "caption": "SimplPDF Protect PDF workspace for encrypting PDF files with an opening password.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/workflows": {
     "path": "/workflows",
@@ -1305,7 +1431,14 @@
       ]
     },
     "h1": "PDF Workflows",
-    "heroDescription": "Chain Merge, Split, Compress, PDF to Word, and PDF to Excel in one reusable pipeline."
+    "heroDescription": "Chain Merge, Split, Compress, PDF to Word, and PDF to Excel in one reusable pipeline.",
+    "previewImage": {
+      "src": "/images/tools/pdf-workflows-tool.webp",
+      "alt": "SimplPDF PDF Workflows builder showing multi-step merge, split, compress, and convert pipelines",
+      "caption": "SimplPDF Workflows screen for chaining multiple PDF operations together in a single automated run.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/summarize": {
     "path": "/summarize",
@@ -1372,7 +1505,14 @@
       ]
     },
     "h1": "Summarize PDF",
-    "heroDescription": "Extract key takeaways, top keywords, word count, and reading time from text-based PDFs."
+    "heroDescription": "Extract key takeaways, top keywords, word count, and reading time from text-based PDFs.",
+    "previewImage": {
+      "src": "/images/tools/summarize-pdf-tool.webp",
+      "alt": "SimplPDF Summarize PDF tool screen for extracting document key points and reading metrics",
+      "caption": "SimplPDF Summarize PDF workspace for analyzing long PDFs and viewing structured topic summaries.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/mobile": {
     "path": "/mobile",
@@ -1487,7 +1627,14 @@
       ]
     },
     "h1": "Automated XML Sitemap Generator",
-    "heroDescription": "Generate clean, valid sitemap.xml files for search engine crawling."
+    "heroDescription": "Generate clean, valid sitemap.xml files for search engine crawling.",
+    "previewImage": {
+      "src": "/images/tools/xml-sitemap-generator-tool.webp",
+      "alt": "SimplPDF XML Sitemap Generator interface for creating downloadable sitemap.xml files",
+      "caption": "SimplPDF XML Sitemap Generator workspace for building and validating search engine XML sitemaps.",
+      "width": 1200,
+      "height": 750
+    }
   },
   "/keyword-research": {
     "path": "/keyword-research",
@@ -1729,6 +1876,13 @@
           "summary": "Combine front and back ID scans cleanly into one PDF."
         }
       ]
+    },
+    "previewImage": {
+      "src": "/images/tools/compress-pdf-to-100kb-tool.webp",
+      "alt": "SimplPDF Compress PDF to 100 KB tool with 100 KB target size limit selected",
+      "caption": "SimplPDF 100 KB PDF compressor workspace pre-configured to shrink PDF files under strict 100 KB upload limits.",
+      "width": 1200,
+      "height": 750
     }
   },
   "/compress-pdf-to-200kb": {
@@ -1868,6 +2022,13 @@
           "summary": "Remove PDF passwords before optimizing file size."
         }
       ]
+    },
+    "previewImage": {
+      "src": "/images/tools/compress-pdf-to-200kb-tool.webp",
+      "alt": "SimplPDF Compress PDF to 200 KB interface with 200 KB target limit and adaptive DPI compression",
+      "caption": "SimplPDF 200 KB compressor screen displaying adaptive target-KB selection for forms, resumes, and scans.",
+      "width": 1200,
+      "height": 750
     }
   },
   "/compress-pdf-to-500kb": {
@@ -1935,6 +2096,13 @@
           "summary": "Combine front and back ID scans cleanly into one PDF."
         }
       ]
+    },
+    "previewImage": {
+      "src": "/images/tools/compress-pdf-to-500kb-tool.webp",
+      "alt": "SimplPDF Compress PDF to 500 KB tool screen with 500 KB file size preset active",
+      "caption": "SimplPDF 500 KB PDF compression tool for balancing image clarity and multi-page document size.",
+      "width": 1200,
+      "height": 750
     }
   },
   "/resize-photo-signature": {
@@ -2002,6 +2170,13 @@
           "summary": "Draw or apply your signature directly onto PDF forms."
         }
       ]
+    },
+    "previewImage": {
+      "src": "/images/tools/resize-photo-signature-tool.webp",
+      "alt": "SimplPDF Resize Photo and Signature workspace showing pixel dimension and KB target controls",
+      "caption": "SimplPDF Photo and Signature Resizer interface for adjusting image dimensions and file size for application portals.",
+      "width": 1200,
+      "height": 750
     }
   },
   "/merge-identity-pdf": {
@@ -2069,6 +2244,13 @@
           "summary": "Add password protection to sensitive identity PDFs."
         }
       ]
+    },
+    "previewImage": {
+      "src": "/images/tools/merge-identity-pdf-tool.webp",
+      "alt": "SimplPDF Merge Identity PDF screen for placing front and back ID card scans onto one A4 PDF",
+      "caption": "SimplPDF Identity Document Merger interface for combining front and back ID scans onto a single printable sheet.",
+      "width": 1200,
+      "height": 750
     }
   }
 }

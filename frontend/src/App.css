@@ -3924,6 +3924,35 @@ a {
   color: #525866;
 }
 
+.tool-seo-preview {
+  margin: 0;
+  padding: 16px;
+  background: #fafbfe;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-seo-preview-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 750;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #e2e6ef;
+  background: #ffffff;
+  object-fit: cover;
+}
+
+.tool-seo-preview-caption {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #525866;
+  text-align: center;
+}
+
 .related-tools-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

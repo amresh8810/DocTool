@@ -40,6 +40,14 @@ export interface ToolGuideContent {
   relatedTools: RelatedToolLink[]
 }
 
+export interface PreviewImageMeta {
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+}
+
 export interface RouteSeoConfig {
   path: string
   title: string
@@ -52,6 +60,7 @@ export interface RouteSeoConfig {
   heroDescription?: string
   schemaType: 'WebSite' | 'SoftwareApplication' | 'WebPage'
   applicationSubCategory?: string
+  previewImage?: PreviewImageMeta
   faqs?: SeoFaqItem[]
   guide?: ToolGuideContent
 }

@@ -49,21 +49,28 @@ export function RouteSeoSync() {
     upsertMetaTag('name', 'robots', seo.robots)
     upsertLinkTag('canonical', canonicalUrl)
 
+    const previewImg = seo.previewImage
+    const ogImageUrl = previewImg ? `${SITE_ORIGIN}${previewImg.src}` : DEFAULT_OG_IMAGE
+    const ogImageType = previewImg ? 'image/webp' : 'image/png'
+    const ogImageWidth = previewImg ? String(previewImg.width) : '1200'
+    const ogImageHeight = previewImg ? String(previewImg.height) : '630'
+    const ogImageAlt = previewImg ? previewImg.alt : `${seo.pageName} — ${SITE_NAME}`
+
     upsertMetaTag('property', 'og:type', 'website')
     upsertMetaTag('property', 'og:site_name', SITE_NAME)
     upsertMetaTag('property', 'og:url', canonicalUrl)
     upsertMetaTag('property', 'og:title', seo.title)
     upsertMetaTag('property', 'og:description', seo.description)
-    upsertMetaTag('property', 'og:image', DEFAULT_OG_IMAGE)
-    upsertMetaTag('property', 'og:image:type', 'image/png')
-    upsertMetaTag('property', 'og:image:width', '1200')
-    upsertMetaTag('property', 'og:image:height', '630')
-    upsertMetaTag('property', 'og:image:alt', `${seo.pageName} — ${SITE_NAME}`)
+    upsertMetaTag('property', 'og:image', ogImageUrl)
+    upsertMetaTag('property', 'og:image:type', ogImageType)
+    upsertMetaTag('property', 'og:image:width', ogImageWidth)
+    upsertMetaTag('property', 'og:image:height', ogImageHeight)
+    upsertMetaTag('property', 'og:image:alt', ogImageAlt)
 
     upsertMetaTag('name', 'twitter:card', 'summary_large_image')
     upsertMetaTag('name', 'twitter:title', seo.title)
     upsertMetaTag('name', 'twitter:description', seo.description)
-    upsertMetaTag('name', 'twitter:image', DEFAULT_OG_IMAGE)
+    upsertMetaTag('name', 'twitter:image', ogImageUrl)
 
     const graphNodes: Record<string, unknown>[] = [
       {
@@ -109,7 +116,30 @@ export function RouteSeoSync() {
       })
     }
 
+    const primaryImageId = `${canonicalUrl}#primaryimage`
+    if (previewImg) {
+      graphNodes.push({
+        '@type': 'ImageObject',
+        '@id': primaryImageId,
+        url: ogImageUrl,
+        contentUrl: ogImageUrl,
+        width: previewImg.width,
+        height: previewImg.height,
+        caption: previewImg.caption,
+        representativeOfPage: true,
+      })
+    }
+
     if (seo.schemaType === 'SoftwareApplication') {
+      graphNodes.push({
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: seo.title,
+        description: seo.description,
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        ...(previewImg ? { primaryImageOfPage: { '@id': primaryImageId } } : {}),
+      })
       graphNodes.push({
         '@type': 'SoftwareApplication',
         name: `${seo.pageName} — ${SITE_NAME}`,
@@ -125,6 +155,12 @@ export function RouteSeoSync() {
           priceCurrency: 'USD',
         },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        ...(previewImg
+          ? {
+              image: { '@id': primaryImageId },
+              screenshot: { '@id': primaryImageId },
+            }
+          : {}),
       })
     } else if (seo.path !== '/') {
       graphNodes.push({
@@ -133,6 +169,7 @@ export function RouteSeoSync() {
         url: pageUrl,
         description: seo.description,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        ...(previewImg ? { primaryImageOfPage: { '@id': primaryImageId } } : {}),
       })
     }
 

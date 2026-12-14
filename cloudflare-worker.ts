@@ -22,24 +22,33 @@ interface WorkerEnv {
   BACKEND_URL?: string
 }
 
+interface PreviewImageMeta {
+  src: string
+  alt: string
+  caption: string
+  width: number
+  height: number
+}
+
 interface SeoRouteEntry {
+  path: string
+  pageName: string
   title: string
   description: string
   robots: string
   canonicalPath: string
+  previewImage?: PreviewImageMeta
 }
 
 const API_OR_META_PREFIXES = ['/api/', '/health', '/sitemap.xml']
 
-const SITEMAP_ROUTES: string[] = Object.values(
-  seoRoutesData as Record<string, { path: string; canonicalPath: string; robots?: string }>,
+const SITEMAP_ENTRIES: SeoRouteEntry[] = Object.values(
+  seoRoutesData as Record<string, SeoRouteEntry>,
+).filter(
+  (entry) =>
+    !String(entry.robots || '').toLowerCase().includes('noindex') &&
+    entry.canonicalPath === entry.path,
 )
-  .filter(
-    (entry) =>
-      !String(entry.robots || '').toLowerCase().includes('noindex') &&
-      entry.canonicalPath === entry.path,
-  )
-  .map((entry) => entry.path)
 
 const BASE_CSP = [
   "default-src 'self'",
@@ -91,9 +100,25 @@ function resolveCanonicalOrigin(url: URL): string {
 function buildEdgeSitemapXml(origin: string): string {
   const safeOrigin = escapeXml(origin)
 
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
-  for (const route of SITEMAP_ROUTES) {
-    xml += `  <url>\n    <loc>${safeOrigin}${route}</loc>\n  </url>\n`
+  let xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
+    `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
+  for (const entry of SITEMAP_ENTRIES) {
+    const loc = entry.path === '/' ? `${safeOrigin}/` : `${safeOrigin}${entry.path}`
+    xml += `  <url>\n    <loc>${loc}</loc>\n`
+    if (entry.previewImage) {
+      const imageLoc = `${safeOrigin}${escapeXml(entry.previewImage.src)}`
+      const imageCaption = escapeXml(entry.previewImage.caption)
+      const imageTitle = escapeXml(`${entry.pageName} — SimplPDF`)
+      xml +=
+        `    <image:image>\n` +
+        `      <image:loc>${imageLoc}</image:loc>\n` +
+        `      <image:caption>${imageCaption}</image:caption>\n` +
+        `      <image:title>${imageTitle}</image:title>\n` +
+        `    </image:image>\n`
+    }
+    xml += `  </url>\n`
   }
   xml += `</urlset>`
   return xml
@@ -230,7 +255,10 @@ export default {
 
     if (route && isHtml) {
       const origin = resolveCanonicalOrigin(url)
-      return new HTMLRewriter()
+      const previewImg = route.previewImage
+      const ogImageUrl = previewImg ? origin + previewImg.src : `${origin}/og-banner.png`
+      const ogImageAlt = previewImg ? previewImg.alt : `${route.pageName} — SimplPDF`
+      const rewriter = new HTMLRewriter()
         .on('title', {
           element(e) {
             e.setInnerContent(route.title)
@@ -251,13 +279,28 @@ export default {
             e.setAttribute('href', origin + route.canonicalPath)
           },
         })
-        .transform(
-          new Response(assetRes.body, {
-            status: assetRes.status,
-            statusText: assetRes.statusText,
-            headers,
-          }),
-        )
+        .on('meta[property="og:image"]', {
+          element(e) {
+            e.setAttribute('content', ogImageUrl)
+          },
+        })
+        .on('meta[property="og:image:alt"]', {
+          element(e) {
+            e.setAttribute('content', ogImageAlt)
+          },
+        })
+        .on('meta[name="twitter:image"]', {
+          element(e) {
+            e.setAttribute('content', ogImageUrl)
+          },
+        })
+      return rewriter.transform(
+        new Response(assetRes.body, {
+          status: assetRes.status,
+          statusText: assetRes.statusText,
+          headers,
+        }),
+      )
     }
 
     return new Response(assetRes.body, {

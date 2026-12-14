@@ -80,7 +80,10 @@ test('Health and all frontend routes respond 200', async () => {
     assert.equal(res.status, 200, `Route ${route} should return 200`)
     const html = await res.text()
     assert.match(html, /<div id="root"><\/div>/)
-    assert.match(html, /og-banner\.png/)
+    assert.match(
+      html,
+      /property="og:image" content="https:\/\/simplpdf\.com\/(og-banner\.png|images\/tools\/[^"]+\.webp)"/,
+    )
     assert.match(html, /<application\/ld\+json|application\/ld\+json/)
     assert.match(html, /<noscript>/)
     const titleMatch = html.match(/<title>([^<]+)<\/title>/)
@@ -91,6 +94,13 @@ test('Health and all frontend routes respond 200', async () => {
   assert.notEqual(seenTitles.get('/terms'), seenTitles.get('/privacy'))
   assert.notEqual(seenTitles.get('/compress-pdf-to-100kb'), seenTitles.get('/compress-pdf-to-200kb'))
 
+  const mergeHtml = await (await fetch(`${BASE_URL}/merge`)).text()
+  assert.match(mergeHtml, /property="og:image" content="https:\/\/simplpdf\.com\/images\/tools\/merge-pdf-tool\.webp"/)
+  assert.match(mergeHtml, /"primaryImageOfPage"/)
+  const mergeImgRes = await fetch(`${BASE_URL}/images/tools/merge-pdf-tool.webp`)
+  assert.equal(mergeImgRes.status, 200)
+  assert.match(mergeImgRes.headers.get('content-type') || '', /image\/webp/)
+
   const termsHtml = await (await fetch(`${BASE_URL}/terms`)).text()
   assert.match(termsHtml, /href="https:\/\/simplpdf\.com\/terms"/)
   const retentionHtml = await (await fetch(`${BASE_URL}/retention`)).text()
@@ -100,6 +110,9 @@ test('Health and all frontend routes respond 200', async () => {
   assert.equal(sitemapRes.status, 200)
   const sitemapXml = await sitemapRes.text()
   assert.match(sitemapXml, /<urlset/)
+  assert.match(sitemapXml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/)
+  assert.match(sitemapXml, /<image:image>/)
+  assert.match(sitemapXml, /\/images\/tools\/merge-pdf-tool\.webp<\/image:loc>/)
   assert.match(sitemapXml, /\/compress-pdf-to-100kb<\/loc>/)
   assert.match(sitemapXml, /\/resize-photo-signature<\/loc>/)
   assert.match(sitemapXml, /\/merge-identity-pdf<\/loc>/)

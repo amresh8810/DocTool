@@ -23,6 +23,22 @@ export function getIndexableRoutes() {
     .map((entry) => entry.path)
 }
 
+export function getIndexableSitemapEntries() {
+  const routes = loadSeoRoutes()
+  return Object.values(routes)
+    .filter(
+      (entry) =>
+        !String(entry.robots || '').toLowerCase().includes('noindex') &&
+        entry.canonicalPath === entry.path,
+    )
+    .map((entry) => ({
+      path: entry.path,
+      pageName: entry.pageName,
+      title: entry.title,
+      previewImage: entry.previewImage || null,
+    }))
+}
+
 export function normalizeRoutePath(pathname) {
   const clean = String(pathname || '/').split('?')[0].split('#')[0] || '/'
   return clean.length > 1 ? clean.replace(/\/+$/, '') : '/'
@@ -133,7 +149,32 @@ export function buildRouteJsonLd(seo) {
     )
   }
 
+  const previewImg = seo.previewImage
+  const primaryImageId = `${canonicalUrl}#primaryimage`
+  if (previewImg) {
+    const previewUrl = `${SITE_ORIGIN}${previewImg.src}`
+    graphNodes.push({
+      '@type': 'ImageObject',
+      '@id': primaryImageId,
+      url: previewUrl,
+      contentUrl: previewUrl,
+      width: previewImg.width,
+      height: previewImg.height,
+      caption: previewImg.caption,
+      representativeOfPage: true,
+    })
+  }
+
   if (seo.schemaType === 'SoftwareApplication') {
+    graphNodes.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: seo.title,
+      description: seo.description,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      ...(previewImg ? { primaryImageOfPage: { '@id': primaryImageId } } : {}),
+    })
     graphNodes.push({
       '@type': 'SoftwareApplication',
       name: `${seo.pageName} — ${SITE_NAME}`,
@@ -149,6 +190,12 @@ export function buildRouteJsonLd(seo) {
         priceCurrency: 'USD',
       },
       publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      ...(previewImg
+        ? {
+            image: { '@id': primaryImageId },
+            screenshot: { '@id': primaryImageId },
+          }
+        : {}),
     })
   } else {
     graphNodes.push({
@@ -157,6 +204,7 @@ export function buildRouteJsonLd(seo) {
       url: pageUrl,
       description: seo.description,
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      ...(previewImg ? { primaryImageOfPage: { '@id': primaryImageId } } : {}),
     })
   }
 
@@ -269,10 +317,15 @@ function buildNoscriptMarkup(seo) {
         }</section>`
       : ''
 
+    const previewFigureHtml = seo.previewImage
+      ? `<figure><img src="${escapeHtml(seo.previewImage.src)}" alt="${escapeHtml(seo.previewImage.alt)}" width="${seo.previewImage.width}" height="${seo.previewImage.height}" /><figcaption>${escapeHtml(seo.previewImage.caption)}</figcaption></figure>`
+      : ''
+
     guideHtml = `
       <section>
         <h2>${escapeHtml(seo.guide.introHeading)}</h2>
         <p>${escapeHtml(seo.guide.introBody)}</p>
+        ${previewFigureHtml}
       </section>
       <section>
         <h2>${escapeHtml(seo.guide.howToHeading)}</h2>
@@ -367,7 +420,12 @@ export function injectRouteSeoIntoHtml(baseHtml, rawPathname) {
   const safeTitle = escapeHtml(seo.title)
   const safeDesc = escapeHtml(seo.description)
   const safeRobots = escapeHtml(seo.robots || 'index, follow')
-  const safePageAlt = escapeHtml(`${seo.pageName} — SimplPDF`)
+  const previewImg = seo.previewImage
+  const ogImageUrl = previewImg ? `${SITE_ORIGIN}${previewImg.src}` : DEFAULT_OG_IMAGE
+  const ogImageType = previewImg ? 'image/webp' : 'image/png'
+  const ogImageWidth = previewImg ? String(previewImg.width) : '1200'
+  const ogImageHeight = previewImg ? String(previewImg.height) : '630'
+  const safePageAlt = escapeHtml(previewImg ? previewImg.alt : `${seo.pageName} — SimplPDF`)
   const jsonLd = buildRouteJsonLd(seo)
 
   let html = baseHtml
@@ -405,7 +463,22 @@ export function injectRouteSeoIntoHtml(baseHtml, rawPathname) {
   html = replaceTag(
     html,
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:image" content="${escapeHtml(DEFAULT_OG_IMAGE)}" />`,
+    `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
+  )
+  html = replaceTag(
+    html,
+    /<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:type" content="${ogImageType}" />`,
+  )
+  html = replaceTag(
+    html,
+    /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:width" content="${ogImageWidth}" />`,
+  )
+  html = replaceTag(
+    html,
+    /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image:height" content="${ogImageHeight}" />`,
   )
   html = replaceTag(
     html,
@@ -425,7 +498,7 @@ export function injectRouteSeoIntoHtml(baseHtml, rawPathname) {
   html = replaceTag(
     html,
     /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:image" content="${escapeHtml(DEFAULT_OG_IMAGE)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />`,
   )
   html = replaceTag(
     html,

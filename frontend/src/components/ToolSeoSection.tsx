@@ -39,6 +39,23 @@ export function ToolSeoSection({ route }: ToolSeoSectionProps) {
           <p>{guide.introBody}</p>
         </div>
 
+        {seo.previewImage && (
+          <figure className="tool-seo-preview">
+            <img
+              src={seo.previewImage.src}
+              alt={seo.previewImage.alt}
+              width={seo.previewImage.width}
+              height={seo.previewImage.height}
+              loading="lazy"
+              decoding="async"
+              className="tool-seo-preview-img"
+            />
+            <figcaption className="tool-seo-preview-caption">
+              {seo.previewImage.caption}
+            </figcaption>
+          </figure>
+        )}
+
         <div className="tool-seo-columns">
           <div className="tool-seo-panel">
             <h2>{guide.howToHeading}</h2>

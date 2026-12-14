@@ -10,7 +10,7 @@ import { Document, Packer, Paragraph, TextRun, PageBreak, AlignmentType } from '
 import ExcelJS from 'exceljs'
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { registerExtraPdfRoutes } from './pdfToolsExtra.ts'
-import { getIndexableRoutes, injectRouteSeoIntoHtml } from './shared/seoHtml.mjs'
+import { getIndexableSitemapEntries, injectRouteSeoIntoHtml } from './shared/seoHtml.mjs'
 import {
   SECURITY_CONFIG,
   UploadFilterError,
@@ -1175,12 +1175,27 @@ async function createApp() {
   const sendSitemapXml = (req: Request, res: Response) => {
     const baseUrl = escapeXml(sanitizeSitemapBaseUrl(req))
 
-    const routes = getIndexableRoutes()
+    const entries = getIndexableSitemapEntries()
 
-    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
-    for (const route of routes) {
-      const normalizedLoc = route === '/' ? `${baseUrl}/` : `${baseUrl}${route}`
-      xml += `  <url>\n    <loc>${normalizedLoc}</loc>\n  </url>\n`
+    let xml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
+      `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
+    for (const entry of entries) {
+      const normalizedLoc = entry.path === '/' ? `${baseUrl}/` : `${baseUrl}${entry.path}`
+      xml += `  <url>\n    <loc>${normalizedLoc}</loc>\n`
+      if (entry.previewImage) {
+        const imageLoc = `${baseUrl}${escapeXml(entry.previewImage.src)}`
+        const imageCaption = escapeXml(entry.previewImage.caption)
+        const imageTitle = escapeXml(`${entry.pageName} — SimplPDF`)
+        xml +=
+          `    <image:image>\n` +
+          `      <image:loc>${imageLoc}</image:loc>\n` +
+          `      <image:caption>${imageCaption}</image:caption>\n` +
+          `      <image:title>${imageTitle}</image:title>\n` +
+          `    </image:image>\n`
+      }
+      xml += `  </url>\n`
     }
     xml += `</urlset>`
 
