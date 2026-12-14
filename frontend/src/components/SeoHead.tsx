@@ -136,20 +136,7 @@ export function RouteSeoSync() {
       })
     }
 
-    if (seo.guide?.faqs && seo.guide.faqs.length > 0) {
-      graphNodes.push({
-        '@type': 'FAQPage',
-        mainEntity: seo.guide.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      })
-    }
-
+    const faqs = seo.guide?.faqs || seo.faqs || []
     const scriptId = 'simplpdf-dynamic-ld'
     let ldScript = document.getElementById(scriptId) as HTMLScriptElement | null
     if (!ldScript) {
@@ -158,10 +145,85 @@ export function RouteSeoSync() {
       ldScript.type = 'application/ld+json'
       document.head.appendChild(ldScript)
     }
-    ldScript.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': graphNodes,
-    })
+
+    if (seo.path === '/') {
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: `${SITE_NAME} — Free Online PDF & PDF to PPT Tools`,
+        url: `${SITE_ORIGIN}/`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'All',
+        description: seo.description,
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${SITE_ORIGIN}/#organization`,
+          name: SITE_NAME,
+          url: `${SITE_ORIGIN}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: SITE_LOGO_URL,
+            width: 512,
+            height: 512,
+          },
+        },
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': `${SITE_ORIGIN}/#website`,
+          url: `${SITE_ORIGIN}/`,
+          name: SITE_NAME,
+        },
+      })
+    } else {
+      if (faqs.length > 0) {
+        graphNodes.push({
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        })
+      }
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': graphNodes,
+      })
+    }
+
+    const faqScriptId = 'simplpdf-faq-ld'
+    let faqScript = document.getElementById(faqScriptId) as HTMLScriptElement | null
+    if (seo.path === '/' && faqs.length > 0) {
+      if (!faqScript) {
+        faqScript = document.createElement('script')
+        faqScript.id = faqScriptId
+        faqScript.type = 'application/ld+json'
+        document.head.appendChild(faqScript)
+      }
+      faqScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      })
+    } else if (faqScript) {
+      faqScript.remove()
+    }
   }, [location.pathname])
 
   return null

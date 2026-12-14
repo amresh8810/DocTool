@@ -75,7 +75,16 @@ function HomePage() {
 
         <section className="hero-section">
           <h1>{t.home.heroTitle}</h1>
-          <p>{t.home.heroSubtitle}</p>
+          <p>
+            {t.home.heroSubtitle.startsWith('Convert PDF to PPT') ? (
+              <>
+                Convert <strong>PDF to PPT</strong>
+                {t.home.heroSubtitle.slice('Convert PDF to PPT'.length)}
+              </>
+            ) : (
+              t.home.heroSubtitle
+            )}
+          </p>
         </section>
 
         <section className="category-filters" aria-label="Tool categories">
@@ -164,8 +173,9 @@ function HomePage() {
               <Link to="/merge" className="seo-inline-link">merge PDF online</Link> before a presentation,{' '}
               <Link to="/compress" className="seo-inline-link">compress PDF online</Link> to meet email attachment
               limits, <Link to="/split" className="seo-inline-link">split PDF online</Link> to extract specific pages,
-              or use our versatile <Link to="/to-word" className="seo-inline-link">PDF converter</Link> to transform
-              documents into Word, <Link to="/to-excel" className="seo-inline-link">Excel</Link>, or{' '}
+              or use our <Link to="/to-ppt" className="seo-inline-link"><strong>PDF to PPT</strong></Link> converter
+              alongside <Link to="/to-word" className="seo-inline-link">Word</Link>,{' '}
+              <Link to="/to-excel" className="seo-inline-link">Excel</Link>, or{' '}
               <Link to="/to-jpg" className="seo-inline-link">JPG images</Link>, SimplPDF delivers fast results right in
               your browser.
             </p>
@@ -192,7 +202,8 @@ function HomePage() {
               <div className="seo-highlight-card">
                 <h3>Convert, Edit &amp; Secure</h3>
                 <p>
-                  Convert with <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
+                  Convert <Link to="/to-ppt" className="seo-inline-link">PDF to PPT</Link>,{' '}
+                  <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
                   <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>,{' '}
                   <Link to="/resize-photo-signature" className="seo-inline-link">resize photo &amp; signature</Link>,{' '}
                   <Link to="/merge-identity-pdf" className="seo-inline-link">merge identity PDFs</Link>,{' '}
@@ -258,6 +269,13 @@ function HomePage() {
                 <p>
                   Yes. Core tools including merge, split, compress, rotate, watermark, sign, protect, and format
                   conversions are free with no registration required.
+                </p>
+              </div>
+              <div className="seo-faq-item">
+                <h3>Can I convert PDF to PPT slides online without losing layout?</h3>
+                <p>
+                  Yes. Our free <strong>PDF to PPT</strong> converter transforms PDF pages into editable PowerPoint
+                  (.pptx) presentations right in your browser with no watermarks.
                 </p>
               </div>
             </div>

@@ -36,7 +36,7 @@ function SimplPDFBrandMark({ small = false }: { small?: boolean }) {
   return (
     <span className={`device-brand-mark ${small ? 'small' : ''}`}>
       <img
-        src="/simplpdf-brand-logo.png"
+        src="/simplpdf-brand-logo.webp"
         alt="SimplPDF"
         width={small ? 72 : 90}
         height={small ? 16 : 20}

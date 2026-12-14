@@ -130,9 +130,9 @@ export const EN_BUNDLE: TranslationBundle = {
     signInWithEmailOrGoogle: 'Sign in with Email or Google',
   },
   home: {
-    heroTitle: 'Free Online PDF Tools to Merge, Split & Compress PDFs',
+    heroTitle: 'Free Online PDF Tools – PDF to PPT, Merge & Compress',
     heroSubtitle:
-      'Essential PDF tools directly in your browser. Free and easy to use with no software installation—merge, split, compress, convert, rotate, unlock, and watermark PDFs in seconds.',
+      'Convert PDF to PPT and manage documents directly in your browser. Free and easy to use with no software installation—merge, split, compress, rotate, unlock, and watermark PDFs in seconds.',
     categories: {
       all: 'All',
       workflows: 'Workflows',
@@ -163,7 +163,7 @@ export const EN_BUNDLE: TranslationBundle = {
     },
     'to-ppt': {
       name: 'PDF to PowerPoint',
-      desc: 'Turn your PDF files into easy to edit PPT and PPTX slideshows.',
+      desc: 'Convert PDF to PPT slides (.pptx) in seconds for editing in PowerPoint.',
     },
     'to-excel': {
       name: 'PDF to Excel',
@@ -249,7 +249,7 @@ export const EN_BUNDLE: TranslationBundle = {
   footer: {
     trustHeading: 'Built for fast, private PDF document workflows',
     trustSubheading:
-      'SimplPDF is a fast web application for merging, splitting, compressing, and converting PDFs cleanly while processing files ephemerally with zero permanent storage.',
+      'SimplPDF is a fast web application for merging, splitting, compressing, and converting PDF to PPT, Word, or Excel cleanly while processing files ephemerally with zero permanent storage.',
     product: 'PRODUCT',
     resources: 'RESOURCES',
     solutions: 'SOLUTIONS',
@@ -303,7 +303,7 @@ export const EN_BUNDLE: TranslationBundle = {
   workYourWay: {
     heading: 'Work your way',
     desktopTitle: 'Fast Browser & Edge Processing',
-    desktopDesc: 'Merge, split, resize, and convert files directly in your browser without desktop installers.',
+    desktopDesc: 'Merge, split, resize, and convert PDF to PPT directly in your browser without desktop installers.',
     mobileTitle: 'On-the-go with Mobile',
     mobileDesc: 'Open PDF tools in Chrome or Safari on your phone and keep working on your documents anywhere.',
     businessTitle: 'Automate with Workflows',

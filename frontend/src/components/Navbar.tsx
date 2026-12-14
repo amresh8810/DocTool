@@ -341,7 +341,7 @@ export function Navbar({ onNotify }: NavbarProps) {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <img
-              src="/simplpdf-brand-logo.png"
+              src="/simplpdf-brand-logo.webp"
               alt="SimplPDF"
               className="navbar-brand-logo"
               width={160}

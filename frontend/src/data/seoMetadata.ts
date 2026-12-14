@@ -52,6 +52,7 @@ export interface RouteSeoConfig {
   heroDescription?: string
   schemaType: 'WebSite' | 'SoftwareApplication' | 'WebPage'
   applicationSubCategory?: string
+  faqs?: SeoFaqItem[]
   guide?: ToolGuideContent
 }
 

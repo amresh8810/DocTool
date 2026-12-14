@@ -69,7 +69,7 @@ export const TOOLS: PdfTool[] = [
     id: 'to-ppt',
     name: 'PDF to PowerPoint',
     category: 'convert',
-    description: 'Turn your PDF files into easy to edit PPT and PPTX slideshows.',
+    description: 'Convert PDF to PPT slides (.pptx) in seconds for editing in PowerPoint.',
     status: 'available',
     route: '/to-ppt',
     icon: 'pdf-to-ppt',

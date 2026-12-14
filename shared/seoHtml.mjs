@@ -89,6 +89,50 @@ export function buildRouteJsonLd(seo) {
     })
   }
 
+  const faqs = seo.guide?.faqs || seo.faqs || []
+
+  if (seo.path === '/') {
+    return escapeJsonScript(
+      JSON.stringify(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: `${SITE_NAME} — Free Online PDF & PDF to PPT Tools`,
+          url: `${SITE_ORIGIN}/`,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'All',
+          description: seo.description,
+          isAccessibleForFree: true,
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          publisher: {
+            '@type': 'Organization',
+            '@id': `${SITE_ORIGIN}/#organization`,
+            name: SITE_NAME,
+            url: `${SITE_ORIGIN}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: SITE_LOGO_URL,
+              width: 512,
+              height: 512,
+            },
+          },
+          isPartOf: {
+            '@type': 'WebSite',
+            '@id': `${SITE_ORIGIN}/#website`,
+            url: `${SITE_ORIGIN}/`,
+            name: SITE_NAME,
+          },
+        },
+        null,
+        2,
+      ),
+    )
+  }
+
   if (seo.schemaType === 'SoftwareApplication') {
     graphNodes.push({
       '@type': 'SoftwareApplication',
@@ -96,22 +140,6 @@ export function buildRouteJsonLd(seo) {
       url: canonicalUrl,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: seo.applicationSubCategory || 'PDF Utility',
-      operatingSystem: 'All',
-      description: seo.description,
-      isAccessibleForFree: true,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
-    })
-  } else if (seo.path === '/') {
-    graphNodes.push({
-      '@type': 'WebApplication',
-      name: SITE_NAME,
-      url: `${SITE_ORIGIN}/`,
-      applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'All',
       description: seo.description,
       isAccessibleForFree: true,
@@ -132,10 +160,10 @@ export function buildRouteJsonLd(seo) {
     })
   }
 
-  if (seo.guide?.faqs && seo.guide.faqs.length > 0) {
+  if (faqs.length > 0) {
     graphNodes.push({
       '@type': 'FAQPage',
-      mainEntity: seo.guide.faqs.map((faq) => ({
+      mainEntity: faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
         acceptedAnswer: {
@@ -151,6 +179,29 @@ export function buildRouteJsonLd(seo) {
       {
         '@context': 'https://schema.org',
         '@graph': graphNodes,
+      },
+      null,
+      2,
+    ),
+  )
+}
+
+export function buildHomeFaqJsonLd(seo) {
+  const faqs = seo.faqs || []
+  if (seo.path !== '/' || faqs.length === 0) return null
+  return escapeJsonScript(
+    JSON.stringify(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
       null,
       2,
@@ -243,33 +294,63 @@ function buildNoscriptMarkup(seo) {
       </section>`
   } else {
     const coreTools = [
-      ['/merge', 'Merge PDF Online'],
-      ['/split', 'Split PDF Online'],
-      ['/compress', 'Compress PDF Online'],
-      ['/compress-pdf-to-100kb', 'Compress PDF to 100 KB'],
-      ['/compress-pdf-to-200kb', 'Compress PDF to 200 KB'],
-      ['/compress-pdf-to-500kb', 'Compress PDF to 500 KB'],
-      ['/resize-photo-signature', 'Resize Photo & Signature'],
-      ['/merge-identity-pdf', 'Merge Identity Documents into One PDF'],
-      ['/to-word', 'PDF to Word Converter'],
-      ['/to-excel', 'PDF to Excel Converter'],
-      ['/jpg-to-pdf', 'JPG to PDF Converter'],
-      ['/to-jpg', 'PDF to JPG Converter'],
-      ['/edit', 'Edit PDF Online'],
-      ['/sign', 'Sign PDF Online'],
-      ['/protect', 'Protect PDF'],
-      ['/unlock', 'Unlock PDF'],
+      ['/merge', 'Merge PDF Online — Combine multiple PDF files into one tidy document.'],
+      ['/split', 'Split PDF Online — Separate pages or extract custom ranges in seconds.'],
+      ['/compress', 'Compress PDF Online — Reduce file size while preserving clear text.'],
+      ['/compress-pdf-to-100kb', 'Compress PDF to 100 KB — Meet strict 100 KB portal limits.'],
+      ['/compress-pdf-to-200kb', 'Compress PDF to 200 KB — Shrink scans and resumes under 200 KB.'],
+      ['/compress-pdf-to-500kb', 'Compress PDF to 500 KB — Optimize multi-page reports under 500 KB.'],
+      ['/resize-photo-signature', 'Resize Photo & Signature — Exact pixel and KB upload dimensions.'],
+      ['/merge-identity-pdf', 'Merge Identity PDF — Front and back ID scans on one A4 page.'],
+      ['/to-word', 'PDF to Word Converter — Turn PDFs into editable DOCX documents.'],
+      ['/to-ppt', 'PDF to PowerPoint (PDF to PPT) — Convert PDF to PPT slides (.pptx) for PowerPoint.'],
+      ['/to-excel', 'PDF to Excel Converter — Extract structured tables into XLSX spreadsheets.'],
+      ['/jpg-to-pdf', 'JPG to PDF Converter — Combine images into a clean PDF document.'],
+      ['/to-jpg', 'PDF to JPG Converter — Export PDF pages as high-resolution JPG images.'],
+      ['/edit', 'Edit PDF Online — Add text stamps, headers, and automatic page numbers.'],
+      ['/sign', 'Sign PDF Online — Draw or type electronic signatures onto your PDF.'],
+      ['/protect', 'Protect PDF — Encrypt PDF documents with password security.'],
+      ['/unlock', 'Unlock PDF — Remove password protection using your credentials.'],
     ]
+    const homeFaqsHtml = (seo.faqs || [])
+      .map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`)
+      .join('')
+
     guideHtml = `
       <section>
-        <h2>Explore Online PDF &amp; Document Tools</h2>
-        <ul>${coreTools.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
-      </section>`
+        <h2>Explore Online PDF &amp; PDF to PPT Tools</h2>
+        <ul>${coreTools.map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join('')}</ul>
+      </section>
+      <section>
+        <h2>Work Your Way Across Desktop, Mobile &amp; Workflows</h2>
+        <div>
+          <img src="/images/pdf-to-ppt-converter.webp" alt="Convert PDF to PPT slides online with SimplPDF desktop web tools" width="720" height="400" />
+          <p>Merge, split, resize, and convert <strong>PDF to PPT</strong> directly in your browser without desktop installers.</p>
+        </div>
+        <div>
+          <img src="/images/simplpdf-mobile-pdf-tools.webp" alt="SimplPDF mobile PDF to PPT and document editor on smartphone" width="720" height="400" />
+          <p>Open PDF tools in Chrome or Safari on your phone and convert PDF to PPT or edit documents anywhere.</p>
+        </div>
+        <div>
+          <img src="/images/simplpdf-workflows-automation.webp" alt="Automated PDF workflows including merge, compress, and PDF to PPT" width="720" height="400" />
+          <p>Automate repeated merge, split, compress, and <strong>PDF to PPT</strong> export pipelines for fast team turnaround.</p>
+        </div>
+      </section>
+      ${
+        homeFaqsHtml
+          ? `<section><h2>Frequently Asked Questions</h2>${homeFaqsHtml}</section>`
+          : ''
+      }`
   }
+
+  const subtitleHtml =
+    seo.path === '/'
+      ? escapeHtml(subtitle).replace('PDF to PPT', '<strong>PDF to PPT</strong>')
+      : escapeHtml(subtitle)
 
   return `<noscript><div style="max-width:960px;margin:24px auto;padding:0 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#111827"><header><nav aria-label="Main navigation">${navLinks
     .map(([href, label]) => `<a href="${href}" style="margin-right:12px">${label}</a>`)
-    .join('')}</nav></header><main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(subtitle)}</p>${guideHtml}</main><footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb"><a href="/about" style="margin-right:12px">About</a><a href="/privacy" style="margin-right:12px">Privacy Policy</a><a href="/terms" style="margin-right:12px">Terms of Service</a><a href="/contact">Contact</a></footer></div></noscript>`
+    .join('')}</nav></header><main><h1>${escapeHtml(heading)}</h1><p>${subtitleHtml}</p>${guideHtml}</main><footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb"><p>SimplPDF processes documents ephemerally for merging, splitting, compressing, and converting PDF to PPT, Word, or Excel with zero permanent storage.</p><a href="/about" style="margin-right:12px">About</a><a href="/privacy" style="margin-right:12px">Privacy Policy</a><a href="/terms" style="margin-right:12px">Terms of Service</a><a href="/contact">Contact</a></footer></div></noscript>`
 }
 
 function replaceTag(html, pattern, replacement) {
@@ -351,6 +432,17 @@ export function injectRouteSeoIntoHtml(baseHtml, rawPathname) {
     /<script\s+id="simplpdf-dynamic-ld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script id="simplpdf-dynamic-ld" type="application/ld+json">\n${jsonLd}\n    </script>`,
   )
+
+  const homeFaqLd = buildHomeFaqJsonLd(seo)
+  if (homeFaqLd) {
+    html = replaceTag(
+      html,
+      /<script\s+id="simplpdf-faq-ld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+      `<script id="simplpdf-faq-ld" type="application/ld+json">\n${homeFaqLd}\n    </script>`,
+    )
+  } else {
+    html = html.replace(/\s*<script\s+id="simplpdf-faq-ld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, '')
+  }
 
   const noscriptBlock = buildNoscriptMarkup(seo)
   html = html.replace(/<!--\s*simplpdf-seo-fallback:start\s*-->[\s\S]*?<!--\s*simplpdf-seo-fallback:end\s*-->/i, '')
