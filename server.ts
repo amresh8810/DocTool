@@ -1215,6 +1215,10 @@ async function createApp() {
     res.sendFile(path.resolve('frontend/public/robots.txt'))
   })
 
+  app.get('/.well-known/security.txt', (_req: Request, res: Response) => {
+    res.type('text/plain; charset=utf-8').sendFile(path.resolve('frontend/public/.well-known/security.txt'))
+  })
+
   app.get('/BingSiteAuth.xml', (_req: Request, res: Response) => {
     res.sendFile(path.resolve('frontend/public/BingSiteAuth.xml'))
   })

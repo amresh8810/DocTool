@@ -59,6 +59,9 @@ export function PrivacyPolicyPage() {
               <a href="#data-deletion" className="btn btn-secondary" style={{ fontSize: 13, padding: '6px 12px', textDecoration: 'none' }}>
                 Data Deletion Policy
               </a>
+              <a href="#cookies" className="btn btn-secondary" style={{ fontSize: 13, padding: '6px 12px', textDecoration: 'none' }}>
+                Cookies &amp; Storage
+              </a>
               <a href="#terms-of-service" className="btn btn-secondary" style={{ fontSize: 13, padding: '6px 12px', textDecoration: 'none' }}>
                 Terms of Service
               </a>
@@ -160,9 +163,36 @@ export function PrivacyPolicyPage() {
               </ul>
             </section>
 
+            <section id="cookies" style={{ marginBottom: 26 }}>
+              <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 10, color: 'var(--heading)' }}>
+                4. Cookies &amp; Browser Storage
+              </h2>
+              <p style={{ color: 'var(--fg)', fontSize: 14.5, marginBottom: 10 }}>
+                SimplPDF does <strong>not</strong> use advertising cookies, cross-site tracking pixels, or third-party
+                behavioral analytics. Only minimal, functional browser storage is used:
+              </p>
+              <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
+                <li>
+                  <strong>UI Preferences (<code>localStorage</code>):</strong> Keys such as <code>docutools_lang</code>{' '}
+                  and <code>docutools_user_prefs</code> remember your selected interface language and local preferences
+                  solely on your device.
+                </li>
+                <li>
+                  <strong>Guest Workflow Presets (<code>localStorage</code>):</strong> When you are signed out, any
+                  custom PDF workflow presets you save are stored locally in your browser until you delete them or sign
+                  in to sync them to your account.
+                </li>
+                <li>
+                  <strong>Optional Sign-In Session Storage:</strong> If you choose to sign in via Google or
+                  Email/Password, Firebase Authentication uses browser storage to keep your session active and secure
+                  across refreshes. Signing out clears the active session token.
+                </li>
+              </ul>
+            </section>
+
             <section id="terms-of-service" style={{ marginBottom: 24 }}>
               <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 10, color: 'var(--heading)' }}>
-                4. Terms of Service
+                5. Terms of Service
               </h2>
               <ul style={{ paddingLeft: 20, margin: 0, color: 'var(--fg)', fontSize: 14.5, display: 'grid', gap: 6 }}>
                 <li>
