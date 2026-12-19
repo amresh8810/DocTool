@@ -267,13 +267,15 @@ function buildNoscriptMarkup(seo) {
     ['/compress', 'Compress PDF'],
     ['/compress-pdf-to-100kb', 'Compress to 100 KB'],
     ['/compress-pdf-to-200kb', 'Compress to 200 KB'],
+    ['/compress-pdf-to-500kb', 'Compress to 500 KB'],
     ['/to-word', 'PDF to Word'],
+    ['/to-ppt', 'PDF to PPT'],
+    ['/to-excel', 'PDF to Excel'],
+    ['/ppt-to-pdf', 'PowerPoint to PDF'],
+    ['/jpg-to-pdf', 'JPG to PDF'],
     ['/resize-photo-signature', 'Resize Photo & Signature'],
     ['/merge-identity-pdf', 'Merge Identity PDF'],
-    ['/about', 'About'],
-    ['/privacy', 'Privacy'],
-    ['/terms', 'Terms'],
-    ['/contact', 'Contact'],
+    ['/workflows', 'PDF Workflows'],
   ]
 
   let guideHtml = ''

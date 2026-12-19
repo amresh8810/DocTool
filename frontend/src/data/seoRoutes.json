@@ -316,6 +316,11 @@
           "label": "Edit PDF",
           "route": "/edit",
           "summary": "Add text stamps and page numbers directly without converting."
+        },
+        {
+          "label": "Summarize PDF",
+          "route": "/summarize",
+          "summary": "Extract key highlights and concise takeaways from long PDF documents."
         }
       ]
     },
@@ -391,6 +396,11 @@
           "label": "PDF Workflows",
           "route": "/workflows",
           "summary": "Chain Split PDF and PDF to Excel into one automated run."
+        },
+        {
+          "label": "PDF to PowerPoint",
+          "route": "/to-ppt",
+          "summary": "Convert PDF reports into editable PowerPoint (.pptx) presentation slides."
         }
       ]
     },
@@ -539,6 +549,11 @@
           "label": "Merge PDF",
           "route": "/merge",
           "summary": "Combine your converted PDF with appendices or cover sheets."
+        },
+        {
+          "label": "PowerPoint to PDF",
+          "route": "/ppt-to-pdf",
+          "summary": "Convert PPT and PPTX slide decks into shareable PDF documents."
         }
       ]
     },
@@ -613,6 +628,11 @@
           "label": "Protect PDF",
           "route": "/protect",
           "summary": "Password-protect sensitive spreadsheet reports."
+        },
+        {
+          "label": "PowerPoint to PDF",
+          "route": "/ppt-to-pdf",
+          "summary": "Turn PowerPoint presentations into print-ready PDF files."
         }
       ]
     },
@@ -761,6 +781,11 @@
           "label": "Merge PDF",
           "route": "/merge",
           "summary": "Merge PDFs first, then add continuous page numbers with Edit PDF."
+        },
+        {
+          "label": "Summarize PDF",
+          "route": "/summarize",
+          "summary": "Review key points and generate a quick summary before finalizing your PDF."
         }
       ]
     },
@@ -835,6 +860,11 @@
           "label": "Rotate PDF",
           "route": "/rotate",
           "summary": "Straighten tilted PDF pages before rendering JPGs."
+        },
+        {
+          "label": "PDF to PowerPoint",
+          "route": "/to-ppt",
+          "summary": "Turn PDF decks into editable PPTX slides instead of flat images."
         }
       ]
     },
@@ -909,6 +939,11 @@
           "label": "Rotate PDF",
           "route": "/rotate",
           "summary": "Rotate sideways scanned pages quickly."
+        },
+        {
+          "label": "Compress PDF to 200 KB",
+          "route": "/compress-pdf-to-200kb",
+          "summary": "Reduce newly created image PDFs under 200 KB for form and KYC submissions."
         }
       ]
     },
@@ -1279,6 +1314,11 @@
           "label": "Merge PDF",
           "route": "/merge",
           "summary": "Combine unlocked statements into one annual archive."
+        },
+        {
+          "label": "Compress PDF to 200 KB",
+          "route": "/compress-pdf-to-200kb",
+          "summary": "After unlocking a PDF, shrink it under 200 KB for email or portal uploads."
         }
       ]
     },
@@ -1427,6 +1467,11 @@
           "label": "PDF to Word",
           "route": "/to-word",
           "summary": "Convert standalone PDFs into Word documents."
+        },
+        {
+          "label": "PDF to PowerPoint",
+          "route": "/to-ppt",
+          "summary": "Export presentation-ready PPTX slides directly from your PDF files."
         }
       ]
     },
@@ -1501,6 +1546,11 @@
           "label": "Edit PDF",
           "route": "/edit",
           "summary": "Add notes, stamps, and page numbers directly on PDFs."
+        },
+        {
+          "label": "PDF to PowerPoint",
+          "route": "/to-ppt",
+          "summary": "Convert long PDF reports into editable presentation slides (.pptx)."
         }
       ]
     },
@@ -2168,6 +2218,11 @@
           "label": "Sign PDF",
           "route": "/sign",
           "summary": "Draw or apply your signature directly onto PDF forms."
+        },
+        {
+          "label": "Compress PDF to 200 KB",
+          "route": "/compress-pdf-to-200kb",
+          "summary": "Shrink scanned certificates and PDFs under 200 KB for portal uploads."
         }
       ]
     },

@@ -96,7 +96,7 @@ export function Footer({ showTrustSection = true }: FooterProps) {
                 <li><Link to="/split">{t.tools.split.name}</Link></li>
                 <li><Link to="/compress">{t.tools.compress.name}</Link></li>
                 <li><Link to="/to-word">{t.tools['to-word'].name}</Link></li>
-                <li><Link to="/workflows">{t.dashboard.workflows}</Link></li>
+                <li><Link to="/to-ppt">{t.tools['to-ppt'].name}</Link></li>
               </ul>
             </div>
 
@@ -118,6 +118,8 @@ export function Footer({ showTrustSection = true }: FooterProps) {
                 <li><Link to="/workflows">PDF Workflows</Link></li>
                 <li><Link to="/compress-pdf-to-500kb">Compress to 500 KB</Link></li>
                 <li><Link to="/to-excel">{t.tools['to-excel'].name}</Link></li>
+                <li><Link to="/ppt-to-pdf">{t.tools['ppt-to-pdf'].name}</Link></li>
+                <li><Link to="/jpg-to-pdf">{t.tools['jpg-to-pdf'].name}</Link></li>
                 <li><Link to="/mobile">Mobile Web Access</Link></li>
               </ul>
             </div>
