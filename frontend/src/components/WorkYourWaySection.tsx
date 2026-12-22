@@ -34,7 +34,7 @@ export function WorkYourWaySection({ onNotify: _onNotify }: WorkYourWaySectionPr
             <div className="work-img-card-media">
               <img
                 src="/images/pdf-to-ppt-converter.webp"
-                alt="Convert PDF to PPT slides online with SimplPDF desktop web tools"
+                alt="Laptop displaying a PDF to slides conversion interface with a PDF icon pointing to red, blue, and green presentation slide cards"
                 className="work-card-svg"
                 width={720}
                 height={400}
@@ -55,7 +55,7 @@ export function WorkYourWaySection({ onNotify: _onNotify }: WorkYourWaySectionPr
             <div className="work-img-card-media">
               <img
                 src="/images/simplpdf-mobile-pdf-tools.webp"
-                alt="SimplPDF mobile PDF to PPT and document editor on smartphone"
+                alt="Smartphone screen showing a PDF source file above options to convert to PPT, edit PDF content, and organize pages"
                 className="work-card-svg"
                 width={720}
                 height={400}
@@ -76,7 +76,7 @@ export function WorkYourWaySection({ onNotify: _onNotify }: WorkYourWaySectionPr
             <div className="work-img-card-media">
               <img
                 src="/images/simplpdf-workflows-automation.webp"
-                alt="Automated PDF workflows including merge, compress, and PDF to PPT"
+                alt="Diagram of a document optimization workflow connecting PDF input, processing, and output icons above a summary bar"
                 className="work-card-svg"
                 width={720}
                 height={400}

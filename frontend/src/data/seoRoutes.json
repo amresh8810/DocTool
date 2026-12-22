@@ -1,31 +1,31 @@
 {
   "/": {
     "path": "/",
-    "title": "Free Online PDF Tools – PDF to PPT, Merge & Split | SimplPDF",
-    "description": "Convert PDF to PPT, Word, or Excel, and merge, split, or compress PDF files online with SimplPDF—fast, free, and private in your browser.",
+    "title": "Free PDF Tools Online – Merge, Compress & Convert | SimplPDF",
+    "description": "Merge, split, compress and convert PDFs free. Compress to 100 KB, resize photo and signature for forms. No sign-up needed.",
     "canonicalPath": "/",
     "robots": "index, follow",
     "pageName": "SimplPDF — Free Online PDF Tools",
     "breadcrumbLabel": "Home",
     "schemaType": "WebSite",
-    "h1": "Free Online PDF Tools – PDF to PPT, Merge & Compress",
-    "heroDescription": "Convert PDF to PPT and handle essential PDF tasks directly in your browser—merge, split, compress, rotate, unlock, and watermark PDFs free.",
+    "h1": "Free Online PDF Tools",
+    "heroDescription": "Merge, split, compress, convert, rotate, watermark, and protect PDFs online. Free to use with no software installation or sign-up required.",
     "faqs": [
       {
-        "question": "Are my uploaded files safe and private?",
-        "answer": "Yes. SimplPDF processes files in temporary isolated memory with immediate cleanup after download, and never stores or shares document contents."
+        "question": "Are files processed in my browser or uploaded to a server?",
+        "answer": "Resize Photo & Signature and Sitemap Generator always run entirely in your browser. All other PDF and Office tools run in your browser on the standalone edge deployment (no server upload); when a Node.js backend server is connected, files are uploaded over HTTPS and processed in memory or in temporary 0700 directories removed in a cleanup handler when the request finishes."
       },
       {
         "question": "Do I need to install any software or plugins?",
-        "answer": "No installation is required. SimplPDF runs directly in all modern web browsers across desktop and mobile devices."
+        "answer": "No installation is required. SimplPDF runs in modern web browsers across desktop and mobile devices."
       },
       {
-        "question": "Is SimplPDF completely free to use?",
-        "answer": "Yes. Core tools including merge, split, compress, rotate, watermark, sign, protect, and format conversions are free with no registration required."
+        "question": "Is SimplPDF free and do I need to sign up?",
+        "answer": "Yes. All PDF tools—including merge, split, compress, rotate, watermark, sign, protect, and format conversions—are free with no sign-up required. Signing in is optional and only used to sync saved workflow presets across devices."
       },
       {
-        "question": "Can I convert PDF to PPT slides online without losing layout?",
-        "answer": "Yes. Our free PDF to PPT converter transforms PDF pages into editable PowerPoint (.pptx) presentations right in your browser with no watermarks."
+        "question": "Which tools work best for exam and government form uploads?",
+        "answer": "Use Compress to 100 KB, 200 KB, or 500 KB to meet PDF size limits, Resize Photo & Signature to match exact pixel and KB requirements in your browser, and Merge Identity PDF to combine front and back ID scans onto one A4 page."
       }
     ]
   },
@@ -590,7 +590,7 @@
       "benefits": [
         "Landscape page formatting helps wide spreadsheet tables fit comfortably.",
         "Prevents accidental formula or cell edits by recipients.",
-        "Runs directly in your browser without Microsoft Excel installed."
+        "Works online without Microsoft Excel installed."
       ],
       "faqHeading": "Excel to PDF Frequently Asked Questions",
       "faqs": [
@@ -960,7 +960,7 @@
   "/sign": {
     "path": "/sign",
     "title": "Sign PDF Online Free – Electronic Signature Tool | SimplPDF",
-    "description": "Draw or type your electronic signature and place it onto any PDF page online for free. Fast, private PDF signing in your browser with SimplPDF.",
+    "description": "Draw or type your electronic signature and place it onto any PDF page online for free. Fast, private PDF signing online with SimplPDF.",
     "canonicalPath": "/sign",
     "robots": "index, follow",
     "pageName": "Sign PDF",
@@ -994,7 +994,7 @@
         },
         {
           "question": "Are my signature images saved on SimplPDF servers?",
-          "answer": "No. Your signature image is applied only during the active conversion and is not stored."
+          "answer": "In the app code, your signature image is processed in memory (or locally on standalone edge hosting) only for the active request and is not saved to disk or a database by the application."
         }
       ],
       "relatedHeading": "Related Security & Editing Tools",
@@ -1603,14 +1603,14 @@
   "/retention": {
     "path": "/retention",
     "title": "File Retention & Automatic Deletion Policy | SimplPDF",
-    "description": "Review how SimplPDF handles uploaded PDFs in memory with zero permanent disk storage and automatic temporary cleanup.",
+    "description": "Review how SimplPDF handles uploaded PDFs in browser edge mode, in-memory server buffers, and temporary directories removed after processing.",
     "canonicalPath": "/privacy",
     "robots": "index, follow",
     "pageName": "File Retention Policy",
     "breadcrumbLabel": "File Retention",
     "schemaType": "WebPage",
     "h1": "File Retention & Automatic Deletion",
-    "heroDescription": "Learn how temporary files are isolated and deleted immediately after processing."
+    "heroDescription": "Learn how browser edge mode, in-memory buffers, and temporary 0700 directories cleaned up after each request work."
   },
   "/sitemap-generator": {
     "path": "/sitemap-generator",
@@ -1761,14 +1761,14 @@
       "benefitsHeading": "Core Commitments",
       "benefits": [
         "No mandatory registration or watermarked downloads on core PDF tools.",
-        "Zero permanent disk storage of uploaded documents or decryption passwords.",
+        "No application database or permanent file storage for uploaded documents or passwords.",
         "Specialized size-limit tools tailored for strict upload portals (100 KB, 200 KB, 500 KB, photo & signature resizer, and ID document merger)."
       ],
       "faqHeading": "About SimplPDF FAQs",
       "faqs": [
         {
           "question": "Does SimplPDF store my uploaded PDFs or IDs?",
-          "answer": "No. Client-side tools never upload your files over the network, and server-side endpoints process in ephemeral memory or temporary directories deleted immediately after the response completes."
+          "answer": "No. Browser-only tools and standalone edge mode process files locally without uploading them; server-side endpoints process files in memory or in temporary 0700 directories removed in a cleanup handler when the request completes."
         },
         {
           "question": "Do I need an account to use SimplPDF?",
@@ -1938,7 +1938,7 @@
   "/compress-pdf-to-200kb": {
     "path": "/compress-pdf-to-200kb",
     "title": "Compress PDF Under 200 KB Online – Free & Private | SimplPDF",
-    "description": "Shrink scanned PDFs, resumes, and multi-page forms under 200 KB online without losing readability. Adaptive DPI tuning with zero permanent storage.",
+    "description": "Shrink scanned PDFs, resumes, and multi-page forms under 200 KB online without losing readability. Adaptive DPI tuning for portal and form uploads.",
     "canonicalPath": "/compress-pdf-to-200kb",
     "robots": "index, follow",
     "pageName": "Compress PDF to 200 KB",

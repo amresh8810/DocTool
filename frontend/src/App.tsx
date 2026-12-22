@@ -75,16 +75,7 @@ function HomePage() {
 
         <section className="hero-section">
           <h1>{t.home.heroTitle}</h1>
-          <p>
-            {t.home.heroSubtitle.startsWith('Convert PDF to PPT') ? (
-              <>
-                Convert <strong>PDF to PPT</strong>
-                {t.home.heroSubtitle.slice('Convert PDF to PPT'.length)}
-              </>
-            ) : (
-              t.home.heroSubtitle
-            )}
-          </p>
+          <p>{t.home.heroSubtitle}</p>
         </section>
 
         <section className="category-filters" aria-label="Tool categories">
@@ -120,7 +111,8 @@ function HomePage() {
           </div>
         )}
 
-        <section className="tools-grid" aria-label="PDF tools">
+        <section className="tools-grid" aria-labelledby="all-pdf-tools-heading">
+          <h2 id="all-pdf-tools-heading" className="home-section-heading">All PDF Tools</h2>
           <div className="grid-cards">
             {filteredTools.map((tool) => {
               const isComingSoon = tool.status === 'coming-soon'
@@ -129,7 +121,7 @@ function HomePage() {
                 <>
                   <ToolIcon kind={tool.icon} />
                   <div className="tool-card-header">
-                    <h2>{localized?.name || tool.name}</h2>
+                    <h3>{localized?.name || tool.name}</h3>
                     {isComingSoon && <span className="tool-status-text">Soon</span>}
                   </div>
                   <p>{localized?.desc || tool.description}</p>
@@ -162,53 +154,86 @@ function HomePage() {
           </div>
         </section>
 
+        <section className="exam-tools-section" aria-labelledby="exam-forms-heading">
+          <div className="exam-tools-inner">
+            <h2 id="exam-forms-heading" className="home-section-heading">PDF Tools for Exam &amp; Government Forms</h2>
+            <p className="exam-tools-subtitle">
+              Quickly prepare documents for online portals with exact KB limits, photo and signature sizing, and single-sheet ID scans.
+            </p>
+            <div className="exam-tools-grid">
+              <Link to="/compress-pdf-to-100kb" className="exam-tool-link">
+                <strong>Compress PDF to 100 KB</strong>
+                <span>Meet strict 100 KB upload limits for single-page forms.</span>
+              </Link>
+              <Link to="/compress-pdf-to-200kb" className="exam-tool-link">
+                <strong>Compress PDF to 200 KB</strong>
+                <span>Shrink scanned certificates and resumes under 200 KB.</span>
+              </Link>
+              <Link to="/compress-pdf-to-500kb" className="exam-tool-link">
+                <strong>Compress PDF to 500 KB</strong>
+                <span>Optimize multi-page PDF documents under 500 KB.</span>
+              </Link>
+              <Link to="/resize-photo-signature" className="exam-tool-link">
+                <strong>Resize Photo &amp; Signature</strong>
+                <span>Match exact pixel dimensions and KB limits in your browser.</span>
+              </Link>
+              <Link to="/merge-identity-pdf" className="exam-tool-link">
+                <strong>Merge Identity PDF</strong>
+                <span>Place front and back ID card scans onto one A4 PDF page.</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <WorkYourWaySection onNotify={(title, message) => setNotice({ title, message })} />
 
         <section className="seo-content-section" aria-label="About SimplPDF tools">
           <div className="seo-card">
             <h2>Welcome to SimplPDF – Your Complete Online PDF Toolkit</h2>
             <p className="seo-lead">
-              SimplPDF is a fast, secure, and free web platform designed to help you handle digital documents without
-              installing bulky desktop software. Whether you need to{' '}
-              <Link to="/merge" className="seo-inline-link">merge PDF online</Link> before a presentation,{' '}
-              <Link to="/compress" className="seo-inline-link">compress PDF online</Link> to meet email attachment
-              limits, <Link to="/split" className="seo-inline-link">split PDF online</Link> to extract specific pages,
-              or use our <Link to="/to-ppt" className="seo-inline-link"><strong>PDF to PPT</strong></Link> converter
-              alongside <Link to="/to-word" className="seo-inline-link">Word</Link>,{' '}
-              <Link to="/to-excel" className="seo-inline-link">Excel</Link>, or{' '}
-              <Link to="/to-jpg" className="seo-inline-link">JPG images</Link>, SimplPDF delivers fast results right in
-              your browser.
+              SimplPDF is a fast, free web platform built to handle everyday document tasks without installing desktop
+              software. Whether you need to <Link to="/merge" className="seo-inline-link">merge PDF online</Link>,{' '}
+              <Link to="/compress" className="seo-inline-link">compress PDF online</Link> for email or portal limits,{' '}
+              <Link to="/split" className="seo-inline-link">split PDF online</Link>,{' '}
+              <Link to="/rotate" className="seo-inline-link">rotate PDF pages</Link>, add a{' '}
+              <Link to="/watermark" className="seo-inline-link">watermark</Link>, or convert files to{' '}
+              <Link to="/to-word" className="seo-inline-link">Word</Link>,{' '}
+              <Link to="/to-excel" className="seo-inline-link">Excel</Link>,{' '}
+              <Link to="/to-ppt" className="seo-inline-link">PowerPoint</Link>, or{' '}
+              <Link to="/to-jpg" className="seo-inline-link">JPG images</Link>, every tool runs free with no sign-up
+              needed.
             </p>
 
             <h2>Explore Our Popular Free PDF Tools</h2>
             <div className="seo-highlights-grid">
               <div className="seo-highlight-card">
-                <h3>Merge &amp; Split PDFs</h3>
+                <h3>Merge, Split &amp; Rotate PDFs</h3>
                 <p>
-                  <Link to="/merge" className="seo-inline-link">Combine multiple PDF files</Link> into one clean
-                  document in seconds, or <Link to="/split" className="seo-inline-link">split a large PDF</Link> into
-                  individual pages or custom ranges effortlessly.
+                  <Link to="/merge" className="seo-inline-link">Combine multiple PDF files</Link> into one document,{' '}
+                  <Link to="/split" className="seo-inline-link">split a large PDF</Link> into separate pages or ranges,
+                  or <Link to="/rotate" className="seo-inline-link">rotate sideways pages</Link> cleanly.
                 </p>
               </div>
               <div className="seo-highlight-card">
                 <h3>Compress &amp; Optimize</h3>
                 <p>
-                  <Link to="/compress" className="seo-inline-link">Shrink PDF file sizes</Link> instantly with Fast,
-                  Balanced, Maximum, or{' '}
-                  <Link to="/compress-pdf-to-100kb" className="seo-inline-link">100 KB / 200 KB portal limits</Link>{' '}
-                  while preserving clear text for email sharing and form uploads.
+                  <Link to="/compress" className="seo-inline-link">Shrink PDF file sizes</Link> with Fast, Balanced,
+                  Maximum, or target{' '}
+                  <Link to="/compress-pdf-to-100kb" className="seo-inline-link">100 KB</Link>,{' '}
+                  <Link to="/compress-pdf-to-200kb" className="seo-inline-link">200 KB</Link>, and{' '}
+                  <Link to="/compress-pdf-to-500kb" className="seo-inline-link">500 KB</Link> limits for form uploads.
                 </p>
               </div>
               <div className="seo-highlight-card">
                 <h3>Convert, Edit &amp; Secure</h3>
                 <p>
-                  Convert <Link to="/to-ppt" className="seo-inline-link">PDF to PPT</Link>,{' '}
-                  <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
-                  <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>,{' '}
-                  <Link to="/resize-photo-signature" className="seo-inline-link">resize photo &amp; signature</Link>,{' '}
-                  <Link to="/merge-identity-pdf" className="seo-inline-link">merge identity PDFs</Link>,{' '}
+                  Convert <Link to="/to-word" className="seo-inline-link">PDF to Word</Link>,{' '}
+                  <Link to="/to-ppt" className="seo-inline-link">PDF to PPT</Link>,{' '}
+                  <Link to="/to-excel" className="seo-inline-link">PDF to Excel</Link>, or{' '}
+                  <Link to="/jpg-to-pdf" className="seo-inline-link">JPG to PDF</Link>. You can also{' '}
+                  <Link to="/watermark" className="seo-inline-link">add watermarks</Link>,{' '}
                   <Link to="/sign" className="seo-inline-link">sign documents</Link>, and{' '}
-                  <Link to="/protect" className="seo-inline-link">protect PDFs</Link> with 128-bit password encryption.
+                  <Link to="/protect" className="seo-inline-link">protect PDFs</Link> with a password.
                 </p>
               </div>
             </div>
@@ -222,24 +247,24 @@ function HomePage() {
                 <Link to="/compress" className="seo-inline-link">Compress PDF</Link>.
               </li>
               <li>
-                <strong>Upload Your File:</strong> Drag and drop your PDF or office document into the uploader. Large
-                workflows can also be automated with <Link to="/workflows" className="seo-inline-link">PDF Workflows</Link>.
+                <strong>Add Your File:</strong> Drag and drop your PDF, image, or office document into the tool. Multi-step
+                tasks can also be chained with <Link to="/workflows" className="seo-inline-link">PDF Workflows</Link>.
               </li>
               <li>
-                <strong>Download Result:</strong> Process your document in seconds and save the output file directly to
-                your device.
+                <strong>Download Result:</strong> Process your document and save the output file directly to your device.
               </li>
             </ol>
 
             <h2>Why Choose SimplPDF?</h2>
             <ul className="seo-benefits-list">
               <li>
-                <strong>Free &amp; No Sign-Up Required:</strong> Access all PDF tools without subscriptions,
-                watermarks, or mandatory accounts.
+                <strong>Free &amp; No Sign-Up Required:</strong> Use every PDF tool without subscriptions, watermarks,
+                or mandatory accounts.
               </li>
               <li>
-                <strong>Privacy First Architecture:</strong> Documents process ephemerally in memory or directly inside
-                your browser with zero permanent file storage. Read our{' '}
+                <strong>Transparent File Handling:</strong> Resize Photo &amp; Signature and Sitemap Generator always run
+                in your browser. Other tools run in your browser on standalone edge hosting, or over HTTPS in server mode
+                using memory buffers or temporary <code>0700</code> directories removed after processing. Read our{' '}
                 <Link to="/privacy" className="seo-inline-link">Privacy &amp; File Retention Policy</Link>.
               </li>
               <li>
@@ -251,31 +276,44 @@ function HomePage() {
             <h2>Frequently Asked Questions (FAQs)</h2>
             <div className="seo-faq-list">
               <div className="seo-faq-item">
-                <h3>Are my uploaded files safe and private?</h3>
+                <h3>Are files processed in my browser or uploaded to a server?</h3>
                 <p>
-                  Yes. SimplPDF processes files in temporary isolated memory with immediate cleanup after download, and
-                  never stores or shares document contents.
+                  Resize Photo &amp; Signature and Sitemap Generator always run entirely in your browser. All other PDF
+                  and Office tools run in your browser on the standalone edge deployment (no server upload); when a
+                  Node.js backend server is connected, files are uploaded over HTTPS and processed in memory or in
+                  temporary <code>0700</code> directories removed in a cleanup handler when the request finishes.
                 </p>
               </div>
               <div className="seo-faq-item">
                 <h3>Do I need to install any software or plugins?</h3>
                 <p>
-                  No installation is required. SimplPDF runs directly in all modern web browsers across desktop and
-                  mobile devices.
+                  No installation is required. SimplPDF runs in modern web browsers across desktop and mobile devices.
                 </p>
               </div>
               <div className="seo-faq-item">
-                <h3>Is SimplPDF completely free to use?</h3>
+                <h3>Is SimplPDF free and do I need to sign up?</h3>
                 <p>
-                  Yes. Core tools including merge, split, compress, rotate, watermark, sign, protect, and format
-                  conversions are free with no registration required.
+                  Yes. All PDF tools—including <Link to="/merge" className="seo-inline-link">merge</Link>,{' '}
+                  <Link to="/split" className="seo-inline-link">split</Link>,{' '}
+                  <Link to="/compress" className="seo-inline-link">compress</Link>,{' '}
+                  <Link to="/rotate" className="seo-inline-link">rotate</Link>,{' '}
+                  <Link to="/watermark" className="seo-inline-link">watermark</Link>,{' '}
+                  <Link to="/sign" className="seo-inline-link">sign</Link>,{' '}
+                  <Link to="/protect" className="seo-inline-link">protect</Link>, and format conversions—are free with
+                  no sign-up required. Signing in is optional and only used to sync saved workflow presets across
+                  devices.
                 </p>
               </div>
               <div className="seo-faq-item">
-                <h3>Can I convert PDF to PPT slides online without losing layout?</h3>
+                <h3>Which tools work best for exam and government form uploads?</h3>
                 <p>
-                  Yes. Our free <strong>PDF to PPT</strong> converter transforms PDF pages into editable PowerPoint
-                  (.pptx) presentations right in your browser with no watermarks.
+                  Use <Link to="/compress-pdf-to-100kb" className="seo-inline-link">Compress to 100 KB</Link>,{' '}
+                  <Link to="/compress-pdf-to-200kb" className="seo-inline-link">200 KB</Link>, or{' '}
+                  <Link to="/compress-pdf-to-500kb" className="seo-inline-link">500 KB</Link> to meet PDF size limits,{' '}
+                  <Link to="/resize-photo-signature" className="seo-inline-link">Resize Photo &amp; Signature</Link> to
+                  match exact pixel and KB requirements in your browser, and{' '}
+                  <Link to="/merge-identity-pdf" className="seo-inline-link">Merge Identity PDF</Link> to combine front
+                  and back ID scans onto one A4 page.
                 </p>
               </div>
             </div>

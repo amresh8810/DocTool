@@ -186,36 +186,48 @@ export function RouteSeoSync() {
     if (seo.path === '/') {
       ldScript.textContent = JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: `${SITE_NAME} — Free Online PDF & PDF to PPT Tools`,
-        url: `${SITE_ORIGIN}/`,
-        applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
-        description: seo.description,
-        isAccessibleForFree: true,
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        publisher: {
-          '@type': 'Organization',
-          '@id': `${SITE_ORIGIN}/#organization`,
-          name: SITE_NAME,
-          url: `${SITE_ORIGIN}/`,
-          logo: {
-            '@type': 'ImageObject',
-            url: SITE_LOGO_URL,
-            width: 512,
-            height: 512,
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': `${SITE_ORIGIN}/#organization`,
+            name: SITE_NAME,
+            url: `${SITE_ORIGIN}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: SITE_LOGO_URL,
+              width: 512,
+              height: 512,
+            },
+            email: 'support@simplpdf.com',
+            sameAs: ['https://github.com/amresh8810/DocTool'],
           },
-        },
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': `${SITE_ORIGIN}/#website`,
-          url: `${SITE_ORIGIN}/`,
-          name: SITE_NAME,
-        },
+          {
+            '@type': 'WebSite',
+            '@id': `${SITE_ORIGIN}/#website`,
+            url: `${SITE_ORIGIN}/`,
+            name: SITE_NAME,
+            description:
+              'Free online PDF tools to merge, split, compress, convert, edit, watermark, rotate, sign, and protect PDF files.',
+            publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          },
+          {
+            '@type': 'WebApplication',
+            '@id': `${SITE_ORIGIN}/#webapp`,
+            name: `${SITE_NAME} — Free Online PDF Tools`,
+            url: `${SITE_ORIGIN}/`,
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'All',
+            description: seo.description,
+            isAccessibleForFree: true,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+            publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+            isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          },
+        ],
       })
     } else {
       if (faqs.length > 0) {

@@ -112,36 +112,48 @@ export function buildRouteJsonLd(seo) {
       JSON.stringify(
         {
           '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: `${SITE_NAME} — Free Online PDF & PDF to PPT Tools`,
-          url: `${SITE_ORIGIN}/`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'All',
-          description: seo.description,
-          isAccessibleForFree: true,
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-          publisher: {
-            '@type': 'Organization',
-            '@id': `${SITE_ORIGIN}/#organization`,
-            name: SITE_NAME,
-            url: `${SITE_ORIGIN}/`,
-            logo: {
-              '@type': 'ImageObject',
-              url: SITE_LOGO_URL,
-              width: 512,
-              height: 512,
+          '@graph': [
+            {
+              '@type': 'Organization',
+              '@id': `${SITE_ORIGIN}/#organization`,
+              name: SITE_NAME,
+              url: `${SITE_ORIGIN}/`,
+              logo: {
+                '@type': 'ImageObject',
+                url: SITE_LOGO_URL,
+                width: 512,
+                height: 512,
+              },
+              email: 'support@simplpdf.com',
+              sameAs: ['https://github.com/amresh8810/DocTool'],
             },
-          },
-          isPartOf: {
-            '@type': 'WebSite',
-            '@id': `${SITE_ORIGIN}/#website`,
-            url: `${SITE_ORIGIN}/`,
-            name: SITE_NAME,
-          },
+            {
+              '@type': 'WebSite',
+              '@id': `${SITE_ORIGIN}/#website`,
+              url: `${SITE_ORIGIN}/`,
+              name: SITE_NAME,
+              description:
+                'Free online PDF tools to merge, split, compress, convert, edit, watermark, rotate, sign, and protect PDF files.',
+              publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+            },
+            {
+              '@type': 'WebApplication',
+              '@id': `${SITE_ORIGIN}/#webapp`,
+              name: `${SITE_NAME} — Free Online PDF Tools`,
+              url: `${SITE_ORIGIN}/`,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'All',
+              description: seo.description,
+              isAccessibleForFree: true,
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+              },
+              publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+              isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+            },
+          ],
         },
         null,
         2,
@@ -352,20 +364,24 @@ function buildNoscriptMarkup(seo) {
       ['/merge', 'Merge PDF Online — Combine multiple PDF files into one tidy document.'],
       ['/split', 'Split PDF Online — Separate pages or extract custom ranges in seconds.'],
       ['/compress', 'Compress PDF Online — Reduce file size while preserving clear text.'],
-      ['/compress-pdf-to-100kb', 'Compress PDF to 100 KB — Meet strict 100 KB portal limits.'],
-      ['/compress-pdf-to-200kb', 'Compress PDF to 200 KB — Shrink scans and resumes under 200 KB.'],
-      ['/compress-pdf-to-500kb', 'Compress PDF to 500 KB — Optimize multi-page reports under 500 KB.'],
-      ['/resize-photo-signature', 'Resize Photo & Signature — Exact pixel and KB upload dimensions.'],
-      ['/merge-identity-pdf', 'Merge Identity PDF — Front and back ID scans on one A4 page.'],
       ['/to-word', 'PDF to Word Converter — Turn PDFs into editable DOCX documents.'],
-      ['/to-ppt', 'PDF to PowerPoint (PDF to PPT) — Convert PDF to PPT slides (.pptx) for PowerPoint.'],
+      ['/to-ppt', 'PDF to PowerPoint (PDF to PPT) — Convert PDF slides to PPTX for PowerPoint.'],
       ['/to-excel', 'PDF to Excel Converter — Extract structured tables into XLSX spreadsheets.'],
       ['/jpg-to-pdf', 'JPG to PDF Converter — Combine images into a clean PDF document.'],
       ['/to-jpg', 'PDF to JPG Converter — Export PDF pages as high-resolution JPG images.'],
+      ['/rotate', 'Rotate PDF — Rotate all or selected PDF pages by 90, 180, or 270 degrees.'],
+      ['/watermark', 'Watermark PDF — Stamp custom text watermarks over PDF pages.'],
       ['/edit', 'Edit PDF Online — Add text stamps, headers, and automatic page numbers.'],
       ['/sign', 'Sign PDF Online — Draw or type electronic signatures onto your PDF.'],
       ['/protect', 'Protect PDF — Encrypt PDF documents with password security.'],
       ['/unlock', 'Unlock PDF — Remove password protection using your credentials.'],
+    ]
+    const examFormTools = [
+      ['/compress-pdf-to-100kb', 'Compress PDF to 100 KB — Meet strict 100 KB portal limits.'],
+      ['/compress-pdf-to-200kb', 'Compress PDF to 200 KB — Shrink scans and resumes under 200 KB.'],
+      ['/compress-pdf-to-500kb', 'Compress PDF to 500 KB — Optimize multi-page reports under 500 KB.'],
+      ['/resize-photo-signature', 'Resize Photo & Signature — Exact pixel and KB limits in your browser.'],
+      ['/merge-identity-pdf', 'Merge Identity PDF — Front and back ID scans on one A4 page.'],
     ]
     const homeFaqsHtml = (seo.faqs || [])
       .map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`)
@@ -373,22 +389,26 @@ function buildNoscriptMarkup(seo) {
 
     guideHtml = `
       <section>
-        <h2>Explore Online PDF &amp; PDF to PPT Tools</h2>
+        <h2>All PDF Tools</h2>
         <ul>${coreTools.map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join('')}</ul>
       </section>
       <section>
-        <h2>Work Your Way Across Desktop, Mobile &amp; Workflows</h2>
+        <h2>PDF Tools for Exam &amp; Government Forms</h2>
+        <ul>${examFormTools.map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join('')}</ul>
+      </section>
+      <section>
+        <h2>Work Your Way</h2>
         <div>
-          <img src="/images/pdf-to-ppt-converter.webp" alt="Convert PDF to PPT slides online with SimplPDF desktop web tools" width="720" height="400" />
-          <p>Merge, split, resize, and convert <strong>PDF to PPT</strong> directly in your browser without desktop installers.</p>
+          <img src="/images/pdf-to-ppt-converter.webp" alt="Laptop displaying a PDF to slides conversion interface with a PDF icon pointing to red, blue, and green presentation slide cards" width="720" height="400" />
+          <p>Merge, split, compress, convert, and resize documents online from any modern desktop browser.</p>
         </div>
         <div>
-          <img src="/images/simplpdf-mobile-pdf-tools.webp" alt="SimplPDF mobile PDF to PPT and document editor on smartphone" width="720" height="400" />
-          <p>Open PDF tools in Chrome or Safari on your phone and convert PDF to PPT or edit documents anywhere.</p>
+          <img src="/images/simplpdf-mobile-pdf-tools.webp" alt="Smartphone screen showing a PDF source file above options to convert to PPT, edit PDF content, and organize pages" width="720" height="400" />
+          <p>Open PDF tools in Chrome or Safari on your phone and keep working on your documents anywhere.</p>
         </div>
         <div>
-          <img src="/images/simplpdf-workflows-automation.webp" alt="Automated PDF workflows including merge, compress, and PDF to PPT" width="720" height="400" />
-          <p>Automate repeated merge, split, compress, and <strong>PDF to PPT</strong> export pipelines for fast team turnaround.</p>
+          <img src="/images/simplpdf-workflows-automation.webp" alt="Diagram of a document optimization workflow connecting PDF input, processing, and output icons above a summary bar" width="720" height="400" />
+          <p>Chain repeated merge, split, compress, and export steps into one repeatable pipeline.</p>
         </div>
       </section>
       ${
@@ -398,14 +418,11 @@ function buildNoscriptMarkup(seo) {
       }`
   }
 
-  const subtitleHtml =
-    seo.path === '/'
-      ? escapeHtml(subtitle).replace('PDF to PPT', '<strong>PDF to PPT</strong>')
-      : escapeHtml(subtitle)
+  const subtitleHtml = escapeHtml(subtitle)
 
   return `<noscript><div style="max-width:960px;margin:24px auto;padding:0 16px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#111827"><header><nav aria-label="Main navigation">${navLinks
     .map(([href, label]) => `<a href="${href}" style="margin-right:12px">${label}</a>`)
-    .join('')}</nav></header><main><h1>${escapeHtml(heading)}</h1><p>${subtitleHtml}</p>${guideHtml}</main><footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb"><p>SimplPDF processes documents ephemerally for merging, splitting, compressing, and converting PDF to PPT, Word, or Excel with zero permanent storage.</p><a href="/about" style="margin-right:12px">About</a><a href="/privacy" style="margin-right:12px">Privacy Policy</a><a href="/terms" style="margin-right:12px">Terms of Service</a><a href="/contact">Contact</a></footer></div></noscript>`
+    .join('')}</nav></header><main><h1>${escapeHtml(heading)}</h1><p>${subtitleHtml}</p>${guideHtml}</main><footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb"><p>SimplPDF offers free online tools to merge, split, compress, and convert PDFs. Standalone deployments process files locally in your browser; when a server backend is enabled, files are processed in memory or temporary directories cleaned up after each request.</p><a href="/about" style="margin-right:12px">About</a><a href="/privacy" style="margin-right:12px">Privacy Policy</a><a href="/terms" style="margin-right:12px">Terms of Service</a><a href="/contact">Contact</a></footer></div></noscript>`
 }
 
 function replaceTag(html, pattern, replacement) {

@@ -12,16 +12,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="index, follow" />
-    <title>Free Online PDF Tools – PDF to PPT, Merge &amp; Split | SimplPDF</title>
-    <meta name="description" content="Convert PDF to PPT, Word, or Excel, and merge, split, or compress PDF files online with SimplPDF—fast, free, and private in your browser." />
+    <title>Free PDF Tools Online – Merge, Compress &amp; Convert | SimplPDF</title>
+    <meta name="description" content="Merge, split, compress and convert PDFs free. Compress to 100 KB, resize photo and signature for forms. No sign-up needed." />
 
     <link rel="canonical" href="https://simplpdf.com/" />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://simplpdf.com/" />
-    <meta property="og:title" content="Free Online PDF Tools – PDF to PPT, Merge &amp; Split | SimplPDF" />
-    <meta property="og:description" content="Convert PDF to PPT, Word, or Excel, and merge, split, or compress PDF files online with SimplPDF—fast, free, and private in your browser." />
+    <meta property="og:title" content="Free PDF Tools Online – Merge, Compress &amp; Convert | SimplPDF" />
+    <meta property="og:description" content="Merge, split, compress and convert PDFs free. Compress to 100 KB, resize photo and signature for forms. No sign-up needed." />
     <meta property="og:site_name" content="SimplPDF" />
     <meta property="og:image" content="https://simplpdf.com/og-banner.png" />
     <meta property="og:image:type" content="image/png" />
@@ -31,44 +31,63 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Online PDF Tools – PDF to PPT, Merge &amp; Split | SimplPDF" />
-    <meta name="twitter:description" content="Convert PDF to PPT, Word, or Excel, and merge, split, or compress PDF files online with SimplPDF—fast, free, and private in your browser." />
+    <meta name="twitter:title" content="Free PDF Tools Online – Merge, Compress &amp; Convert | SimplPDF" />
+    <meta name="twitter:description" content="Merge, split, compress and convert PDFs free. Compress to 100 KB, resize photo and signature for forms. No sign-up needed." />
     <meta name="twitter:image" content="https://simplpdf.com/og-banner.png" />
 
     <!-- Schema.org JSON-LD -->
     <script id="simplpdf-dynamic-ld" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "SimplPDF — Free Online PDF & PDF to PPT Tools",
-      "url": "https://simplpdf.com/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "description": "Convert PDF to PPT, Word, or Excel, and merge, split, or compress PDF files online with SimplPDF—fast, free, and private in your browser.",
-      "isAccessibleForFree": true,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://simplpdf.com/#organization",
-        "name": "SimplPDF",
-        "url": "https://simplpdf.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://simplpdf.com/favicon.png",
-          "width": 512,
-          "height": 512
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://simplpdf.com/#organization",
+          "name": "SimplPDF",
+          "url": "https://simplpdf.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://simplpdf.com/favicon.png",
+            "width": 512,
+            "height": 512
+          },
+          "email": "support@simplpdf.com",
+          "sameAs": [
+            "https://github.com/amresh8810/DocTool"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://simplpdf.com/#website",
+          "url": "https://simplpdf.com/",
+          "name": "SimplPDF",
+          "description": "Free online PDF tools to merge, split, compress, convert, edit, watermark, rotate, sign, and protect PDF files.",
+          "publisher": {
+            "@id": "https://simplpdf.com/#organization"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://simplpdf.com/#webapp",
+          "name": "SimplPDF — Free Online PDF Tools",
+          "url": "https://simplpdf.com/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "description": "Merge, split, compress and convert PDFs free. Compress to 100 KB, resize photo and signature for forms. No sign-up needed.",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://simplpdf.com/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://simplpdf.com/#website"
+          }
         }
-      },
-      "isPartOf": {
-        "@type": "WebSite",
-        "@id": "https://simplpdf.com/#website",
-        "url": "https://simplpdf.com/",
-        "name": "SimplPDF"
-      }
+      ]
     }
     </script>
     <script id="simplpdf-faq-ld" type="application/ld+json">
@@ -78,10 +97,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Are my uploaded files safe and private?",
+          "name": "Are files processed in my browser or uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. SimplPDF processes files in temporary isolated memory with immediate cleanup after download, and never stores or shares document contents."
+            "text": "Resize Photo & Signature and Sitemap Generator always run entirely in your browser. All other PDF and Office tools run in your browser on the standalone edge deployment (no server upload); when a Node.js backend server is connected, files are uploaded over HTTPS and processed in memory or in temporary 0700 directories removed in a cleanup handler when the request finishes."
           }
         },
         {
@@ -89,23 +108,23 @@
           "name": "Do I need to install any software or plugins?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No installation is required. SimplPDF runs directly in all modern web browsers across desktop and mobile devices."
+            "text": "No installation is required. SimplPDF runs in modern web browsers across desktop and mobile devices."
           }
         },
         {
           "@type": "Question",
-          "name": "Is SimplPDF completely free to use?",
+          "name": "Is SimplPDF free and do I need to sign up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Core tools including merge, split, compress, rotate, watermark, sign, protect, and format conversions are free with no registration required."
+            "text": "Yes. All PDF tools—including merge, split, compress, rotate, watermark, sign, protect, and format conversions—are free with no sign-up required. Signing in is optional and only used to sync saved workflow presets across devices."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I convert PDF to PPT slides online without losing layout?",
+          "name": "Which tools work best for exam and government form uploads?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our free PDF to PPT converter transforms PDF pages into editable PowerPoint (.pptx) presentations right in your browser with no watermarks."
+            "text": "Use Compress to 100 KB, 200 KB, or 500 KB to meet PDF size limits, Resize Photo & Signature to match exact pixel and KB requirements in your browser, and Merge Identity PDF to combine front and back ID scans onto one A4 page."
           }
         }
       ]

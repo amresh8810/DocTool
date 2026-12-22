@@ -25,7 +25,7 @@ export function Footer({ showTrustSection = true }: FooterProps) {
             <p className="trust-subheading">{t.footer.trustSubheading}</p>
 
             <div className="trust-badges-row">
-              <div className="trust-badge-item" title="Files process ephemerally in memory or browser with zero permanent storage">
+              <div className="trust-badge-item" title="Standalone edge runs in your browser; server mode processes in memory or temporary directories removed after the request completes">
                 <div className="trust-ssl-shield">
                   <svg width="22" height="26" viewBox="0 0 24 28" fill="none" aria-hidden="true">
                     <path
@@ -44,8 +44,8 @@ export function Footer({ showTrustSection = true }: FooterProps) {
                   </svg>
                 </div>
                 <div className="trust-ssl-labels">
-                  <span className="ssl-title">EPHEMERAL FILES</span>
-                  <span className="ssl-subtitle">ZERO PERMANENT STORAGE</span>
+                  <span className="ssl-title">EPHEMERAL HANDLING</span>
+                  <span className="ssl-subtitle">NO APP DOC ARCHIVE</span>
                 </div>
               </div>
 

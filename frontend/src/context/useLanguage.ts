@@ -130,9 +130,9 @@ export const EN_BUNDLE: TranslationBundle = {
     signInWithEmailOrGoogle: 'Sign in with Email or Google',
   },
   home: {
-    heroTitle: 'Free Online PDF Tools – PDF to PPT, Merge & Compress',
+    heroTitle: 'Free Online PDF Tools',
     heroSubtitle:
-      'Convert PDF to PPT and manage documents directly in your browser. Free and easy to use with no software installation—merge, split, compress, rotate, unlock, and watermark PDFs in seconds.',
+      'Merge, split, compress, convert, rotate, watermark, and protect PDFs online. Free to use with no software installation or sign-up required.',
     categories: {
       all: 'All',
       workflows: 'Workflows',
@@ -247,9 +247,9 @@ export const EN_BUNDLE: TranslationBundle = {
     },
   },
   footer: {
-    trustHeading: 'Built for fast, private PDF document workflows',
+    trustHeading: 'Built for fast, practical PDF workflows',
     trustSubheading:
-      'SimplPDF is a fast web application for merging, splitting, compressing, and converting PDF to PPT, Word, or Excel cleanly while processing files ephemerally with zero permanent storage.',
+      'SimplPDF offers free online tools to merge, split, compress, and convert PDFs. Standalone deployments process files locally in your browser; when a server backend is enabled, files are processed in memory or temporary directories cleaned up after each request.',
     product: 'PRODUCT',
     resources: 'RESOURCES',
     solutions: 'SOLUTIONS',
@@ -302,8 +302,8 @@ export const EN_BUNDLE: TranslationBundle = {
   },
   workYourWay: {
     heading: 'Work your way',
-    desktopTitle: 'Fast Browser & Edge Processing',
-    desktopDesc: 'Merge, split, resize, and convert PDF to PPT directly in your browser without desktop installers.',
+    desktopTitle: 'No Software Install Needed',
+    desktopDesc: 'Merge, split, compress, convert, and resize documents online from any modern desktop browser.',
     mobileTitle: 'On-the-go with Mobile',
     mobileDesc: 'Open PDF tools in Chrome or Safari on your phone and keep working on your documents anywhere.',
     businessTitle: 'Automate with Workflows',
