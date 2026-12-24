@@ -563,6 +563,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
                 '-dNOPAUSE',
                 '-dBATCH',
                 '-dSAFER',
+                '-dPDFSTOPONERROR',
                 '-sDEVICE=pdfwrite',
                 `-sPDFPassword=${password}`,
                 `-sOutputFile=${outputPath}`,
