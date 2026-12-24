@@ -563,6 +563,7 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
                 '-dNOPAUSE',
                 '-dBATCH',
                 '-dSAFER',
+                '-dPDFSTOPONERROR',
                 '-sDEVICE=pdfwrite',
                 `-sPDFPassword=${password}`,
                 `-sOutputFile=${outputPath}`,
@@ -1005,16 +1006,33 @@ export function registerExtraPdfRoutes(app: Express, deps: ExtraPdfDeps) {
       if (!text && !addPageNumbers) {
         throw new HttpError(400, 'Enter text to add or enable page numbering.')
       }
+      if (text.length > 120) {
+        throw new HttpError(400, 'Text must be 120 characters or fewer.')
+      }
 
-      const fontSize = Math.min(64, Math.max(8, Number(req.body?.fontSize ?? 16)))
+      const rawFontSize = Number(req.body?.fontSize ?? 16)
+      if (!Number.isFinite(rawFontSize) || rawFontSize < 8 || rawFontSize > 64) {
+        throw new HttpError(400, 'Font size must be a number between 8 and 64 pt.')
+      }
+      const fontSize = rawFontSize
       const position = String(req.body?.position || 'top-left')
-      const pageSpec = String(req.body?.pages || 'all')
+      const allowedPositions = ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'center']
+      if (!allowedPositions.includes(position)) {
+        throw new HttpError(400, 'Choose a valid text position.')
+      }
+      const pageSpec = String(req.body?.pages || 'all').trim()
+      if (pageSpec.length > 100) {
+        throw new HttpError(400, 'Page selection must be 100 characters or fewer.')
+      }
       const color = parseColorChoice(String(req.body?.color || 'black'))
 
       const doc = await loadPdfOrThrow(file.buffer)
-      const font = await doc.embedFont(StandardFonts.HelveticaBold)
       const totalPages = doc.getPageCount()
       const targets = expandPageTargets(pageSpec, totalPages, parsePageRanges)
+      if (targets.length === 0) {
+        throw new HttpError(400, 'Select at least one valid page.')
+      }
+      const font = await doc.embedFont(StandardFonts.HelveticaBold)
 
       if (text) {
         for (const idx of targets) {

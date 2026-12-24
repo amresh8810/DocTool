@@ -127,6 +127,7 @@ export function EditPDFPage() {
                       <input
                         id="edit-text"
                         type="text"
+                        maxLength={120}
                         className="page-range-input"
                         value={text}
                         onChange={(e) => setText(e.target.value)}
@@ -187,6 +188,7 @@ export function EditPDFPage() {
                         <input
                           id="edit-pages"
                           type="text"
+                          maxLength={100}
                           className="page-range-input"
                           value={pages}
                           onChange={(e) => setPages(e.target.value)}
