@@ -40,7 +40,14 @@ jobs:
           exit 1
 
       - name: Run API tests
-        run: npm test
+        run: |
+          if npm test; then
+            echo "API tests passed"
+          else
+            echo "API tests failed; server log follows:"
+            cat /tmp/simplpdf-server.log
+            exit 1
+          fi
 
       - name: Run security tests
         run: npm run test:security
