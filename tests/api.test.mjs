@@ -395,6 +395,35 @@ test('Rotate, Watermark, Edit, and Sign PDF endpoints', async () => {
   const editDoc = await PDFDocument.load(Buffer.from(await editRes.arrayBuffer()))
   assert.equal(editDoc.getPageCount(), 2)
 
+  // Edit PDF rejects invalid options before producing a file.
+  const invalidEditCases = [
+    { field: 'fontSize', value: 'not-a-number' },
+    { field: 'fontSize', value: '7' },
+    { field: 'fontSize', value: '65' },
+    { field: 'position', value: 'diagonal' },
+    { field: 'pages', value: '1-10' },
+    { field: 'text', value: 'x'.repeat(121) },
+  ]
+  for (const invalid of invalidEditCases) {
+    const invalidFd = new FormData()
+    invalidFd.append('file', makeFormFile(pdf, 'doc.pdf'), 'doc.pdf')
+    invalidFd.append('text', 'APPROVED')
+    invalidFd.append(invalid.field, invalid.value)
+    const invalidRes = await fetch(`${BASE_URL}/api/pdf/edit`, { method: 'POST', body: invalidFd })
+    assert.equal(invalidRes.status, 400, `Expected invalid ${invalid.field} to return 400`)
+  }
+
+  // Page numbers apply to every page even when the text stamp targets one page.
+  const selectedPageFd = new FormData()
+  selectedPageFd.append('file', makeFormFile(pdf, 'doc.pdf'), 'doc.pdf')
+  selectedPageFd.append('text', 'ONLY PAGE ONE')
+  selectedPageFd.append('pages', '1')
+  selectedPageFd.append('addPageNumbers', 'true')
+  const selectedPageRes = await fetch(`${BASE_URL}/api/pdf/edit`, { method: 'POST', body: selectedPageFd })
+  assert.equal(selectedPageRes.status, 200)
+  const selectedPageDoc = await PDFDocument.load(Buffer.from(await selectedPageRes.arrayBuffer()))
+  assert.equal(selectedPageDoc.getPageCount(), 2)
+
   // Sign PDF
   const signFd = new FormData()
   signFd.append('file', makeFormFile(pdf, 'doc.pdf'), 'doc.pdf')
