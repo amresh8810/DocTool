@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - fix/edit-pdf-input-validation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Start API server
+        run: |
+          npm run dev > /tmp/simplpdf-server.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3000/health > /dev/null; then
+              echo "API server is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API server failed to become ready"
+          cat /tmp/simplpdf-server.log
+          exit 1
+
+      - name: Run API tests
+        run: npm test
+
+      - name: Run security tests
+        run: npm run test:security
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build
