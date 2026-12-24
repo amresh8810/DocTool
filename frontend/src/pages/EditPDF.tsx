@@ -49,6 +49,19 @@ export function EditPDFPage() {
       setError('Enter text to add or enable page numbers.')
       return
     }
+    const parsedFontSize = Number(fontSize)
+    if (!Number.isFinite(parsedFontSize) || parsedFontSize < 8 || parsedFontSize > 64) {
+      setError('Font size must be a number between 8 and 64 pt.')
+      return
+    }
+    if (text.length > 120) {
+      setError('Text must be 120 characters or fewer.')
+      return
+    }
+    if (pages.length > 100) {
+      setError('Page selection must be 100 characters or fewer.')
+      return
+    }
     setIsProcessing(true)
     setError(null)
     setSuccess(false)
